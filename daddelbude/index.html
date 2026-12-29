@@ -46,10 +46,21 @@ section{padding:clamp(48px,8vw,88px) 18px}
 #diag{font-size:15px;white-space:nowrap}
 #leiste button{font:700 15px/1.1 Comic,cursive;min-height:44px;padding:4px 12px;border:2px solid #fff;border-radius:10px;background:none;color:#fff;cursor:pointer}
 @media(max-width:820px){#diag{display:none}}
+#leiste #fieber{background:none;border:0;color:inherit;font:inherit;padding:0;min-width:0;text-align:left;cursor:pointer}
+#fieber .rohr{position:relative;overflow:visible;height:22px;flex:1;min-width:60px;max-width:520px;border-radius:12px}
+#fieber #saft{display:block;height:100%;border-radius:9px;background:repeating-linear-gradient(115deg,#fff0 0 12px,#fff3 12px 20px),var(--heiss,#ff2e88);transition:width .18s ease-out;animation:blubber .7s linear infinite}
+@keyframes blubber{to{background-position:22px 0,0 0}}
+#fieber em{position:absolute;top:0;bottom:0;width:3px;background:#fff8}#fieber em:nth-of-type(1){left:16.6%}#fieber em:nth-of-type(2){left:33.3%}#fieber em:nth-of-type(3){left:50%}#fieber em:nth-of-type(4){left:66.6%}#fieber em:nth-of-type(5){left:83.3%}
+#kopf{position:absolute;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;transition:left .18s ease-out}
+.f1 #kopf{animation:zitter .5s linear infinite}.f3 #kopf{animation-duration:.16s}@keyframes zitter{25%{transform:translate(1.500px,-1px) rotate(-5deg)}75%{transform:translate(-1.500px,1px) rotate(5deg)}}
+#mal{font:400 22px/1 Bude,Impact,sans-serif;color:#ffd21a;min-width:42px;margin-left:12px}#mal.hopp{animation:hopp .4s}@keyframes hopp{40%{transform:scale(1.700) rotate(-9deg)}}
+#wumms{position:fixed;inset:0;z-index:60;display:grid;place-content:center;text-align:center;pointer-events:none;font:400 clamp(44px,12vw,130px)/.95 Bude,Impact,sans-serif;color:#ffd21a;-webkit-text-stroke:clamp(8px,1.800vw,18px) #210b2c;paint-order:stroke;animation:wumms 1.300s cubic-bezier(.2,1.500,.4,1) forwards}#wumms small{display:block;font-size:.42em;color:#fff;margin-top:.2em}
+@keyframes wumms{0%{transform:scale(.2) rotate(-14deg);opacity:0}25%{transform:scale(1.050) rotate(-5deg);opacity:1}75%{transform:scale(1) rotate(-4deg);opacity:1}100%{transform:scale(1.300) rotate(-4deg);opacity:0}}
+@media(max-width:820px){#mal{margin-left:14px}}@media(max-width:600px){#fieber #grad{display:none}#leiste{gap:7px}#leiste button{font-size:14px;padding:4px 8px}#fieber{margin-left:14px}#kopf{width:38px;height:38px;margin:-19px 0 0 -19px}#mal{min-width:36px;font-size:20px}}@media(prefers-reduced-motion:reduce){#saft,#kopf,#mal.hopp{animation:none!important}#wumms{animation:none;transform:none}}
 </style>
 <header id="leiste">
-  <div id="fieber"><span id="grad">37,0 °C</span><span class="rohr"><i id="saft"></i></span><span id="diag">Noch stabil</span></div>
-  <button id="wickel">Wadenwickel</button>
+  <button id="fieber" aria-label="Fieber, antippen für die Erklärung"><span id="grad">37,0 °C</span><span class="rohr"><i id="saft"></i><em></em><em></em><em></em><em></em><em></em><svg id="kopf" viewBox="-26 -26 52 52" stroke="#210b2c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></span><b id="mal">×1</b><span id="diag">Noch stabil</span></button>
+  <button id="wickel" title="Schaltet Fieber und Gewackel ab">Fieber aus</button>
   <button id="ton" aria-pressed="true">Ton an</button>
 </header>
 
@@ -384,27 +395,37 @@ addEventListener('pointermove',e=>{const r=$('blick').ownerSVGElement.getBoundin
 /* ---------- Fieber ---------- */
 let grad=37,kur=false,rollt=false;
 const DIAG=[[37,'Noch stabil'],[38,'Leicht bekloppt'],[39,'Redet mit der Gurke'],[40,'Sieht Farben, die riechen'],[41,'Ist jetzt selbst ein Döner'],[42,'Notaufnahme winkt ab']];
+const MAL=[1,2,3,5,8,12,12],stufeF=()=>Math.min(6,Math.floor(grad-37+.001)),fm=()=>MAL[stufeF()];
+const HEISS=['#ff8ab8','#ff5fa2','#ff2e88','#ff5a1a','#ff3010','#e80c0c'],HAUT=['#ffbf94','#ffab84','#ff9474','#ff7a60','#f55a48','#e23a34'];
+const MIENE=['<path d="M-9-4v3M9-4v3M-8 10q8 5 16 0" fill="none"/>','<path d="M-13-5q4-4 8 0M5-5q4-4 8 0M-7 11q7-5 14 0" fill="none"/>','<circle cx="-9" cy="-4" r="6" fill="#fff"/><circle cx="9" cy="-4" r="6" fill="#fff"/><path d="M-9-3v1M9-5v1M-8 11q4-5 8 0t8 0" fill="none"/>','<circle cx="-9" cy="-5" r="7" fill="#fff"/><circle cx="10" cy="-5" r="8" fill="#fff"/><path d="M-7-4v1M7-6v1" fill="none"/><path d="M-8 8h16q0 10-8 10t-8-10Z" fill="#7a1326"/>','<path d="M-14-9l9 9M-5-9l-9 9M5-9l9 9M14-9l-9 9" fill="none"/><path d="M-9 8h18q0 12-9 12T-9 8Z" fill="#7a1326"/><path d="M-3 14h7v11h-7Z" fill="#ff7b8f" stroke-width="3"/>'];
+let alteStufe=-1,letzteHitze=0;
+function wumms(a,b){$('wumms')?.remove();const w=document.createElement('div'),k=document.createElement('small');w.id='wumms';w.setAttribute('role','status');w.textContent=a;k.textContent=b;w.append(k);document.body.append(w);setTimeout(()=>w.remove(),1300)}
 function fieber(d){
   if(rollt||kur)return;
-  const vor=Math.floor(grad);grad=Math.min(43,grad+d);zeigFieber();
-  const nach=Math.floor(grad);
-  if(nach>vor&&nach<43){notiz('hat '+nach+' Grad. Kein Mitleid.');if(nach>=40)regen(14)}
+  const vor=stufeF();grad=Math.min(43,grad+d);letzteHitze=performance.now();zeigFieber();
+  const nach=stufeF();
+  if(nach>vor&&nach<6){notiz('hat '+(37+nach)+' Grad. Kein Mitleid.');wumms(37+nach+' GRAD!','Fürze ×'+MAL[nach]);pups(1+nach*.4);if(nach>=2)regen(6+nach*5)}
   if(grad>=43)ueberhitzt();
 }
 function zeigFieber(){
-  $('grad').textContent=grad.toFixed(1).replace('.',',')+' °C';$('saft').style.width=4+(grad-37)*16+'%';
-  $('diag').textContent=DIAG.filter(d=>grad>=d[0]-.01).pop()[1];
-  const c=document.body.classList;c.toggle('f1',grad>=38);c.toggle('f2',grad>=39);c.toggle('f3',grad>=41);
+  const p=Math.min(100,(grad-37)/6*100),n=Math.min(5,stufeF());
+  $('grad').textContent=grad.toFixed(1).replace('.',',')+' °C';$('saft').style.width=Math.max(3,p)+'%';$('kopf').style.left=Math.max(3,p)+'%';
+  if(n===alteStufe)return;const hoch=n>alteStufe&&alteStufe>=0;alteStufe=n;
+  $('diag').textContent=DIAG[n][1];$('saft').style.setProperty('--heiss',HEISS[n]);$('mal').textContent='×'+MAL[n];$('kopf').innerHTML='<circle r="22" fill="'+HAUT[n]+'"/>'+MIENE[Math.min(4,n)];
+  if(hoch){$('mal').classList.remove('hopp');void $('mal').offsetWidth;$('mal').classList.add('hopp')}
+  const c=document.body.classList;c.toggle('f1',n>=1);c.toggle('f2',n>=2);c.toggle('f3',n>=4);if(typeof regale!=='undefined')zeigFurz();
 }
 function ueberhitzt(){
   rollt=true;pups(3);regen(30);notiz('ist umgekippt. Endlich Ruhe.');
-  const a=$('alles'),fertig=()=>{a.classList.remove('rolle');a.style.transformOrigin='';grad=37;rollt=false;zeigFieber();popup(['43 Grad erreicht','Du warst kurz tot. Oma hat dir auf den Bauch gehauen, jetzt geht es wieder.','Danke Oma','Lasst mich liegen'])};
+  const gew=Math.floor(Math.max(proK()/fm()*150,proS()/fm()*300));S.k++;dazu(gew);sicher();wumms('43 GRAD!','+'+zahl(gew)+' Fürze');
+  const a=$('alles'),fertig=()=>{a.classList.remove('rolle');a.style.transformOrigin='';grad=37;rollt=false;zeigFieber();popup(['Fieberkollaps Nummer '+S.k,'Du warst kurz tot. Dabei sind dir '+zahl(gew)+' Fürze entwichen. '+(S.k<=20?'Deine Fürze sind ab jetzt für immer 5 % stärker, insgesamt '+S.k*5+' %.':'Mehr als doppelt so stark geht nicht. Dein Darm hat eine Bauartzulassung.'),'Danke Oma','Nochmal!'])};
   if(ruhig.matches)return fertig();
   a.style.transformOrigin='50% '+(innerHeight/2-a.getBoundingClientRect().top)+'px';document.body.classList.remove('f3');a.classList.add('rolle');setTimeout(fertig,2250);
 }
+$('fieber').onclick=()=>popup(['Dein Fieber','Klick irgendwas auf dieser Seite an, dann steigt es. Je heißer, desto mehr Fürze bringt der Popo weiter unten, bis zu 12-mal so viel. Machst du nichts, kühlst du ab. Bei 43 Grad kippst du um und kassierst den Kollaps-Bonus.','Kapiert','Mir ist schlecht']);
 $('wickel').onclick=()=>{
   kur=!kur;if(kur){grad=37;zeigFieber();$('popup').hidden=true;$('regen').replaceChildren()}
-  $('wickel').textContent=kur?'Wieder krank':'Wadenwickel';notiz(kur?'macht Wadenwickel. Weichei.':'will wieder Fieber. Selber schuld.');
+  $('wickel').textContent=kur?'Fieber an':'Fieber aus';notiz(kur?'macht Wadenwickel. Weichei.':'will wieder Fieber. Selber schuld.');
 };
 function regen(n){
   if(ruhig.matches||kur)return;
@@ -490,8 +511,8 @@ const WARE=[['Dose Bohnen','Plus 1 pro Klick. Der Klassiker.',15,'k',1],['Onkel 
 const REICH=[[0,'nirgendwo, du Anfänger'],[20,'unter die Bettdecke'],[200,'Badezimmer, Tür zu'],[2000,'Nachbar klopft'],[2e4,'Baumarkt-Parkplatz'],[2e5,'ganz Bielefeld, falls es das gibt'],[3e6,'Autobahnkreuz, beide Richtungen'],[5e7,'Mond, dort gab es Beschwerden'],[1e9,'Außerirdische drehen wieder um'],[1e11,'Gott hat ein Fenster aufgemacht']];
 const EIN=['',' Tsd.',' Mio.',' Mrd.',' Bio.',' Pupsilliarden',' Stinkillionen',' Arschtilliarden',' Pofantastilliarden',' Mettigilliarden',' Rüdigillionen',' Omagillionen'];
 const zahl=n=>{let e=0;while(n>=1000&&e<EIN.length-1){n/=1000;e++}if(!(n<1000))return 'Viel zu viele';return (e?n.toFixed(1).replace('.',','):Math.floor(n))+EIN[e]};
-const roh=lade('db-furz',null),S={n:+roh?.n||0,g:+roh?.g||0,w:WARE.map((_,i)=>+roh?.w?.[i]||0),z:+roh?.z||Date.now()};
-const proK=()=>(1+WARE.reduce((a,w,i)=>a+(w[3]==='k'?w[4]*S.w[i]:0),0))*(1+.02*albumN)*(1+.01*stempelN),proS=()=>WARE.reduce((a,w,i)=>a+(w[3]==='s'?w[4]*S.w[i]:0),0)*(1+.02*albumN)*(1+.01*stempelN),preis=i=>Math.ceil(WARE[i][2]*1.17**S.w[i]);
+const roh=lade('db-furz',null),S={n:+roh?.n||0,g:+roh?.g||0,w:WARE.map((_,i)=>+roh?.w?.[i]||0),z:+roh?.z||Date.now(),k:Math.max(0,Math.floor(+roh?.k||0))},kollaps=()=>1+.05*Math.min(20,S.k);
+const proK=()=>(1+WARE.reduce((a,w,i)=>a+(w[3]==='k'?w[4]*S.w[i]:0),0))*fm()*kollaps()*(1+.02*albumN)*(1+.01*stempelN),proS=()=>WARE.reduce((a,w,i)=>a+(w[3]==='s'?w[4]*S.w[i]:0),0)*fm()*kollaps()*(1+.02*albumN)*(1+.01*stempelN),preis=i=>Math.ceil(WARE[i][2]*1.17**S.w[i]);
 $('laden').innerHTML=WARE.map((w,i)=>`<button data-i="${i}"><span>${w[0]} <i></i></span><small>${w[1]}</small><b></b></button>`).join('');
 const regale=[...$('laden').children];let stufe=-1;
 function zeigFurz(){
@@ -513,7 +534,8 @@ $('laden').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+
   S.n-=p;S.w[i]++;pups(2);fieber(.2);notiz('kauft '+WARE[i][0]+'.');zeigFurz();sicher()};
 const sicher=()=>{S.z=Date.now();merk('db-furz',S)};
 let letzt=performance.now();
-setInterval(()=>{const t=performance.now(),d=Math.min(8*3600,(t-letzt)/1000);letzt=t;if(proS()){dazu(proS()*d);zeigFurz()}},200);
+setInterval(()=>{const t=performance.now(),d=Math.min(8*3600,(t-letzt)/1000);letzt=t;if(proS()){dazu(proS()/(d>2?fm():1)*d);zeigFurz()}},200);
+setInterval(()=>{if(!rollt&&!kur&&!document.hidden&&grad>37&&performance.now()-letzteHitze>2500&&$('popup').hidden){grad=Math.max(37,grad-.012-(grad-37)*.004);zeigFieber()}},100);zeigFieber();
 setInterval(()=>S.g&&sicher(),5000);addEventListener('pagehide',()=>S.g&&sicher());zeigFurz();
 
 /* ---------- Flachwitze ---------- */
@@ -535,7 +557,7 @@ const zurueck=t=>{sicherheit=0;$('friss').textContent='Rüdiger, friss die Akte'
 $('friss').onclick=()=>{
   if(!sicherheit){sicherheit=1;$('friss').textContent='Ja, alles weg!';$('nix').hidden=false;$('rsagt').textContent='Echt jetzt? Deine Spielstände aus allen fünf Games, deine Fürze, dein Stickeralbum und deine Stempel sind dann weg, für immer. Offene Spiele vorher zumachen.';pups();return}
   for(const [,ks] of AKTE)for(const k of ks)try{localStorage.removeItem(k)}catch{}
-  S.n=S.g=0;S.w.fill(0);stufe=-1;$('neu').textContent='';zeigAlbum();zeigFurz();zeigAkte();
+  S.n=S.g=S.k=0;S.w.fill(0);stufe=-1;$('neu').textContent='';zeigAlbum();zeigFurz();zeigAkte();
   $('rsvg').classList.remove('mampf');void $('rsvg').getBoundingClientRect();$('rsvg').classList.add('mampf');
   [0,350,800,1500].forEach((t,i)=>setTimeout(()=>pups(i+1),t));notiz('lässt Rüdiger Beweise fressen.');fieber(.5);zurueck('Mampf. Rülps. Alles weg. Schmeckte nach Enttäuschung und Döner.');
 };
