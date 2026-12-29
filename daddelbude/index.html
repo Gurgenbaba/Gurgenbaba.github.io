@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Gurgenbabas Daddelbude</title>
-<meta name="claude:search" content="Gurgenbabas Daddelbude is a silly German landing page that collects free incremental browser games: One Giant Döner, 1000 Wege über die Mauer and Kaff ohne Ende. It looks like a loud fairground fever dream with a pickle on a flying toilet. Visitors start the games, click a fart clicker, draw flat jokes, raise the page's fever and get insulted. Also known as a game hub or arcade portal.">
+<meta name="claude:search" content="Gurgenbabas Daddelbude is a silly German landing page that collects free incremental browser games: One Giant Döner, 1000 Wege über die Mauer, Kaff ohne Ende and Pfleg los!. It looks like a loud fairground fever dream with a pickle on a flying toilet. Visitors start the games, click a fart clicker, draw flat jokes, raise the page's fever and get insulted. Also known as a game hub or arcade portal.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Drei kostenlose Browsergames, null Niveau: One Giant Döner, 1000 Wege über die Mauer und Kaff ohne Ende. Dazu ein Furz-Clicker, den keiner bestellt hat.">
+<meta name="description" content="Vier kostenlose Browsergames, null Niveau: One Giant Döner, 1000 Wege über die Mauer, Kaff ohne Ende und Pfleg los!. Dazu ein Furz-Clicker, den keiner bestellt hat.">
 <meta name="theme-color" content="#ff2e88">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Gurgenbabas Daddelbude">
-<meta property="og:description" content="Drei kostenlose Games, null Niveau. Bitte vorher aufs Klo gehen.">
+<meta property="og:description" content="Vier kostenlose Games, null Niveau. Bitte vorher aufs Klo gehen.">
 <meta property="og:url" content="https://gurgenbaba.github.io/daddelbude/">
 <meta property="og:image" content="https://gurgenbaba.github.io/daddelbude/vorschau.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -82,7 +82,7 @@ section{padding:clamp(48px,8vw,88px) 18px}
   <div class="strahl"></div><div class="boden"></div>
   <div class="kopf">
     <h1><span class="a">Gurgenbabas</span><span class="b">Daddelbude</span></h1>
-    <p>Drei Games, null Euro, null Niveau. Fass hier bitte alles an.</p>
+    <p>Vier Games, null Euro, null Niveau. Fass hier bitte alles an.</p>
   </div>
   <button class="typ" id="t-doener" aria-label="Döner anstupsen"><svg viewBox="0 0 200 270" stroke="#210b2c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
     <path d="M100 8v40" stroke="#ddd" stroke-width="9"/><circle cx="100" cy="34" r="19" fill="#a8326e"/><path d="M90 20q-7 14 0 29M110 20q7 14 0 29" fill="none" stroke-width="3"/>
@@ -128,9 +128,9 @@ section{padding:clamp(48px,8vw,88px) 18px}
 #games{background:var(--papier)}
 .oben{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:end;justify-content:space-between;margin-bottom:36px}
 .oben p{max-width:44ch;margin-top:12px}
-.regal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px;align-items:stretch}
+.regal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 26px;align-items:stretch}
 .kiste{display:flex;flex-direction:column;border:6px solid var(--tinte);border-radius:22px;overflow:hidden;color:#fff;box-shadow:0 10px 0 var(--tinte)}
-.kiste:nth-child(1){background:var(--rot);rotate:-1.2deg}.kiste:nth-child(2){background:#7a3fc4;rotate:.9deg}.kiste:nth-child(3){background:#2c7a1b;rotate:-.6deg}
+.kiste:nth-child(1){background:var(--rot);rotate:-1.2deg}.kiste:nth-child(2){background:#7a3fc4;rotate:.9deg}.kiste:nth-child(3){background:#2c7a1b;rotate:-.6deg}.kiste:nth-child(4){background:#0d5f6a;rotate:1deg}
 .kiste .bild{display:block;aspect-ratio:1200/630;width:100%;height:auto;object-fit:cover;border-bottom:6px solid var(--tinte);background:#7cc9f2}
 .kiste .txt{padding:20px 20px 24px;display:flex;flex-direction:column;gap:13px;flex:1}
 .kiste h3{font-size:27px}
@@ -139,10 +139,9 @@ section{padding:clamp(48px,8vw,88px) 18px}
 .kiste dt{white-space:nowrap}.kiste dd{margin:0;font-weight:700;text-align:right}
 .kiste q{font-size:16px;font-weight:400;quotes:"„" "“"}
 .kiste .knopf{margin-top:auto}
-.kiste .knopf[aria-disabled=true]{background:#d9d3c0}
 .kiste.dran{outline:10px solid var(--pink);outline-offset:4px}
 #urteil{font-size:20px;min-height:1.5em;margin-top:34px;text-align:center}
-@media(max-width:900px){.regal{grid-template-columns:minmax(0,520px);justify-content:center}}
+@media(max-width:700px){.regal{grid-template-columns:minmax(0,520px);justify-content:center}}
 </style>
 <section id="games"><div class="in">
   <div class="oben"><div><h2>Die Games, du Lauch</h2><p>Alle kostenlos, alle im Browser. Du zahlst nur mit deiner Lebenszeit, und die war eh schon verplant für Quatsch.</p></div>
@@ -158,22 +157,16 @@ section{padding:clamp(48px,8vw,88px) 18px}
       <dl><div><dt>Wege</dt><dd>1000, wir haben gezählt</dd></div><div><dt>Antrieb</dt><dd>überwiegend Darm</dd></div><div><dt>Landung</dt><dd>optional</dd></div></dl>
       <q>Früher hatten wir ja nichts. Jetzt hab ich ein Katapult.</q>
       <a class="knopf" href="https://gurgenbaba.github.io/1000-wege/">Oma abschießen</a></div></article>
-    <article class="kiste" id="k2">
-      <svg class="bild" viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Die Gurke rast auf dem Bobbycar durchs Dorf" stroke="#210b2c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
-        <rect width="1200" height="630" fill="#6fc6f3" stroke="none"/><circle cx="1050" cy="110" r="62" fill="#ffd21a"/><path d="M-20 400Q200 250 480 370T1220 330V650H-20Z" fill="#8bcf4f"/>
-        <path d="M70 420V250l105-90 105 90v170Z" fill="#fff6d8"/><path d="M45 262L175 145 305 262Z" fill="#d3201f"/><path d="M140 420v-90h70v90ZM100 270h44v40h-44ZM206 270h44v40h-44Z" fill="#7a4a24"/>
-        <path d="M860 410V230h230v180Z" fill="#ffc2da"/><path d="M835 240l140-110 140 110Z" fill="#7a3fc4"/><path d="M900 270h70v64h-70Z" fill="#fff"/><circle cx="935" cy="296" r="20" fill="#ffd9b8"/><path d="M910 290q25-44 50 0" fill="#e8e6ee"/><path d="M1010 410v-90h50v90Z" fill="#7a4a24"/>
-        <path d="M-20 430h1240v220H-20Z" fill="#5b5563"/><path d="M40 530h110M260 530h110M900 530h110M1100 530h110" stroke="#fff" stroke-width="12"/>
-        <path d="M420 330v110M330 235h190v96H330Z" fill="#ffd21a"/><text x="425" y="297" font-family="Bude,Impact" font-size="29" text-anchor="middle" fill="#210b2c" stroke="none">Pupsdorf</text>
-        <path d="M400 470H300M420 510H270M400 550H320" stroke="#fff"/>
-        <g transform="rotate(-9 640 440)"><path d="M590 400V250q0-70 60-70t60 70V400Z" fill="#4fa62d"/><path d="M612 250v70M692 290v60" stroke="#8fd45f"/><path d="M588 240h56v18q0 18-26 18t-28-22ZM664 240h60l-6 18q-6 18-26 18t-26-20ZM640 246h26" fill="#210b2c"/><path d="M640 306q24 20 48-4" fill="none"/><path d="M684 298l58-14 5 16-58 14Z" fill="#8a4b22"/><path d="M700 340l90 34" />
-        <path d="M480 400h250l40-46h50l44 60q36 10 32 62H470q-30-46 10-76Z" fill="#d3201f"/><path d="M786 356l-24-34h50" fill="none"/><circle cx="548" cy="484" r="44" fill="#210b2c"/><circle cx="548" cy="484" r="16" fill="#fff"/><circle cx="818" cy="484" r="44" fill="#210b2c"/><circle cx="818" cy="484" r="16" fill="#fff"/></g>
-        <g transform="rotate(38 1010 330)"><path d="M975 330l35-90 35 90Z" fill="#d3201f"/><circle cx="1010" cy="345" r="28" fill="#ffd9b8"/><path d="M984 354q26 70 52 0Z" fill="#fff"/><path d="M975 400h70v56h-70Z" fill="#2c6fd6"/></g>
-      </svg>
+    <article class="kiste" id="k2"><img class="bild" src="kaff.jpg" alt="Die Gurke auf dem Bobbycar mitten im Dorf" width="900" height="472" loading="lazy">
       <div class="txt"><h3>Kaff ohne Ende</h3><p>Eine Gurke will nur kurz Pfand wegbringen. Der Automat ist kaputt. Im nächsten Dorf auch. Seitdem brennt ein Landkreis.</p>
       <dl><div><dt>Dörfer</dt><dd>zu viele</dd></div><div><dt>Einwohner</dt><dd>beleidigt</dd></div><div><dt>Gartenzwerge</dt><dd>keine mehr</dd></div></dl>
       <q>Ich hab das alles aufgeschrieben, Sie Gewürzgurke!</q>
-      <a class="knopf" id="kaff" aria-disabled="true" href="https://gurgenbaba.github.io/kaff-ohne-ende/">Gurke steht im Stau</a></div></article>
+      <a class="knopf" href="https://gurgenbaba.github.io/kaff-ohne-ende/">Dorf verwüsten</a></div></article>
+    <article class="kiste" id="k3"><img class="bild" src="pfleg.jpg" alt="Erna schaut zu, wie ein Pfirsich geputzt wird" width="900" height="472" loading="lazy">
+      <div class="txt"><h3>Pfleg los!</h3><p>Du hast einen Waschlappen, einen sehr dreckigen Pfirsich und Erna. Erna leitet hier alles. Sie weiß nur nicht mehr, was.</p>
+      <dl><div><dt>Personal</dt><dd>Justin, leider</dd></div><div><dt>Währung</dt><dd>Eierlikör</dd></div><div><dt>Gefeuert</dt><dd>täglich, schriftlich</dd></div></dl>
+      <q>Wer hat dir das Wischen beigebracht? Ein Maulwurf?</q>
+      <a class="knopf" href="https://gurgenbaba.github.io/pfleg-los/">Lappen nass machen</a></div></article>
   </div>
   <p id="urteil" aria-live="polite"></p>
 </div></section>
@@ -392,18 +385,14 @@ const BAND=['+++ Mann (43) findet Niveau wieder, gibt es sofort zurück +++','++
 {const s=BAND.map(t=>'<span>'+t+'</span>').join('');$('band').innerHTML=s+'<span aria-hidden="true">'+BAND.join('</span><span aria-hidden="true">')+'</span>'}
 
 /* ---------- Games ---------- */
-const kaff=$('kaff');
-kaff.onclick=e=>{if(kaff.getAttribute('aria-disabled')==='true'){e.preventDefault();$('urteil').textContent='Die Gurke parkt noch in zweiter Reihe. Kaff ohne Ende ist hier noch nicht online, komm später wieder.';pups();fieber(.2);notiz('will ins Kaff. Kaff will nicht.')}};
-// Sobald das Spiel online liegt, geht der Knopf von selbst auf
-if(location.hostname==='gurgenbaba.github.io')fetch(kaff.href,{method:'HEAD'}).then(r=>{if(r.ok){kaff.setAttribute('aria-disabled','false');kaff.textContent='Dorf verwüsten'}}).catch(()=>{});
-const URTEIL=[['Döner. Dein Gesicht hat nach Fett gerufen.','Döner. Mehr als drehen kapierst du eh nicht.','Döner. Der hört dir wenigstens zu.'],['Die Mauer. Du rennst doch sonst auch immer dagegen.','Oma fliegt. Einer in der Familie muss es ja zu was bringen.','Die Mauer. 1000 Wege und du findest trotzdem den falschen.'],['Kaff ohne Ende. Also Heimat.','Kaff ohne Ende. Der Dorftrottel wird noch gesucht.','Kaff ohne Ende. Sogar die Gurke ist klüger als du.']];
+const URTEIL=[['Döner. Dein Gesicht hat nach Fett gerufen.','Döner. Mehr als drehen kapierst du eh nicht.','Döner. Der hört dir wenigstens zu.'],['Die Mauer. Du rennst doch sonst auch immer dagegen.','Oma fliegt. Einer in der Familie muss es ja zu was bringen.','Die Mauer. 1000 Wege und du findest trotzdem den falschen.'],['Kaff ohne Ende. Also Heimat.','Kaff ohne Ende. Der Dorftrottel wird noch gesucht.','Kaff ohne Ende. Sogar die Gurke ist klüger als du.'],['Pfleg los! Such dir schon mal ein Zimmer aus.','Pfleg los! Endlich putzt du mal was.','Pfleg los! Erna braucht jemanden zum Feuern.']];
 let dreht=false;
 $('rad').onclick=()=>{
   if(dreht)return;dreht=true;fieber(.3);notiz('kann nicht mal ein Spiel aussuchen.');
-  const offen=[0,1,2].filter(i=>i<2||kaff.getAttribute('aria-disabled')==='false'),z=pick(offen),k=[0,1,2].map(i=>$('k'+i));let n=0;
+  const z=zz(4),k=[0,1,2,3].map(i=>$('k'+i));let n=0;
   $('urteil').textContent='Die Gurke denkt nach. Das dauert.';
-  (function tick(){k.forEach((e,i)=>e.classList.toggle('dran',i===n%3));
-    if(n>=9&&n%3===z){dreht=false;$('urteil').textContent=pick(URTEIL[z]);pups(2);k[z].scrollIntoView({block:'center',behavior:ruhig.matches?'auto':'smooth'});setTimeout(()=>k[z].classList.remove('dran'),4000);return}
+  (function tick(){k.forEach((e,i)=>e.classList.toggle('dran',i===n%4));
+    if(n>=9&&n%4===z){dreht=false;$('urteil').textContent=pick(URTEIL[z]);pups(2);k[z].scrollIntoView({block:'center',behavior:ruhig.matches?'auto':'smooth'});setTimeout(()=>k[z].classList.remove('dran'),4000);return}
     n++;setTimeout(tick,70+n*22)})();
 };
 
