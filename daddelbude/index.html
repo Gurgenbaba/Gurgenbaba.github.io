@@ -247,7 +247,42 @@ section{padding:clamp(48px,8vw,88px) 18px}
     <rect x="10" y="316" width="380" height="34" rx="8" fill="#fff"/><path d="M110 316q-14-44 40-40h50q16 20-4 34ZM290 316q14-44-40-36" fill="#ff2e88"/><ellipse cx="200" cy="318" rx="104" ry="20" fill="#ffd21a"/>
     <path d="M168 286l66-10 8 42-66 6Z" fill="#fffdf0"/><path d="M182 294l40-6M184 306l34-5" stroke-width="4"/><path d="M240 296l30-34" stroke="#d3201f" stroke-width="9"/>
   </svg>
-  <div><h2>Hildegard hat alles gesehen</h2><p class="worte">Sie hängt seit 1961 am Fenster und führt Protokoll über dich. Keine Sorge, der Zettel bleibt in deinem Browser. Peinlich ist er trotzdem.</p><ol id="zettel"></ol></div>
+  <div><h2>Hildegard hat alles gesehen</h2><p class="worte">Sie hängt seit 1961 am Fenster und führt Protokoll über dich. Keine Sorge, der Zettel bleibt in deinem Browser und ist beim Neuladen weg. Peinlich ist er trotzdem.</p><ol id="zettel"></ol></div>
+</div></section>
+
+<style>
+#akte{background:var(--gurke);border-top:6px solid var(--tinte)}
+.amt{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px 48px;align-items:center}
+.amt svg{display:block;width:min(400px,100%);margin:auto;overflow:visible}
+#akte .worte{margin:12px 0 20px;max-width:54ch}
+#ordner{background:var(--papier);border:5px solid var(--tinte);border-radius:14px;padding:6px 18px;margin:0 0 20px;list-style:none;rotate:-.7deg}
+#ordner li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:3px dotted #210b2c55}
+#ordner li:last-child{border:0}#ordner b{text-align:right;color:var(--rot)}
+.fress{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.fress p{flex-basis:100%;min-height:1.5em}
+#akte a{color:inherit}
+#maul{transform-box:fill-box;transform-origin:50% 0}
+.mampf #maul{animation:mampf .22s ease-in-out 9 alternate}.mampf #ruedi{animation:wackel .44s ease-in-out 5;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes mampf{to{transform:scaleY(2.6)}}
+@media(max-width:800px){.amt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="akte"><div class="in amt">
+  <div><h2>Rüdigers Akte über dich</h2><p class="worte">Onkel Rüdiger ist unser Datenschutzbeauftragter. Er hat die Schulung verschlafen, aber er kann den Mund halten, solange was drin ist. Das hier weiß dein Browser über dein Gezocke. Wir selbst wissen: nix.</p>
+  <ul id="ordner"></ul>
+  <div class="fress"><button class="knopf" id="friss">Rüdiger, friss die Akte</button><button class="knopf" id="nix" style="background:#fff" hidden>Nein, Finger weg!</button><p id="rsagt" aria-live="polite">Nachtisch wäre jetzt gut.</p></div>
+  <p>Für Erwachsene gibt es die <a href="https://gurgenbaba.github.io/datenschutz.html">ernste Datenschutzerklärung</a>.</p></div>
+  <svg id="rsvg" viewBox="0 0 400 420" stroke="#210b2c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Onkel Rüdiger im Feinripp mit Gabel"><g id="ruedi">
+    <path d="M60 420Q40 250 130 226H270Q360 250 340 420Z" fill="#fff"/><path d="M130 226Q140 276 200 278T270 226L252 214H148Z" fill="#ffc79c"/>
+    <path d="M112 300v120M150 318v102M200 326v94M250 318v102M288 300v120" stroke="#d9d3e2" stroke-width="5"/><path d="M178 262l6 8M200 266v9M222 262l-6 8" stroke-width="4"/>
+    <path d="M96 246Q20 280 30 360l40 8Q74 320 112 300Z" fill="#ffc79c"/><path d="M304 246Q384 270 372 190l-38-2Q334 230 288 296Z" fill="#ffc79c"/>
+    <path d="M352 200V96M330 60v34q0 14 22 14t22-14V60M352 60v40" fill="none"/><path d="M226 380q20-40 52-14t-14 38-38-24Z" fill="#b5652c"/><circle cx="252" cy="384" r="4"/>
+    <path d="M112 130Q108 34 200 34T288 130Q296 236 200 236T112 130Z" fill="#ffc79c"/><circle cx="108" cy="140" r="17" fill="#ffc79c"/><circle cx="292" cy="140" r="17" fill="#ffc79c"/>
+    <path d="M124 70Q160 30 200 44M150 44Q200 18 262 62M136 56Q190 26 236 44" fill="none" stroke-width="5"/>
+    <circle cx="164" cy="116" r="21" fill="#fff"/><circle cx="238" cy="112" r="25" fill="#fff"/><circle cx="170" cy="120" r="7" fill="#210b2c"/><circle cx="230" cy="106" r="7" fill="#210b2c"/>
+    <path d="M182 138Q200 124 218 138 226 164 200 164T182 138Z" fill="#ff8f7a"/>
+    <g id="maul"><path d="M160 184Q200 176 242 184 236 212 200 212T160 184Z" fill="#7a1326"/><path d="M178 184h16v10h-16ZM206 184h14v9h-14Z" fill="#fff6d8" stroke-width="4"/></g>
+    <path d="M146 182Q172 158 200 172 228 158 256 182 226 190 200 182 174 190 146 182Z" fill="#7a4a24"/>
+    <path d="M128 196l3 6M144 214l4 5M268 196l-3 6M252 214l-4 5M272 176l-3 5" stroke-width="4"/>
+  </g></svg>
 </div></section>
 
 <style>
@@ -424,7 +459,7 @@ $('laden').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+
 const sicher=()=>{S.z=Date.now();merk('db-furz',S)};
 let letzt=performance.now();
 setInterval(()=>{const t=performance.now(),d=Math.min(8*3600,(t-letzt)/1000);letzt=t;if(proS()){dazu(proS()*d);zeigFurz()}},200);
-setInterval(sicher,5000);addEventListener('pagehide',sicher);zeigFurz();
+setInterval(()=>S.g&&sicher(),5000);addEventListener('pagehide',()=>S.g&&sicher());zeigFurz();
 
 /* ---------- Flachwitze ---------- */
 const WITZE=[['Was macht eine Gurke beim Arzt?','Sie lässt sich einlegen.'],['Warum ist der Döner immer müde?','Weil er sich den ganzen Tag dreht und nie ankommt.'],['Was sagt der große Furz zum kleinen?','Geh vor, ich mach das Licht aus.'],['Warum hat Rüdiger eine Leiter mit in die Kneipe genommen?','Weil die Getränke aufs Haus gingen.'],['Was ist braun und klebt an der Wand?','Rüdiger hatte recht, das war kein Schokopudding.'],['Wie nennt man einen Bumerang, der nicht zurückkommt?','Meinen Vater. Der wollte nur Döner holen.'],['Was macht ein Clown im Büro?','Faxen.'],['Was ist orange und geht über die Berge?','Eine Wanderine. Ihr Freund war matschig.'],['Warum dürfen Gurken nicht Auto fahren?','Sie sind ständig eingelegt. In die Kurve.'],['Was liegt am Strand und spricht undeutlich?','Eine Nuschel. Oder Onkel Rüdiger nach Bier acht.'],['Was macht Oma auf dem Klo mit einem Helm?','Bohnensuppe. Sicherheit geht vor.'],['Wie heißt der Bruder von Elvis, der immer pupst?','Pfffrtslay.'],['Was sagt die Null zur Acht?','Schicker Gürtel, Dicke.'],['Warum klauen Dörfler keine Blitzer?','Das sind die einzigen Fotos von ihnen.'],['Was ist der Unterschied zwischen dir und einem Klo?','Das Klo wird gebraucht.'],['Kommt ein Pferd in die Bar.','Barkeeper: „Was darf es sein?“ Pferd: „Ein Gespräch ohne Witz über mein Gesicht.“'],['Was ist grün und klopft an die Tür?','Ein Klopfsalat. Mach nicht auf, der will über Vitamine reden.'],['Warum nimmt der Klempner keine Drogen?','Er hat schon genug Scheiße in der Leitung.'],['Was steht im Wald und macht Muh?','Eine Kuh. Nicht alles ist ein Witz, Kevin.'],['Wie nennt man ein Dorf mit zwei Ampeln?','Größenwahnsinnig.'],['Was hat vier Beine und kann fliegen?','Zwei Omas. Haben wir ausprobiert, siehe Game Nummer zwei.'],['Warum steht ein Pils im Wald?','Weil die Tannen zapfen.'],['Was sagt der Popo zur Unterhose?','Du, ich muss dir was sagen. Es tut mir so leid.'],['Wie viele Rüdigers braucht man für eine Glühbirne?','Keinen. Er sitzt gern im Dunkeln und isst Mett.'],['Was ist unsichtbar und riecht nach Karotte?','Ein Hasenfurz.'],['Warum hat das Skelett nicht mitgegrillt?','Es hatte keinen Magen dafür. Und keinen Grill. Und keine Freunde.'],['Was macht ein Pirat am Computer?','Er drückt die Enter-Taste. Dann heult er, weil WLAN.'],['Wie nennt man einen dicken Vegetarier?','Biotonne. Sagt Hildegard, nicht ich.'],['Was ist das Gegenteil von Niveau?','Du bist hier. Dreh dich mal um.'],['Kennst du den Witz mit dem Bus?','Ich auch nicht. Der kommt hier nur dienstags.'],['Warum weint die Zwiebel?','Sie hat dich beim Schneiden gesehen.'],['Was sagt ein Gartenzwerg im Sturm?','Nichts. Er ist aus Ton, du Eimer.'],['Was ist weiß und stört beim Frühstück?','Eine Lawine. Oder Onkel Rüdiger in Feinripp.'],['Wieso gehen Ameisen nicht in die Kirche?','Weil sie Insekten sind.'],['Was macht man mit einem Hund ohne Beine?','Um die Häuser ziehen.'],['Warum ist der Mathelehrer im Schwimmbad untergegangen?','Er wollte die Wurzel ziehen und hat den Stöpsel erwischt.']];
@@ -436,8 +471,24 @@ $('noch').onclick=()=>{witz();$('richter').textContent=ziehR();fieber(.3);notiz(
 $('buh').onclick=()=>{$('richter').textContent=ziehB();pups(2);fieber(.2);notiz('buht. Hält sich für was Besseres.')};
 witz();
 
+/* ---------- Rüdigers Akte ---------- */
+const AKTE=[['One Giant Döner',['one-giant-doener','one-giant-doener-pref'],'Gramm Fleisch'],['1000 Wege',['1000-wege','1000-wege-pref'],'Omas im Anflug'],['Kaff ohne Ende',['kaff-ohne-ende'],'Pfandflaschen'],['Pfleg los!',['pfleglos1'],'feuchte Lappen'],['Furz-Clicker',['db-furz','db-ton'],'Kubikmeter Mief']];
+const hol=k=>{try{return localStorage.getItem(k)||''}catch{return ''}};
+const zeigAkte=()=>$('ordner').replaceChildren(...AKTE.map(([n,ks,e])=>{const g=ks.reduce((a,k)=>a+hol(k).length,0),li=document.createElement('li'),b=document.createElement('b');b.textContent=g?g.toLocaleString('de-DE')+' '+e:'nix, du Feigling';li.append(n,b);return li}));
+let sicherheit=0;
+const zurueck=t=>{sicherheit=0;$('friss').textContent='Rüdiger, friss die Akte';$('nix').hidden=true;$('rsagt').textContent=t};
+$('friss').onclick=()=>{
+  if(!sicherheit){sicherheit=1;$('friss').textContent='Ja, alles weg!';$('nix').hidden=false;$('rsagt').textContent='Echt jetzt? Deine Spielstände aus allen vier Games und deine Fürze sind dann weg, für immer. Offene Spiele vorher zumachen.';pups();return}
+  for(const [,ks] of AKTE)for(const k of ks)try{localStorage.removeItem(k)}catch{}
+  S.n=S.g=0;S.w.fill(0);stufe=-1;zeigFurz();zeigAkte();
+  $('rsvg').classList.remove('mampf');void $('rsvg').getBoundingClientRect();$('rsvg').classList.add('mampf');
+  [0,350,800,1500].forEach((t,i)=>setTimeout(()=>pups(i+1),t));notiz('lässt Rüdiger Beweise fressen.');fieber(.5);zurueck('Mampf. Rülps. Alles weg. Schmeckte nach Enttäuschung und Döner.');
+};
+$('nix').onclick=()=>{zurueck('Schade. Dann ess ich halt wieder den Drucker.');notiz('gönnt Rüdiger nicht mal eine Akte.')};
+zeigAkte();setInterval(()=>{if(!document.hidden)zeigAkte()},5200);
+
 /* ---------- Pop-ups wie früher ---------- */
-const POP=[['Keks-Hinweis','Wir haben keine Kekse. Rüdiger hat sie gefressen. Gespeichert wird nur dein Furzstand, und der bleibt in deinem Browser.','Schade','Frechheit'],['Glückwunsch, du Pfosten','Du bist ungefähr der dritte Besucher. Du gewinnst: nichts. Versand übernimmst du.','Nichts annehmen','Nichts ablehnen'],['Heiße Gurken in deiner Nähe','Sie sind 40 Grad, liegen in der Sonne und wollen nur gegessen werden.','Lecker','Hilfe'],['Dein Klo wurde aktualisiert','Version 2.0 spült jetzt auch nach oben. Bitte aufstehen und neu starten.','Neu starten','Zu spät'],['Newsletter?','Einmal pro Woche ein Foto von Rüdigers Fuß. Wir fragen nicht nach deiner Adresse, wir haben Würde. Kleiner Scherz.','Nein','Um Gottes willen nein']];
+const POP=[['Keks-Hinweis','Wir haben keine Kekse. Rüdiger hat sie gefressen. Gespeichert werden nur dein Furzstand und dein Tonschalter, und beides bleibt in deinem Browser.','Schade','Frechheit'],['Glückwunsch, du Pfosten','Du bist ungefähr der dritte Besucher. Du gewinnst: nichts. Versand übernimmst du.','Nichts annehmen','Nichts ablehnen'],['Heiße Gurken in deiner Nähe','Sie sind 40 Grad, liegen in der Sonne und wollen nur gegessen werden.','Lecker','Hilfe'],['Dein Klo wurde aktualisiert','Version 2.0 spült jetzt auch nach oben. Bitte aufstehen und neu starten.','Neu starten','Zu spät'],['Newsletter?','Einmal pro Woche ein Foto von Rüdigers Fuß. Wir fragen nicht nach deiner Adresse, wir haben Würde. Kleiner Scherz.','Nein','Um Gottes willen nein']];
 let pIdx=0,flucht=0;
 function popup(p){$('pt').textContent=p[0];$('px').textContent=p[1];$('pa').textContent=p[2];$('pb').textContent=p[3];$('pb').style.translate='';flucht=0;$('popup').hidden=false}
 const naechst=ms=>setTimeout(()=>{if(kur||rollt||!$('popup').hidden||document.hidden)return naechst(15000);if(pIdx<POP.length)popup(POP[pIdx++])},ms);
