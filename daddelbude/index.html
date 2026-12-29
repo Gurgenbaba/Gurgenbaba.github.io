@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Gurgenbabas Daddelbude</title>
+<meta name="claude:search" content="Gurgenbabas Daddelbude is a silly German landing page that collects free incremental browser games: One Giant Döner, 1000 Wege über die Mauer and Kaff ohne Ende. It looks like a loud fairground fever dream with a pickle on a flying toilet. Visitors start the games, click a fart clicker, draw flat jokes, raise the page's fever and get insulted. Also known as a game hub or arcade portal.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Drei kostenlose Browsergames, null Niveau: One Giant Döner, 1000 Wege über die Mauer und Kaff ohne Ende. Dazu ein Furz-Clicker, den keiner bestellt hat.">
+<meta name="theme-color" content="#ff2e88">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gurgenbabas Daddelbude">
+<meta property="og:description" content="Drei kostenlose Games, null Niveau. Bitte vorher aufs Klo gehen.">
+<meta property="og:url" content="https://gurgenbaba.github.io/daddelbude/">
+<meta property="og:image" content="https://gurgenbaba.github.io/daddelbude/vorschau.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff2e88'/%3E%3Crect x='20' y='6' width='24' height='52' rx='12' fill='%234fa62d' stroke='%23210b2c' stroke-width='3'/%3E%3Cpath d='M16 20h14v8H18zM34 20h14l-2 8H34zM28 22h8' fill='%23210b2c' stroke='%23210b2c' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Bude;src:url(schrift/bowlby.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Comic;src:url(schrift/comic-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Comic;src:url(schrift/comic-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--pink:#ff2e88;--senf:#ffd21a;--gurke:#4fa62d;--tinte:#210b2c;--papier:#fff6d8;--rot:#d3201f}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--pink);color:var(--tinte);font:700 17px/1.45 Comic,"Comic Sans MS","Comic Sans",cursive;overflow-x:clip}
+h1,h2,h3{font-family:Bude,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,6vw,52px)}
+p{margin:0}
+section{padding:clamp(48px,8vw,88px) 18px}
+.in{max-width:1160px;margin:auto}
+.knopf{font:400 17px/1.1 Bude,Impact,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 20px;border:4px solid var(--tinte);border-radius:14px;background:var(--senf);color:var(--tinte);box-shadow:0 6px 0 var(--tinte);cursor:pointer;text-decoration:none;text-align:center}
+.knopf:hover{transform:translateY(-2px) rotate(-1deg)}
+.knopf:active{transform:translateY(6px);box-shadow:none}
+:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 9px var(--tinte)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#leiste{position:sticky;top:0;z-index:30;display:flex;gap:10px;align-items:center;background:var(--tinte);color:#fff;padding:7px 12px}
+#fieber{flex:1;display:flex;align-items:center;gap:10px}
+#grad{font:400 18px/1 Bude,Impact,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rohr{flex:1;max-width:420px;height:16px;border:3px solid #fff;border-radius:9px;overflow:hidden}
+.rohr i{display:block;height:100%;width:4%;background:var(--pink);transition:width .4s}
+#diag{font-size:15px;white-space:nowrap}
+#leiste button{font:700 15px/1.1 Comic,cursive;min-height:44px;padding:4px 12px;border:2px solid #fff;border-radius:10px;background:none;color:#fff;cursor:pointer}
+@media(max-width:820px){#diag{display:none}}
+</style>
+<header id="leiste">
+  <div id="fieber"><span id="grad">37,0 °C</span><span class="rohr"><i id="saft"></i></span><span id="diag">Noch stabil</span></div>
+  <button id="wickel">Wadenwickel</button>
+  <button id="ton" aria-pressed="true">Ton an</button>
+</header>
+
+<main id="alles">
+<style>
+#start{position:relative;overflow:hidden;padding:0;height:min(820px,calc(100svh - 58px));min-height:590px;background:var(--pink)}
+#start .strahl{position:absolute;left:50%;top:62%;width:260vmax;aspect-ratio:1;margin:-130vmax;background:repeating-conic-gradient(#ff2e88 0 12deg,#ff5a5f 12deg 24deg);animation:dreh 90s linear infinite}
+@keyframes dreh{to{transform:rotate(360deg)}}
+#start .boden{position:absolute;inset:auto -10% -90px;height:clamp(180px,30%,260px);background:var(--gurke);border-top:6px solid var(--tinte);border-radius:50% 50% 0 0/60px 60px 0 0}
+#start .kopf{position:relative;z-index:3;text-align:center;padding:clamp(22px,4.5vh,48px) 16px 0;pointer-events:none}
+#start h1{font-size:clamp(42px,10.5vw,118px);line-height:.92;color:var(--senf);-webkit-text-stroke:clamp(7px,1.3vw,14px) var(--tinte);paint-order:stroke fill;filter:drop-shadow(0 7px 0 var(--tinte))}
+#start h1 span{display:block}
+#start h1 .a{position:relative;z-index:1;font-size:.55em;color:#fff;transform:rotate(-3deg);margin-bottom:.12em}
+#start h1 .b{transform:rotate(1.5deg)}
+#start .kopf p{display:inline-block;background:var(--papier);border:4px solid var(--tinte);border-radius:12px;padding:7px 14px;margin-top:18px;transform:rotate(-1.5deg);font-size:clamp(16px,2vw,21px);max-width:34ch}
+.typ{position:absolute;z-index:2;background:none;border:0;padding:0;cursor:pointer;color:inherit}
+.typ svg{display:block;width:100%;height:auto;overflow:visible}
+#t-gurke{width:clamp(180px,27vw,330px);left:50%;bottom:26px;margin-left:calc(clamp(180px,27vw,330px)/-2);z-index:4}
+#t-gurke svg{animation:schweb 3.2s ease-in-out infinite}
+#t-doener{width:clamp(118px,19vw,240px);left:max(2%,calc(50% - 560px));bottom:34px}
+#t-doener svg{animation:wackel 1.1s ease-in-out infinite;transform-origin:50% 100%}
+#t-oma{width:clamp(130px,21vw,265px);right:max(1%,calc(50% - 570px));bottom:clamp(120px,24%,190px)}
+#t-oma svg{animation:schweb 2.6s ease-in-out infinite reverse}
+@keyframes schweb{50%{transform:translateY(-16px) rotate(4deg)}}
+@keyframes wackel{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@media(max-width:600px){#start{height:min(690px,calc(100svh - 58px))}#start h1{font-size:12vw}#t-gurke{width:56vw;margin-left:-24vw}#t-doener{width:35vw;left:0;bottom:16px}#t-oma{width:39vw;right:2%;bottom:auto;top:clamp(215px,37%,270px)}}
+.blase{position:absolute;z-index:9;left:50%;bottom:calc(100% - 8px);translate:-50% 0;width:max-content;max-width:210px;background:#fff;border:4px solid var(--tinte);border-radius:18px;padding:9px 13px;font:700 16px/1.25 Comic,cursive;pointer-events:none}
+#t-oma .blase{left:auto;right:0;translate:none}#t-doener .blase{left:0;translate:none}
+</style>
+<section id="start" aria-label="Willkommen">
+  <div class="strahl"></div><div class="boden"></div>
+  <div class="kopf">
+    <h1><span class="a">Gurgenbabas</span><span class="b">Daddelbude</span></h1>
+    <p>Drei Games, null Euro, null Niveau. Fass hier bitte alles an.</p>
+  </div>
+  <button class="typ" id="t-doener" aria-label="Döner anstupsen"><svg viewBox="0 0 200 270" stroke="#210b2c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M100 8v40" stroke="#ddd" stroke-width="9"/><circle cx="100" cy="34" r="19" fill="#a8326e"/><path d="M90 20q-7 14 0 29M110 20q7 14 0 29" fill="none" stroke-width="3"/>
+    <path d="M74 212v34h-22M126 212v34h22" fill="none"/>
+    <path d="M34 52Q100 34 166 52Q168 74 158 88Q164 104 150 120Q156 138 142 152Q146 172 132 184L128 214Q100 224 72 214L68 184Q54 172 58 152Q44 138 50 120Q36 104 42 88Q32 74 34 52Z" fill="#b5652c"/>
+    <path d="M42 88Q100 106 158 88M50 120Q100 138 150 120M58 152Q100 168 142 152M68 184Q100 196 132 184" fill="none" stroke="#6f3412" stroke-width="5"/>
+    <path d="M40 104L8 128M152 104L188 82" fill="none"/><path d="M184 88L196 34Q204 60 190 90Z" fill="#eee" stroke-width="4"/>
+    <circle cx="80" cy="88" r="15" fill="#fff"/><circle cx="120" cy="86" r="19" fill="#fff"/><circle cx="84" cy="90" r="5" fill="#210b2c"/><circle cx="114" cy="90" r="6" fill="#210b2c"/>
+    <path d="M60 116q20-14 40 0q20-14 40 0q-20 14-40 6q-20 8-40-6Z" fill="#210b2c" stroke-width="3"/><path d="M84 134q16 20 34 0Z" fill="#d3201f" stroke-width="4"/>
+  </svg></button>
+  <button class="typ" id="t-gurke" aria-label="Gurke auf dem Klo anstupsen"><svg viewBox="0 0 280 330" stroke="#210b2c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <g><path d="M104 306q-20 26 0 44q4-14 14-18q6 20 22 30q16-10 22-30q10 4 14 18q20-18 0-44Z" fill="#ffd21a"/><path d="M122 306q-8 20 18 38q26-18 18-38Z" fill="#ff7a1a" stroke-width="4"/></g>
+    <path d="M34 128h42v92H34z" fill="#fff" transform="translate(-6 0)"/><path d="M22 118h54v18H22z" fill="#e9e4f2"/><path d="M58 220h166q4 56-54 66l8 24H84l8-26q-34-10-40-64Z" fill="#fff"/><path d="M46 206h186a10 10 0 0 1 0 22H46Z" fill="#e9e4f2"/>
+    <path d="M100 218V80Q100 20 146 20T192 80V218Z" fill="#4fa62d"/><path d="M116 70v60M118 156v30M176 122v60M174 60v18" stroke="#8fd45f" stroke-width="7"/>
+    <path d="M192 206q44 0 48 34l-4 42M176 210q30 8 32 34l-2 44" fill="none" stroke="#4fa62d" stroke-width="20"/><path d="M192 196q54 0 58 44l-4 40M172 220q24 6 26 28l-2 38" fill="none" stroke-width="3" opacity=".0"/>
+    <path d="M226 280h32q8 14-2 16h-32ZM196 288h32q8 14-2 16h-32Z" fill="#d3201f"/>
+    <path d="M94 78h44v14q0 16-20 16t-22-18ZM152 78h48l-4 14q-4 16-22 16t-20-16ZM138 82h16" fill="#210b2c"/><path d="M104 86l12 0M162 86l12 0" stroke="#fff" stroke-width="4"/>
+    <path d="M130 134q22 14 46-4" fill="none"/><path d="M170 128l44-12 5 13-44 12Z" fill="#8a4b22" stroke-width="4"/><path d="M214 116l10-3 4 13-9 3Z" fill="#ff7a1a" stroke-width="4"/><path d="M232 108q-10-14 2-24t0-26" fill="none" stroke="#fff" stroke-width="6"/>
+    <path d="M104 160q-34 8-28 36M190 160l34 14" fill="none"/><path d="M218 158h42v50h-42zM226 172h26M226 184h18M226 196h24" fill="#fff6d8" stroke-width="4"/>
+    <path d="M50 158q-12 0-12 14v8h24v-8q0-14-12-14Z" fill="#ffd21a" stroke-width="4"/>
+  </svg></button>
+  <button class="typ" id="t-oma" aria-label="Oma in der Badewanne anstupsen"><svg viewBox="0 0 250 230" stroke="#210b2c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M222 120l22-18M226 140h22M222 160l20 16" stroke="#fff"/>
+    <path d="M78 120q-8-54 44-54t44 54Z" fill="#7d4fd0"/><circle cx="122" cy="52" r="34" fill="#ffd9b8"/>
+    <path d="M86 50q-12-44 36-44t36 44q-14-22-36-22T86 50Z" fill="#e8e6ee"/><circle cx="122" cy="6" r="15" fill="#e8e6ee"/>
+    <circle cx="108" cy="52" r="11" fill="#fff"/><circle cx="138" cy="52" r="11" fill="#fff"/><path d="M119 52h8" /><circle cx="105" cy="53" r="3"/><circle cx="135" cy="53" r="3"/><path d="M106 72q18 12 34-2" fill="none"/>
+    <path d="M84 96L42 60" fill="none"/><path d="M22 40h34v32H22zM22 48h-10v14h10" fill="#fff"/><path d="M160 96l30 10" fill="none"/>
+    <path d="M22 116h196a10 10 0 0 1 0 20q-8 58-58 58H80q-50 0-58-58a10 10 0 0 1 0-20Z" fill="#fff"/><path d="M50 154q6 24 32 26" fill="none" stroke="#b9e6f5" stroke-width="7"/>
+    <circle cx="70" cy="112" r="13" fill="#e2f6ff" stroke-width="4"/><circle cx="92" cy="108" r="16" fill="#e2f6ff" stroke-width="4"/><circle cx="156" cy="110" r="14" fill="#e2f6ff" stroke-width="4"/><circle cx="178" cy="114" r="10" fill="#e2f6ff" stroke-width="4"/>
+    <path d="M76 194l-10 20M164 194l10 20"/>
+  </svg></button>
+</section>
+
+<style>
+.band{background:var(--senf);border-block:6px solid var(--tinte);overflow:hidden;padding:11px 0;font:400 19px/1.2 Bude,Impact,sans-serif;white-space:nowrap}
+.band div{display:inline-block;animation:lauf 70s linear infinite}
+.band span{padding-right:56px}
+@keyframes lauf{to{transform:translateX(-50%)}}
+</style>
+<div class="band"><div id="band"></div></div>
+
+<style>
+#games{background:var(--papier)}
+.oben{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:end;justify-content:space-between;margin-bottom:36px}
+.oben p{max-width:44ch;margin-top:12px}
+.regal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px;align-items:stretch}
+.kiste{display:flex;flex-direction:column;border:6px solid var(--tinte);border-radius:22px;overflow:hidden;color:#fff;box-shadow:0 10px 0 var(--tinte)}
+.kiste:nth-child(1){background:var(--rot);rotate:-1.2deg}.kiste:nth-child(2){background:#7a3fc4;rotate:.9deg}.kiste:nth-child(3){background:#2c7a1b;rotate:-.6deg}
+.kiste .bild{display:block;aspect-ratio:1200/630;width:100%;height:auto;object-fit:cover;border-bottom:6px solid var(--tinte);background:#7cc9f2}
+.kiste .txt{padding:20px 20px 24px;display:flex;flex-direction:column;gap:13px;flex:1}
+.kiste h3{font-size:27px}
+.kiste dl{margin:0;display:grid;gap:5px;font-size:16px;font-weight:400}
+.kiste dl div{display:flex;gap:8px;justify-content:space-between;border-bottom:2px dotted #ffffff80;padding-bottom:4px}
+.kiste dt{white-space:nowrap}.kiste dd{margin:0;font-weight:700;text-align:right}
+.kiste q{font-size:16px;font-weight:400;quotes:"„" "“"}
+.kiste .knopf{margin-top:auto}
+.kiste .knopf[aria-disabled=true]{background:#d9d3c0}
+.kiste.dran{outline:10px solid var(--pink);outline-offset:4px}
+#urteil{font-size:20px;min-height:1.5em;margin-top:34px;text-align:center}
+@media(max-width:900px){.regal{grid-template-columns:minmax(0,520px);justify-content:center}}
+</style>
+<section id="games"><div class="in">
+  <div class="oben"><div><h2>Die Games, du Lauch</h2><p>Alle kostenlos, alle im Browser. Du zahlst nur mit deiner Lebenszeit, und die war eh schon verplant für Quatsch.</p></div>
+  <button class="knopf" id="rad">Ich bin zu blöd, entscheid du</button></div>
+  <div class="regal">
+    <article class="kiste" id="k0"><img class="bild" src="doener.jpg" alt="Ein haushoher Dönerspieß mitten in der Stadt" width="900" height="472">
+      <div class="txt"><h3>One Giant Döner</h3><p>Du schneidest einen Döner. Der Döner wird größer. Irgendwann ist er im Weltall und du hast immer noch keine Freundin.</p>
+      <dl><div><dt>Größe</dt><dd>8 m bis unverschämt</dd></div><div><dt>Soße</dt><dd>ja</dd></div><div><dt>Hygiene</dt><dd>nächste Frage</dd></div></dl>
+      <q>Bruder, das ist kein Spieß, das ist ein Baugebiet.</q>
+      <a class="knopf" href="https://gurgenbaba.github.io/one-giant-doener/">Mit alles starten</a></div></article>
+    <article class="kiste" id="k1"><img class="bild" src="mauer.jpg" alt="Oma Erna im Einkaufswagen vor der Mauer" width="900" height="472">
+      <div class="txt"><h3>1000 Wege über die Mauer</h3><p>Oma Erna will zum Kaffee nach Wuppertal. Dazwischen steht eine Mauer. Oma hat Bohnensuppe gegessen und keine Angst mehr.</p>
+      <dl><div><dt>Wege</dt><dd>1000, wir haben gezählt</dd></div><div><dt>Antrieb</dt><dd>überwiegend Darm</dd></div><div><dt>Landung</dt><dd>optional</dd></div></dl>
+      <q>Früher hatten wir ja nichts. Jetzt hab ich ein Katapult.</q>
+      <a class="knopf" href="https://gurgenbaba.github.io/1000-wege/">Oma abschießen</a></div></article>
+    <article class="kiste" id="k2">
+      <svg class="bild" viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Die Gurke rast auf dem Bobbycar durchs Dorf" stroke="#210b2c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+        <rect width="1200" height="630" fill="#6fc6f3" stroke="none"/><circle cx="1050" cy="110" r="62" fill="#ffd21a"/><path d="M-20 400Q200 250 480 370T1220 330V650H-20Z" fill="#8bcf4f"/>
+        <path d="M70 420V250l105-90 105 90v170Z" fill="#fff6d8"/><path d="M45 262L175 145 305 262Z" fill="#d3201f"/><path d="M140 420v-90h70v90ZM100 270h44v40h-44ZM206 270h44v40h-44Z" fill="#7a4a24"/>
+        <path d="M860 410V230h230v180Z" fill="#ffc2da"/><path d="M835 240l140-110 140 110Z" fill="#7a3fc4"/><path d="M900 270h70v64h-70Z" fill="#fff"/><circle cx="935" cy="296" r="20" fill="#ffd9b8"/><path d="M910 290q25-44 50 0" fill="#e8e6ee"/><path d="M1010 410v-90h50v90Z" fill="#7a4a24"/>
+        <path d="M-20 430h1240v220H-20Z" fill="#5b5563"/><path d="M40 530h110M260 530h110M900 530h110M1100 530h110" stroke="#fff" stroke-width="12"/>
+        <path d="M420 330v110M330 235h190v96H330Z" fill="#ffd21a"/><text x="425" y="297" font-family="Bude,Impact" font-size="29" text-anchor="middle" fill="#210b2c" stroke="none">Pupsdorf</text>
+        <path d="M400 470H300M420 510H270M400 550H320" stroke="#fff"/>
+        <g transform="rotate(-9 640 440)"><path d="M590 400V250q0-70 60-70t60 70V400Z" fill="#4fa62d"/><path d="M612 250v70M692 290v60" stroke="#8fd45f"/><path d="M588 240h56v18q0 18-26 18t-28-22ZM664 240h60l-6 18q-6 18-26 18t-26-20ZM640 246h26" fill="#210b2c"/><path d="M640 306q24 20 48-4" fill="none"/><path d="M684 298l58-14 5 16-58 14Z" fill="#8a4b22"/><path d="M700 340l90 34" />
+        <path d="M480 400h250l40-46h50l44 60q36 10 32 62H470q-30-46 10-76Z" fill="#d3201f"/><path d="M786 356l-24-34h50" fill="none"/><circle cx="548" cy="484" r="44" fill="#210b2c"/><circle cx="548" cy="484" r="16" fill="#fff"/><circle cx="818" cy="484" r="44" fill="#210b2c"/><circle cx="818" cy="484" r="16" fill="#fff"/></g>
+        <g transform="rotate(38 1010 330)"><path d="M975 330l35-90 35 90Z" fill="#d3201f"/><circle cx="1010" cy="345" r="28" fill="#ffd9b8"/><path d="M984 354q26 70 52 0Z" fill="#fff"/><path d="M975 400h70v56h-70Z" fill="#2c6fd6"/></g>
+      </svg>
+      <div class="txt"><h3>Kaff ohne Ende</h3><p>Eine Gurke will nur kurz Pfand wegbringen. Der Automat ist kaputt. Im nächsten Dorf auch. Seitdem brennt ein Landkreis.</p>
+      <dl><div><dt>Dörfer</dt><dd>zu viele</dd></div><div><dt>Einwohner</dt><dd>beleidigt</dd></div><div><dt>Gartenzwerge</dt><dd>keine mehr</dd></div></dl>
+      <q>Ich hab das alles aufgeschrieben, Sie Gewürzgurke!</q>
+      <a class="knopf" id="kaff" aria-disabled="true" href="https://gurgenbaba.github.io/kaff-ohne-ende/">Gurke steht im Stau</a></div></article>
+  </div>
+  <p id="urteil" aria-live="polite"></p>
+</div></section>
+
+<style>
+#furz{background:var(--senf);border-block:6px solid var(--tinte)}
+.klo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px 48px;align-items:center;margin-top:30px}
+.links{text-align:center;position:relative}
+#stand{font:400 clamp(30px,5vw,50px)/1.05 Bude,Impact,sans-serif;font-variant-numeric:tabular-nums}
+#popo{background:none;border:0;padding:0;width:min(330px,82%);cursor:pointer;margin:14px auto 8px;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#popo svg{display:block;width:100%;overflow:visible;transition:transform .08s}
+#popo:active svg{transform:scale(1.08,.9)}
+.wolke{position:absolute;pointer-events:none;font:400 19px/1 Bude,Impact,sans-serif;color:#3c5a10;animation:auf 1s ease-out forwards;z-index:3}
+@keyframes auf{to{transform:translate(var(--x),-150px) rotate(25deg) scale(1.6);opacity:0}}
+#laden{display:grid;gap:10px}
+#laden button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;text-align:left;font:700 17px/1.3 Comic,cursive;color:var(--tinte);background:var(--papier);border:4px solid var(--tinte);border-radius:14px;padding:9px 14px;cursor:pointer}
+#laden button small{font-size:15px;font-weight:400;grid-column:1}
+#laden button b{grid-column:2;grid-row:1/3;align-self:center;font-family:Bude,Impact,sans-serif;font-weight:400;white-space:nowrap}
+#laden button.arm{background:#ecd07a}
+#laden button:not(.arm):hover{background:#fff}
+@media(max-width:800px){.klo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="furz"><div class="in">
+  <h2>Kleines Spiel, falls du nicht aufs Klo kannst</h2>
+  <div class="klo">
+    <div class="links" id="links">
+      <div id="stand">0 Fürze</div><p id="ps">0 pro Sekunde</p>
+      <button id="popo" aria-label="Auf den Popo klicken"><svg viewBox="0 0 320 270" stroke="#210b2c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M78 8Q92 50 58 88Q8 118 20 178Q36 246 104 240Q142 238 160 214Q178 238 216 240Q284 246 300 178Q312 118 262 88Q228 50 242 8Z" fill="#ffc79c"/>
+        <path d="M76 58Q160 84 244 58Q246 74 262 88Q304 114 300 168Q240 164 216 196Q190 226 160 214Q130 226 104 196Q80 164 20 168Q16 114 58 88Q74 74 76 58Z" fill="#fff"/>
+        <path d="M76 58Q160 84 244 58L248 76Q160 104 70 76Z" fill="#ff2e88"/>
+        <path d="M160 100Q150 160 160 214" fill="none"/><g fill="#ff2e88" stroke="none"><circle cx="70" cy="128" r="12"/><circle cx="118" cy="118" r="12"/><circle cx="106" cy="164" r="12"/><circle cx="206" cy="120" r="12"/><circle cx="250" cy="130" r="12"/><circle cx="218" cy="166" r="12"/></g>
+        <path d="M92 240v24M228 240v24" />
+      </svg></button>
+      <p id="reich">Geruch reicht bis: nirgendwo, du Anfänger</p>
+    </div>
+    <div id="laden"></div>
+  </div>
+</div></section>
+
+<style>
+#witze{background:var(--rot);color:#fff}
+.automat{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:28px}
+#witz{background:var(--papier);color:var(--tinte);border:6px solid var(--tinte);border-radius:22px;padding:clamp(22px,4vw,42px);min-height:250px;display:flex;flex-direction:column;justify-content:center;gap:16px;rotate:-1deg;font-size:clamp(20px,2.6vw,28px);line-height:1.3}
+#witz b{font:400 clamp(24px,3.4vw,38px)/1.12 Bude,Impact,sans-serif;color:var(--rot)}
+.tasten{display:grid;gap:18px}
+#richter{font-size:18px;min-height:3em}
+@media(max-width:800px){.automat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="witze"><div class="in">
+  <h2>Flachwitz-Automat, TÜV seit 1994 abgelaufen</h2>
+  <div class="automat">
+    <div id="witz" aria-live="polite"></div>
+    <div class="tasten"><button class="knopf" id="noch">Noch einen, ich hasse mich</button><button class="knopf" id="buh" style="background:#fff">Buh, Tomaten her</button><p id="richter">Noch keiner hat gelacht. Rekord hält.</p></div>
+  </div>
+</div></section>
+
+<style>
+#hilde{background:#8fd0ee;border-top:6px solid var(--tinte)}
+.fenster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:36px 48px;align-items:center}
+.fenster svg{display:block;width:min(400px,100%);margin:auto}
+#hilde .worte{margin:12px 0 20px;max-width:52ch}
+#zettel{list-style:none;margin:0;padding:18px 20px 18px 24px;background:repeating-linear-gradient(#fffdf0 0 33px,#a9c9dd 33px 35px);background-position:0 18px;border:5px solid var(--tinte);border-radius:6px;rotate:.8deg;min-height:316px;font-size:17px;line-height:35px;overflow:hidden}
+#zettel li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zettel time{color:var(--rot);margin-right:9px}
+@media(max-width:800px){.fenster{grid-template-columns:minmax(0,1fr)}#zettel{font-size:16px;padding-inline:12px}}
+@media(max-width:800px){#zettel li{white-space:normal;overflow-wrap:anywhere}}
+</style>
+<section id="hilde"><div class="in fenster">
+  <svg viewBox="0 0 400 400" stroke="#210b2c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Hildegard hängt am Fenster und schreibt mit">
+    <rect x="30" y="20" width="340" height="300" fill="#7a4a24"/><rect x="54" y="44" width="292" height="276" fill="#4a2b6b"/>
+    <path d="M54 44h92q-6 130-92 190ZM346 44h-92q6 130 92 190Z" fill="#fff"/>
+    <path d="M110 320q0-96 90-96t90 96Z" fill="#ff2e88"/><g fill="#ffd21a" stroke="none"><circle cx="150" cy="286" r="9"/><circle cx="184" cy="258" r="9"/><circle cx="232" cy="266" r="9"/><circle cx="262" cy="300" r="9"/><circle cx="206" cy="298" r="9"/></g>
+    <path d="M140 160q-8-86 60-86t60 86q0 74-60 74t-60-74Z" fill="#ffd9b8"/>
+    <g fill="#d9d5e2"><circle cx="146" cy="116" r="22"/><circle cx="170" cy="88" r="22"/><circle cx="202" cy="78" r="23"/><circle cx="234" cy="90" r="22"/><circle cx="256" cy="118" r="21"/></g>
+    <circle cx="176" cy="150" r="19" fill="#fff"/><circle cx="226" cy="150" r="19" fill="#fff"/><path d="M195 150h12M158 124l30 8M244 124l-30 8"/><g id="blick" stroke="none" fill="#210b2c"><circle cx="176" cy="152" r="7"/><circle cx="226" cy="152" r="7"/></g>
+    <path d="M200 162q14 18-2 20M178 208q22-16 46 0" fill="none"/><path d="M214 200l4-10" stroke-width="3"/>
+    <rect x="10" y="316" width="380" height="34" rx="8" fill="#fff"/><path d="M110 316q-14-44 40-40h50q16 20-4 34ZM290 316q14-44-40-36" fill="#ff2e88"/><ellipse cx="200" cy="318" rx="104" ry="20" fill="#ffd21a"/>
+    <path d="M168 286l66-10 8 42-66 6Z" fill="#fffdf0"/><path d="M182 294l40-6M184 306l34-5" stroke-width="4"/><path d="M240 296l30-34" stroke="#d3201f" stroke-width="9"/>
+  </svg>
+  <div><h2>Hildegard hat alles gesehen</h2><p class="worte">Sie hängt seit 1961 am Fenster und führt Protokoll über dich. Keine Sorge, der Zettel bleibt in deinem Browser. Peinlich ist er trotzdem.</p><ol id="zettel"></ol></div>
+</div></section>
+
+<style>
+#fragen{background:var(--papier);border-top:6px solid var(--tinte)}
+.faq{columns:2;column-gap:44px;margin-top:32px}
+.faq div{break-inside:avoid;padding-bottom:26px}
+.faq h3{font-size:21px;line-height:1.2;color:var(--rot);margin-bottom:7px}
+.faq p{font-weight:400;font-size:18px}
+@media(max-width:800px){.faq{columns:1}}
+footer{background:var(--tinte);color:#fff;padding:44px 18px 110px}
+footer .in{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
+footer p{max-width:52ch;font-weight:400}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+footer a{color:var(--senf);display:inline-flex;min-height:44px;align-items:center}
+</style>
+<section id="fragen"><div class="in">
+  <h2>Fragen, die keiner gestellt hat</h2>
+  <div class="faq">
+    <div><h3>Kostet das was?</h3><p>Nein. Schau dich um. Würdest du dafür Geld nehmen?</p></div>
+    <div><h3>Kann ich das auf der Arbeit spielen?</h3><p>Ja. Dein Chef spielt gerade auch, der sitzt nur auf dem besseren Klo.</p></div>
+    <div><h3>Ist das für Kinder geeignet?</h3><p>Kinder sind zu reif dafür.</p></div>
+    <div><h3>Warum ist das Design so hässlich?</h3><p>Das war teuer. Wir mussten den Designer erst betrunken machen, dann seine Brille verstecken.</p></div>
+    <div><h3>Wo ist das Niveau?</h3><p>Zuletzt gesehen im Keller. Trug eine beige Weste und weinte. Hinweise bitte an Hildegard.</p></div>
+    <div><h3>Gibt es einen Endboss?</h3><p>Ja, deine Mutter, wenn sie sieht, was du da machst.</p></div>
+    <div><h3>Mein Handy wird warm. Normal?</h3><p>Ja. Leg ein Spiegelei drauf, dann war der Tag nicht ganz umsonst.</p></div>
+    <div><h3>Kommen noch mehr Games?</h3><p>Leider ja. Es hat uns niemand aufgehalten.</p></div>
+  </div>
+</div></section>
+<footer><div class="in"><p>Daddelbude von Gurgenbaba. Alle Zitate sind frei erlogen, alle Fürze handgemacht. Beschwerden bitte laut ins nächste Klo rufen.</p>
+<nav><a href="https://gurgenbaba.github.io/impressum.html">Impressum</a><a href="https://gurgenbaba.github.io/datenschutz.html">Datenschutz</a></nav></div></footer>
+</main>
+
+<style>
+#regen{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+#regen svg{position:absolute;top:-90px;width:34px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+#popup{position:fixed;z-index:40;right:16px;bottom:16px;width:min(370px,calc(100vw - 32px));background:#fff;border:5px solid var(--tinte);border-radius:16px;box-shadow:0 9px 0 var(--tinte);overflow:hidden}
+#popup[hidden]{display:none}
+#popup h3{background:var(--gurke);color:#fff;font-size:18px;padding:11px 14px;border-bottom:5px solid var(--tinte)}
+#popup p{padding:14px 14px 4px}
+#popup div{display:flex;flex-wrap:wrap;gap:12px;padding:12px 14px 20px}
+#popup .knopf{font-size:15px;min-height:46px;padding:8px 14px;box-shadow:0 4px 0 var(--tinte);transition:translate .15s}
+#popup .knopf+.knopf{background:#eee}
+.f1 h2{animation:wackel 2.4s ease-in-out infinite}
+.f2 .kiste{animation:schief 1.7s ease-in-out infinite}
+@keyframes schief{50%{transform:rotate(3deg) scale(1.02)}}
+.f3 #alles{animation:bunt 9s linear infinite}
+@keyframes bunt{to{filter:hue-rotate(360deg)}}
+#alles.rolle{animation:rolle 2.2s cubic-bezier(.5,0,.3,1)}
+@keyframes rolle{to{transform:rotate(360deg)}}
+</style>
+<div id="regen" aria-hidden="true"></div>
+<aside id="popup" role="dialog" aria-labelledby="pt" hidden><h3 id="pt"></h3><p id="px"></p><div><button class="knopf" id="pa"></button><button class="knopf" id="pb"></button></div></aside>
+
+<script>
+{
+const $=i=>document.getElementById(i), zz=n=>Math.floor(Math.random()*n), pick=a=>a[zz(a.length)];
+const ruhig=matchMedia('(prefers-reduced-motion:reduce)');
+const lade=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch{return v}}, merk=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+// Beutel: zieht alles einmal, bevor sich was wiederholt
+const beutel=a=>{let b=[];return()=>{if(!b.length)b=[...a].sort(()=>Math.random()-.5);return b.pop()}};
+
+/* ---------- Ton ---------- */
+let ton=lade('db-ton',true),ac;
+const tonText=()=>{$('ton').textContent=ton?'Ton an':'Ton aus';$('ton').setAttribute('aria-pressed',ton)};
+function pups(st=1){
+  if(!ton)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended')ac.resume();
+    const t=ac.currentTime,d=.16+Math.random()*.42*st,o=ac.createOscillator(),l=ac.createOscillator(),lg=ac.createGain(),f=ac.createBiquadFilter(),g=ac.createGain();
+    o.type='sawtooth';const h=60+Math.random()*75;o.frequency.setValueAtTime(h*1.4,t);o.frequency.exponentialRampToValueAtTime(h*.6,t+d);
+    l.type='square';l.frequency.value=18+Math.random()*26;lg.gain.value=h*.45;l.connect(lg).connect(o.frequency);
+    f.type='lowpass';f.frequency.value=520+Math.random()*500;f.Q.value=5;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(f).connect(g).connect(ac.destination);o.start(t);l.start(t);o.stop(t+d+.02);l.stop(t+d+.02);
+  }catch{}
+}
+$('ton').onclick=()=>{ton=!ton;merk('db-ton',ton);tonText();ton?pups():0;notiz(ton?'will Geräusche. Klar.':'stellt Ton aus. Schämt sich.')};
+tonText();
+
+/* ---------- Hildegards Protokoll ---------- */
+const zettel=[];
+function notiz(t){
+  const u=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+  if(zettel[0]&&zettel[0].t===t){zettel[0].n++}else zettel.unshift({t,u,n:1}); zettel.length=Math.min(zettel.length,8);
+  $('zettel').replaceChildren(...zettel.map(z=>{const li=document.createElement('li'),ti=document.createElement('time');ti.textContent=z.u;li.append(ti,z.t+(z.n>1?' ('+z.n+'x!)':''));return li}));
+}
+notiz('kommt rein. Schuhe nicht abgetreten.');
+addEventListener('pointermove',e=>{const r=$('blick').ownerSVGElement.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;const x=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/300)),y=Math.max(-1,Math.min(1,(e.clientY-r.top-r.height*.38)/300));$('blick').setAttribute('transform',`translate(${x*9} ${y*8})`)},{passive:true});
+
+/* ---------- Fieber ---------- */
+let grad=37,kur=false,rollt=false;
+const DIAG=[[37,'Noch stabil'],[38,'Leicht bekloppt'],[39,'Redet mit der Gurke'],[40,'Sieht Farben, die riechen'],[41,'Ist jetzt selbst ein Döner'],[42,'Notaufnahme winkt ab']];
+function fieber(d){
+  if(rollt||kur)return;
+  const vor=Math.floor(grad);grad=Math.min(43,grad+d);zeigFieber();
+  const nach=Math.floor(grad);
+  if(nach>vor&&nach<43){notiz('hat '+nach+' Grad. Kein Mitleid.');if(nach>=40)regen(14)}
+  if(grad>=43)ueberhitzt();
+}
+function zeigFieber(){
+  $('grad').textContent=grad.toFixed(1).replace('.',',')+' °C';$('saft').style.width=4+(grad-37)*16+'%';
+  $('diag').textContent=DIAG.filter(d=>grad>=d[0]-.01).pop()[1];
+  const c=document.body.classList;c.toggle('f1',grad>=38);c.toggle('f2',grad>=39);c.toggle('f3',grad>=41);
+}
+function ueberhitzt(){
+  rollt=true;pups(3);regen(30);notiz('ist umgekippt. Endlich Ruhe.');
+  const a=$('alles'),fertig=()=>{a.classList.remove('rolle');a.style.transformOrigin='';grad=37;rollt=false;zeigFieber();popup(['43 Grad erreicht','Du warst kurz tot. Oma hat dir auf den Bauch gehauen, jetzt geht es wieder.','Danke Oma','Lasst mich liegen'])};
+  if(ruhig.matches)return fertig();
+  a.style.transformOrigin='50% '+(innerHeight/2-a.getBoundingClientRect().top)+'px';document.body.classList.remove('f3');a.classList.add('rolle');setTimeout(fertig,2250);
+}
+$('wickel').onclick=()=>{
+  kur=!kur;if(kur){grad=37;zeigFieber();$('popup').hidden=true;$('regen').replaceChildren()}
+  $('wickel').textContent=kur?'Wieder krank':'Wadenwickel';notiz(kur?'macht Wadenwickel. Weichei.':'will wieder Fieber. Selber schuld.');
+};
+function regen(n){
+  if(ruhig.matches||kur)return;
+  for(let i=0;i<n;i++){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 34 80');s.innerHTML='<rect x="4" y="4" width="26" height="72" rx="13" fill="#4fa62d" stroke="#210b2c" stroke-width="4"/><path d="M12 20v16M20 44v18" stroke="#8fd45f" stroke-width="4" stroke-linecap="round"/>';
+    s.style.left=zz(100)+'%';s.style.animationDuration=2+Math.random()*2.5+'s';s.style.animationDelay=Math.random()*1.5+'s';s.onanimationend=()=>s.remove();$('regen').append(s)}
+}
+
+/* ---------- Figuren ---------- */
+const SPRUCH={
+ 't-gurke':['Besetzt!','Ich drück hier seit Dienstag.','Fass mich nochmal an und ich lande.','Klopapier ist alle. Gib mir deinen Ärmel.','Das ist kein Klo, das ist ein Dienstwagen.','Guck weg, ich kann so nicht!','Rat mal, womit die Rakete fliegt.'],
+ 't-doener':['Mit scharf? Du bist doch schon scharf wie Toastbrot.','Pfoten weg, das ist mein Bauch!','Ich dreh mich nicht um. Ich dreh mich immer.','Salat ist Deko, Bruder.','Du riechst nach Hunger und Reue.','Einmal ablecken kostet zwei Euro.'],
+ 't-oma':['Aus dem Weg, ich hab keine Bremse!','Das sind keine Blasen vom Schaum.','Iss was, du siehst aus wie Knäckebrot.','Ich hab drei Kriege überlebt. Zwei davon im Kegelclub.','Wer hat gepupst? Ich. Und ich bin stolz.','Nicht gucken, ich hab nur Socken an!']};
+for(const id in SPRUCH){const zieh=beutel(SPRUCH[id]);let uhr;$(id).onclick=()=>{
+  document.querySelectorAll('.blase').forEach(x=>x.remove());const b=document.createElement('span');b.className='blase';b.setAttribute('role','status');b.textContent=zieh();$(id).append(b);clearTimeout(uhr);uhr=setTimeout(()=>b.remove(),3600);
+  // Blase im Bild halten
+  const r=b.getBoundingClientRect();if(r.left<8)b.style.marginLeft=8-r.left+'px';
+  pups();fieber(.3);notiz({'t-gurke':'stört eine Gurke beim Kacken.','t-doener':'befummelt einen Döner.','t-oma':'grapscht nach Omas Wanne.'}[id])}}
+
+/* ---------- Laufband ---------- */
+const BAND=['+++ Mann (43) findet Niveau wieder, gibt es sofort zurück +++','+++ Wissenschaft bestätigt: Wer das liest, liest das +++','+++ Döner-Preis steigt, Laune sinkt, Soße bleibt +++','+++ Kreisliga: Torwart eingeschlafen, trotzdem bester Mann +++','+++ Kuh wird Bürgermeisterin, erstmals kommt weniger Mist +++','+++ Rüdiger hat wieder an der Steckdose geleckt +++','+++ Wetter: draußen +++'];
+{const s=BAND.map(t=>'<span>'+t+'</span>').join('');$('band').innerHTML=s+'<span aria-hidden="true">'+BAND.join('</span><span aria-hidden="true">')+'</span>'}
+
+/* ---------- Games ---------- */
+const kaff=$('kaff');
+kaff.onclick=e=>{if(kaff.getAttribute('aria-disabled')==='true'){e.preventDefault();$('urteil').textContent='Die Gurke parkt noch in zweiter Reihe. Kaff ohne Ende ist hier noch nicht online, komm später wieder.';pups();fieber(.2);notiz('will ins Kaff. Kaff will nicht.')}};
+// Sobald das Spiel online liegt, geht der Knopf von selbst auf
+if(location.hostname==='gurgenbaba.github.io')fetch(kaff.href,{method:'HEAD'}).then(r=>{if(r.ok){kaff.setAttribute('aria-disabled','false');kaff.textContent='Dorf verwüsten'}}).catch(()=>{});
+const URTEIL=[['Döner. Dein Gesicht hat nach Fett gerufen.','Döner. Mehr als drehen kapierst du eh nicht.','Döner. Der hört dir wenigstens zu.'],['Die Mauer. Du rennst doch sonst auch immer dagegen.','Oma fliegt. Einer in der Familie muss es ja zu was bringen.','Die Mauer. 1000 Wege und du findest trotzdem den falschen.'],['Kaff ohne Ende. Also Heimat.','Kaff ohne Ende. Der Dorftrottel wird noch gesucht.','Kaff ohne Ende. Sogar die Gurke ist klüger als du.']];
+let dreht=false;
+$('rad').onclick=()=>{
+  if(dreht)return;dreht=true;fieber(.3);notiz('kann nicht mal ein Spiel aussuchen.');
+  const offen=[0,1,2].filter(i=>i<2||kaff.getAttribute('aria-disabled')==='false'),z=pick(offen),k=[0,1,2].map(i=>$('k'+i));let n=0;
+  $('urteil').textContent='Die Gurke denkt nach. Das dauert.';
+  (function tick(){k.forEach((e,i)=>e.classList.toggle('dran',i===n%3));
+    if(n>=9&&n%3===z){dreht=false;$('urteil').textContent=pick(URTEIL[z]);pups(2);k[z].scrollIntoView({block:'center',behavior:ruhig.matches?'auto':'smooth'});setTimeout(()=>k[z].classList.remove('dran'),4000);return}
+    n++;setTimeout(tick,70+n*22)})();
+};
+
+/* ---------- Furz-Clicker ---------- */
+const WARE=[['Dose Bohnen','Plus 1 pro Klick. Der Klassiker.',15,'k',1],['Onkel Rüdiger','Sitzt da, macht, sagt nichts.',60,'s',1],['Zwiebelmett vom Vortag','Plus 12 pro Klick. Vortag von wann?',600,'k',12],['Fahrstuhl, Etage 4','Alle drin, keiner war es.',1500,'s',22],['Kuhherde mit Tarifvertrag','Pupst nur Mo bis Fr, dafür amtlich.',18000,'s',210],['Biogasanlage Bad Mettigel','Der Landkreis heizt jetzt mit dir.',240000,'s',2600],['Schwarzes Loch','Es ist hinten. Frag nicht.',4e6,'s',38000]];
+const REICH=[[0,'nirgendwo, du Anfänger'],[20,'unter die Bettdecke'],[200,'Badezimmer, Tür zu'],[2000,'Nachbar klopft'],[2e4,'Baumarkt-Parkplatz'],[2e5,'ganz Bielefeld, falls es das gibt'],[3e6,'Autobahnkreuz, beide Richtungen'],[5e7,'Mond, dort gab es Beschwerden'],[1e9,'Außerirdische drehen wieder um'],[1e11,'Gott hat ein Fenster aufgemacht']];
+const EIN=['',' Tsd.',' Mio.',' Mrd.',' Bio.',' Pupsilliarden',' Stinkillionen',' Arschtilliarden'];
+const zahl=n=>{let e=0;while(n>=1000&&e<EIN.length-1){n/=1000;e++}return (e?n.toFixed(1).replace('.',','):Math.floor(n))+EIN[e]};
+const roh=lade('db-furz',null),S={n:+roh?.n||0,g:+roh?.g||0,w:WARE.map((_,i)=>+roh?.w?.[i]||0),z:+roh?.z||Date.now()};
+const proK=()=>1+WARE.reduce((a,w,i)=>a+(w[3]==='k'?w[4]*S.w[i]:0),0),proS=()=>WARE.reduce((a,w,i)=>a+(w[3]==='s'?w[4]*S.w[i]:0),0),preis=i=>Math.ceil(WARE[i][2]*1.17**S.w[i]);
+$('laden').innerHTML=WARE.map((w,i)=>`<button data-i="${i}"><span>${w[0]} <i></i></span><small>${w[1]}</small><b></b></button>`).join('');
+const regale=[...$('laden').children];let stufe=-1;
+function zeigFurz(){
+  $('stand').textContent=zahl(S.n)+(Math.floor(S.n)===1?' Furz':' Fürze');$('ps').textContent=zahl(proS())+' pro Sekunde, '+zahl(proK())+' pro Klick';
+  regale.forEach((b,i)=>{b.classList.toggle('arm',S.n<preis(i));b.querySelector('b').textContent=zahl(preis(i));b.querySelector('i').textContent=S.w[i]?'× '+S.w[i]:''});
+  const r=REICH.filter(x=>S.g>=x[0]).length-1;if(r!==stufe){if(stufe>=0)notiz('stinkt jetzt bis: '+REICH[r][1].split(',')[0]);stufe=r;$('reich').textContent='Geruch reicht bis: '+REICH[r][1]}
+}
+const dazu=n=>{S.n+=n;S.g+=n};
+{const s=Math.min(8*3600,(Date.now()-S.z)/1000),v=s*proS();if(s>60&&v>=1){dazu(v);setTimeout(()=>popup(['Du warst weg','In der Zeit hat Rüdiger '+zahl(v)+' Fürze ohne dich gemacht. Das Sofa ist hin.','Braver Rüdiger','Sofa verbrennen']),900)}}
+const LAUT=['Pfffrt','Brööp','Prrrt','Pff','Blubb','Quietsch','Rattatat'];
+$('popo').onclick=e=>{
+  dazu(proK());pups();fieber(.05);zeigFurz();notiz('klickt auf einen Hintern.');
+  const w=document.createElement('span'),r=$('links').getBoundingClientRect(),q=$('popo').getBoundingClientRect();w.className='wolke';w.textContent=pick(LAUT);
+  w.style.left=(e.clientX?e.clientX-r.left:q.left-r.left+q.width/2)-24+'px';w.style.top=(e.clientY?e.clientY-r.top:q.top-r.top+q.height/2)-20+'px';w.style.setProperty('--x',zz(120)-60+'px');$('links').append(w);setTimeout(()=>w.remove(),1000);
+};
+$('laden').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,p=preis(i);
+  if(S.n<p){$('ps').textContent='Zu arm. Drück fester.';return}
+  S.n-=p;S.w[i]++;pups(2);fieber(.2);notiz('kauft '+WARE[i][0]+'.');zeigFurz();sicher()};
+const sicher=()=>{S.z=Date.now();merk('db-furz',S)};
+let letzt=performance.now();
+setInterval(()=>{const t=performance.now(),d=Math.min(8*3600,(t-letzt)/1000);letzt=t;if(proS()){dazu(proS()*d);zeigFurz()}},200);
+setInterval(sicher,5000);addEventListener('pagehide',sicher);zeigFurz();
+
+/* ---------- Flachwitze ---------- */
+const WITZE=[['Was macht eine Gurke beim Arzt?','Sie lässt sich einlegen.'],['Warum ist der Döner immer müde?','Weil er sich den ganzen Tag dreht und nie ankommt.'],['Was sagt der große Furz zum kleinen?','Geh vor, ich mach das Licht aus.'],['Warum hat Rüdiger eine Leiter mit in die Kneipe genommen?','Weil die Getränke aufs Haus gingen.'],['Was ist braun und klebt an der Wand?','Rüdiger hatte recht, das war kein Schokopudding.'],['Wie nennt man einen Bumerang, der nicht zurückkommt?','Meinen Vater. Der wollte nur Döner holen.'],['Was macht ein Clown im Büro?','Faxen.'],['Was ist orange und geht über die Berge?','Eine Wanderine. Ihr Freund war matschig.'],['Warum dürfen Gurken nicht Auto fahren?','Sie sind ständig eingelegt. In die Kurve.'],['Was liegt am Strand und spricht undeutlich?','Eine Nuschel. Oder Onkel Rüdiger nach Bier acht.'],['Was macht Oma auf dem Klo mit einem Helm?','Bohnensuppe. Sicherheit geht vor.'],['Wie heißt der Bruder von Elvis, der immer pupst?','Pfffrtslay.'],['Was sagt die Null zur Acht?','Schicker Gürtel, Dicke.'],['Warum klauen Dörfler keine Blitzer?','Das sind die einzigen Fotos von ihnen.'],['Was ist der Unterschied zwischen dir und einem Klo?','Das Klo wird gebraucht.'],['Kommt ein Pferd in die Bar.','Barkeeper: „Was darf es sein?“ Pferd: „Ein Gespräch ohne Witz über mein Gesicht.“'],['Was ist grün und klopft an die Tür?','Ein Klopfsalat. Mach nicht auf, der will über Vitamine reden.'],['Warum nimmt der Klempner keine Drogen?','Er hat schon genug Scheiße in der Leitung.'],['Was steht im Wald und macht Muh?','Eine Kuh. Nicht alles ist ein Witz, Kevin.'],['Wie nennt man ein Dorf mit zwei Ampeln?','Größenwahnsinnig.'],['Was hat vier Beine und kann fliegen?','Zwei Omas. Haben wir ausprobiert, siehe Game Nummer zwei.'],['Warum steht ein Pils im Wald?','Weil die Tannen zapfen.'],['Was sagt der Popo zur Unterhose?','Du, ich muss dir was sagen. Es tut mir so leid.'],['Wie viele Rüdigers braucht man für eine Glühbirne?','Keinen. Er sitzt gern im Dunkeln und isst Mett.'],['Was ist unsichtbar und riecht nach Karotte?','Ein Hasenfurz.'],['Warum hat das Skelett nicht mitgegrillt?','Es hatte keinen Magen dafür. Und keinen Grill. Und keine Freunde.'],['Was macht ein Pirat am Computer?','Er drückt die Enter-Taste. Dann heult er, weil WLAN.'],['Wie nennt man einen dicken Vegetarier?','Biotonne. Sagt Hildegard, nicht ich.'],['Was ist das Gegenteil von Niveau?','Du bist hier. Dreh dich mal um.'],['Kennst du den Witz mit dem Bus?','Ich auch nicht. Der kommt hier nur dienstags.'],['Warum weint die Zwiebel?','Sie hat dich beim Schneiden gesehen.'],['Was sagt ein Gartenzwerg im Sturm?','Nichts. Er ist aus Ton, du Eimer.'],['Was ist weiß und stört beim Frühstück?','Eine Lawine. Oder Onkel Rüdiger in Feinripp.'],['Wieso gehen Ameisen nicht in die Kirche?','Weil sie Insekten sind.'],['Was macht man mit einem Hund ohne Beine?','Um die Häuser ziehen.'],['Warum ist der Mathelehrer im Schwimmbad untergegangen?','Er wollte die Wurzel ziehen und hat den Stöpsel erwischt.']];
+const RICHTER=['Dafür ist jemand in den Knast gegangen. Zu Recht.','Oma hat gelacht. Oma lacht aber auch bei Beerdigungen.','Irgendwo ist gerade ein Komiker gestorben.','Der war so flach, den kannst du unter der Tür durchschieben.','Erzähl den auf der Arbeit, dann hast du bald viel Freizeit.','Rüdiger fand ihn gut. Das ist kein Lob.'];
+const BUH=['Buh? Dein Gesicht ist Buh.','Dann mach doch selber einen. Dachte ich mir.','Beschwerde ist im Klo eingegangen.','Der Witz weint jetzt. Bist du stolz?','Notiert unter: hat keinen Humor, riecht aber streng.','Andere Leute zahlen für so einen Müll Eintritt.'];
+const ziehW=beutel(WITZE),ziehR=beutel(RICHTER),ziehB=beutel(BUH);
+function witz(){const w=ziehW(),p=document.createElement('p'),b=document.createElement('b');p.textContent=w[0];b.textContent=w[1];$('witz').replaceChildren(p,b)}
+$('noch').onclick=()=>{witz();$('richter').textContent=ziehR();fieber(.3);notiz('lacht über Flachwitz. Allein.')};
+$('buh').onclick=()=>{$('richter').textContent=ziehB();pups(2);fieber(.2);notiz('buht. Hält sich für was Besseres.')};
+witz();
+
+/* ---------- Pop-ups wie früher ---------- */
+const POP=[['Keks-Hinweis','Wir haben keine Kekse. Rüdiger hat sie gefressen. Gespeichert wird nur dein Furzstand, und der bleibt in deinem Browser.','Schade','Frechheit'],['Glückwunsch, du Pfosten','Du bist ungefähr der dritte Besucher. Du gewinnst: nichts. Versand übernimmst du.','Nichts annehmen','Nichts ablehnen'],['Heiße Gurken in deiner Nähe','Sie sind 40 Grad, liegen in der Sonne und wollen nur gegessen werden.','Lecker','Hilfe'],['Dein Klo wurde aktualisiert','Version 2.0 spült jetzt auch nach oben. Bitte aufstehen und neu starten.','Neu starten','Zu spät'],['Newsletter?','Einmal pro Woche ein Foto von Rüdigers Fuß. Wir fragen nicht nach deiner Adresse, wir haben Würde. Kleiner Scherz.','Nein','Um Gottes willen nein']];
+let pIdx=0,flucht=0;
+function popup(p){$('pt').textContent=p[0];$('px').textContent=p[1];$('pa').textContent=p[2];$('pb').textContent=p[3];$('pb').style.translate='';flucht=0;$('popup').hidden=false}
+const naechst=ms=>setTimeout(()=>{if(kur||rollt||!$('popup').hidden||document.hidden)return naechst(15000);if(pIdx<POP.length)popup(POP[pIdx++])},ms);
+$('pa').onclick=$('pb').onclick=()=>{$('popup').hidden=true;pups();fieber(.1);notiz('klickt Fenster weg wie 2003.');naechst(35000)};
+// Der zweite Knopf haut zweimal ab, dann hat er keine Lust mehr
+$('pb').onpointerenter=e=>{if(e.pointerType==='mouse'&&flucht<2&&!kur&&!ruhig.matches){flucht++;$('pb').style.translate=flucht===1?'70px -8px':'-60px 6px'}};
+naechst(9000);
+
+addEventListener('scroll',function w(){if(scrollY>innerHeight*4){removeEventListener('scroll',w);notiz('hat wirklich bis hier gescrollt.')}},{passive:true});
+}
+</script>
+</body>
+</html>
