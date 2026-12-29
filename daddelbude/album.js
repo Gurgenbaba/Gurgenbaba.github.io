@@ -27,14 +27,43 @@
   /* Nächstes offenes Ziel pro Spiel, mit Fortschritt. */
   const naechste = () => { const a = pruef(); return SPIELE.map((s, g) => { const sp = lies(s[2]); const z = ZIELE.filter(z => z[1] === g && !a.m.includes(z[0])).map(z => { let n = 0; try { n = +z[4](sp) || 0; } catch { } return { text: z[2], ist: Math.floor(n), ziel: z[3] }; }).sort((x, y) => y.ist / y.ziel - x.ist / x.ziel)[0]; return { spiel: s[1], pfad: s[0], ...z }; }); };
   const tuete = () => { const a = pruef(), frei = ZIELE.map((_, i) => i).filter(i => !a.s.includes(i)); if (a.m.length <= a.s.length || !frei.length) return -1; const i = frei[Math.floor(Math.random() * frei.length)]; a.s.push(i); a.t = Math.max(a.t, a.m.length); merk(a); return i; };
-  window.GBAlbum = { ZIELE, stand, pruef, naechste, tuete };
+  /* Tagesaufgaben: jeden Tag drei Stück aus drei verschiedenen Games, für alle gleich. Jede bringt einen Stempel, jeder Stempel +1 % Einnahmen in allen Games (höchstens 50).
+     Gespeichert unter "db-tag": d Tag, z Aufgaben, b Stand am Morgen, k erledigt, s Stempel, l letzter voller Tag, r Serie. Aufgaben nur hinten anfügen. */
+  const TAGE = [
+    [0, '40 Kunden bedienen', 40, s => s.served], [0, '15 Volltreffer schneiden', 15, s => s.crits], [0, '80 Kunden bedienen', 80, s => s.served],
+    [1, '8-mal abheben', 8, s => s.flights], [1, '30 Bananen einsammeln', 30, s => s.bananas], [1, '5-mal gegen die Mauer klatschen', 5, s => s.crashes],
+    [2, '200 Sachen zerdeppern', 200, s => s.rek?.kaputt], [2, '3 Wunderkisten knacken', 3, s => s.rek?.kisten], [2, '3 Aufträge erledigen', 3, s => s.rek?.auftrag], [2, '10 Leute anpöbeln', 10, s => s.rek?.poebel],
+    [3, '40 Handgriffe erledigen', 40, s => s.done], [3, '3-mal ans Klingeln gehen', 3, s => s.bells], [3, '5-mal plaudern', 5, s => s.talk],
+    [5, '80 Liegen belegen', 80, s => s.st?.beds], [5, '15 Rivalen klatschen', 15, s => s.st?.slaps], [5, '2 Cocktails schnappen', 2, s => s.st?.drinks], [5, '300 Handtücher werfen', 300, s => s.st?.throws]
+  ];
+  const PFAD = { doener: 'one-giant-doener', mauer: '1000-wege', kaff: 'kaff-ohne-ende', pfleg: 'pfleg-los', handtuch: 'handtuchkrieg' };
+  const tagNr = t => { const d = new Date(t); return d.getFullYear() * 1e4 + (d.getMonth() + 1) * 100 + d.getDate(); };
+  const zahl = (g, f) => { try { return +f(lies(SPIELE[g][2])) || 0; } catch { return 0; } };
+  const tag = () => {
+    const h = tagNr(Date.now()), a = lies('db-tag'); let neu = 0, um = 0;
+    a.s = Math.max(0, Math.floor(+a.s || 0)); a.r = Math.max(0, Math.floor(+a.r || 0));
+    if (a.d !== h || ![a.z, a.b, a.k].every(x => Array.isArray(x) && x.length === 3) || a.z.some(i => !TAGE[i])) {
+      let x = h; const w = n => { x = (Math.imul(x ^ x >>> 15, 2246822519) + 1013904223) >>> 0; return ((x ^ x >>> 13) >>> 0) % n; };
+      const sp = [0, 1, 2, 3, 5]; a.z = [0, 1, 2].map(() => { const g = sp.splice(w(sp.length), 1)[0], l = TAGE.map((_, i) => i).filter(i => TAGE[i][0] === g); return l[w(l.length)]; });
+      a.d = h; a.b = a.z.map(i => zahl(TAGE[i][0], TAGE[i][3])); a.k = [0, 0, 0]; um = 1;
+    }
+    const auf = a.z.map((i, n) => { const [g, text, ziel, f] = TAGE[i], v = zahl(g, f); if (v < a.b[n]) { a.b[n] = v; um = 1; } if (!a.k[n] && v - a.b[n] >= ziel) { a.k[n] = 1; a.s++; neu++; } return { spiel: SPIELE[g][1], pfad: PFAD[SPIELE[g][0]], text, ziel, ist: a.k[n] ? ziel : Math.floor(v - a.b[n]), fertig: !!a.k[n] }; });
+    if (a.k.every(Boolean) && a.l !== h) { a.r = a.l === tagNr(Date.now() - 864e5) ? a.r + 1 : 1; a.l = h; }
+    if (neu || um) try { localStorage.setItem('db-tag', JSON.stringify(a)); } catch { }
+    if (neu) dispatchEvent(new Event('gb-stempel'));
+    return { auf, neu, stempel: a.s, bonus: Math.min(50, a.s), serie: a.l === h || a.l === tagNr(Date.now() - 864e5) ? a.r : 0 };
+  };
+  window.GBAlbum = { ZIELE, stand, pruef, naechste, tuete, tag };
 
   /* In den Spielen: kurze Meldung, blockiert nichts. */
   if (document.currentScript?.dataset.still !== undefined) return;
-  const melde = () => {
-    if (document.hidden) return; const a = pruef(), n = a.m.length - a.t; if (n <= 0) return; a.t = a.m.length; merk(a);
+  const zettel = (titel, text) => {
     const d = document.createElement('div'); d.setAttribute('role', 'status'); d.style.cssText = 'position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%) rotate(-1.5deg);z-index:2147483000;pointer-events:none;background:#ff2e88;color:#fff;border:4px solid #210b2c;border-radius:14px;padding:9px 16px 11px;font:800 17px/1.25 system-ui,sans-serif;text-align:center;width:max-content;max-width:min(330px,88vw);box-shadow:0 6px 0 #210b2c';
-    d.textContent = n > 1 ? n + ' Stickertüten verdient!' : 'Stickertüte verdient!'; const k = document.createElement('div'); k.style.cssText = 'font-weight:600;font-size:15px'; k.textContent = 'Aufreißen in der Daddelbude'; d.append(k); document.body.append(d); setTimeout(() => d.remove(), 5000);
+    d.textContent = titel; const k = document.createElement('div'); k.style.cssText = 'font-weight:600;font-size:15px'; k.textContent = text; d.append(k); document.body.append(d); setTimeout(() => d.remove(), 5000);
+  };
+  const melde = () => {
+    if (document.hidden) return; const t = tag(); if (t.neu) return zettel(t.auf.every(x => x.fertig) ? 'Alle Tagesaufgaben geschafft!' : 'Tagesaufgabe geschafft!', t.stempel > 50 ? 'Stempel Nummer ' + t.stempel : 'Stempel kassiert: +' + t.bonus + ' % in allen Games');
+    const a = pruef(), n = a.m.length - a.t; if (n <= 0) return; a.t = a.m.length; merk(a); zettel(n > 1 ? n + ' Stickertüten verdient!' : 'Stickertüte verdient!', 'Aufreißen in der Daddelbude');
   };
   setTimeout(melde, 9000); setInterval(melde, 15000);
 })();
