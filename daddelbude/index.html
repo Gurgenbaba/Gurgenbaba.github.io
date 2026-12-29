@@ -344,7 +344,7 @@ footer a{color:var(--senf);display:inline-flex;min-height:44px;align-items:cente
 <div id="regen" aria-hidden="true"></div>
 <aside id="popup" role="dialog" aria-labelledby="pt" hidden><h3 id="pt"></h3><p id="px"></p><div><button class="knopf" id="pa"></button><button class="knopf" id="pb"></button></div></aside>
 
-<script src="album.js" data-still></script>
+<script src="album.js?v=2" data-still></script>
 <script>
 {
 const $=i=>document.getElementById(i), zz=n=>Math.floor(Math.random()*n), pick=a=>a[zz(a.length)];
@@ -469,6 +469,7 @@ const BUNT=['#ffd21a','#ff8ab8','#9be3ff','#b8f06a','#ffb36b','#d9b8ff','#ffe58a
 const klebe=i=>`<svg viewBox="-10 -18 120 128" stroke="#210b2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="-6" y="-14" width="112" height="120" rx="16" fill="${BUNT[i%8]}" stroke="#fff" stroke-width="7"/>${KERL[i>>3]}${KRAM[i%8][0]}</svg>`;
 let albumN=0,stempelN=0;
 function zeigTag(){
+  if(!GBAlbum.tag)return $('tag').hidden=true;
   const t=GBAlbum.tag();stempelN=t.bonus;
   $('tagz').replaceChildren(...t.auf.map(z=>{const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),e=document.createElement('span'),i=document.createElement('i'),u=document.createElement('u');a.href='../'+z.pfad+'/';b.append(z.spiel);e.textContent=z.fertig?'Abgestempelt':z.ist+' von '+z.ziel;b.append(e);u.style.width=Math.min(100,z.ist/z.ziel*100)+'%';i.append(u);a.append(b,z.text,i);li.append(a);if(z.fertig)li.className='ok';return li}));
   $('tagst').textContent=(t.stempel===1?'1 Stempel':t.stempel+' Stempel')+', also '+t.bonus+' % mehr in allen Games.'+(t.serie>1?' Serie: '+t.serie+' volle Tage am Stück. Geh mal raus.':t.auf.every(z=>z.fertig)?' Feierabend für heute. Morgen gibt es neue Befehle.':'');
