@@ -14,6 +14,7 @@
 <meta property="og:image" content="https://gurgenbaba.github.io/daddelbude/vorschau.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff2e88'/%3E%3Crect x='20' y='6' width='24' height='52' rx='12' fill='%234fa62d' stroke='%23210b2c' stroke-width='3'/%3E%3Cpath d='M16 20h14v8H18zM34 20h14l-2 8H34zM28 22h8' fill='%23210b2c' stroke='%23210b2c' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="schrift/bowlby.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Bude;src:url(schrift/bowlby.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Comic;src:url(schrift/comic-400.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -55,7 +56,7 @@ section{padding:clamp(48px,8vw,88px) 18px}
 <main id="alles">
 <style>
 #start{position:relative;overflow:hidden;padding:0;height:min(820px,calc(100svh - 58px));min-height:590px;background:var(--pink)}
-#start .strahl{position:absolute;left:50%;top:62%;width:260vmax;aspect-ratio:1;margin:-130vmax;background:repeating-conic-gradient(#ff2e88 0 12deg,#ff5a5f 12deg 24deg);animation:dreh 90s linear infinite}
+#start .strahl{position:absolute;left:50%;top:62%;width:calc(100vw + 620px);aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(#ff2e88 0 12deg,#ff5a5f 12deg 24deg);animation:dreh 90s linear infinite}
 @keyframes dreh{to{transform:rotate(360deg)}}
 #start .boden{position:absolute;inset:auto -10% -90px;height:clamp(180px,30%,260px);background:var(--gurke);border-top:6px solid var(--tinte);border-radius:50% 50% 0 0/60px 60px 0 0}
 #start .kopf{position:relative;z-index:3;text-align:center;padding:clamp(22px,4.5vh,48px) 16px 0;pointer-events:none}
@@ -147,12 +148,12 @@ section{padding:clamp(48px,8vw,88px) 18px}
   <div class="oben"><div><h2>Die Games, du Lauch</h2><p>Alle kostenlos, alle im Browser. Du zahlst nur mit deiner Lebenszeit, und die war eh schon verplant für Quatsch.</p></div>
   <button class="knopf" id="rad">Ich bin zu blöd, entscheid du</button></div>
   <div class="regal">
-    <article class="kiste" id="k0"><img class="bild" src="doener.jpg" alt="Ein haushoher Dönerspieß mitten in der Stadt" width="900" height="472">
+    <article class="kiste" id="k0"><img class="bild" src="doener.jpg" alt="Ein haushoher Dönerspieß mitten in der Stadt" width="900" height="472" loading="lazy">
       <div class="txt"><h3>One Giant Döner</h3><p>Du schneidest einen Döner. Der Döner wird größer. Irgendwann ist er im Weltall und du hast immer noch keine Freundin.</p>
       <dl><div><dt>Größe</dt><dd>8 m bis unverschämt</dd></div><div><dt>Soße</dt><dd>ja</dd></div><div><dt>Hygiene</dt><dd>nächste Frage</dd></div></dl>
       <q>Bruder, das ist kein Spieß, das ist ein Baugebiet.</q>
       <a class="knopf" href="https://gurgenbaba.github.io/one-giant-doener/">Mit alles starten</a></div></article>
-    <article class="kiste" id="k1"><img class="bild" src="mauer.jpg" alt="Oma Erna im Einkaufswagen vor der Mauer" width="900" height="472">
+    <article class="kiste" id="k1"><img class="bild" src="mauer.jpg" alt="Oma Erna im Einkaufswagen vor der Mauer" width="900" height="472" loading="lazy">
       <div class="txt"><h3>1000 Wege über die Mauer</h3><p>Oma Erna will zum Kaffee nach Wuppertal. Dazwischen steht eine Mauer. Oma hat Bohnensuppe gegessen und keine Angst mehr.</p>
       <dl><div><dt>Wege</dt><dd>1000, wir haben gezählt</dd></div><div><dt>Antrieb</dt><dd>überwiegend Darm</dd></div><div><dt>Landung</dt><dd>optional</dd></div></dl>
       <q>Früher hatten wir ja nichts. Jetzt hab ich ein Katapult.</q>
@@ -330,7 +331,8 @@ footer a{color:var(--senf);display:inline-flex;min-height:44px;align-items:cente
 .f1 h2{animation:wackel 2.4s ease-in-out infinite}
 .f2 .kiste{animation:schief 1.7s ease-in-out infinite}
 @keyframes schief{50%{transform:rotate(3deg) scale(1.02)}}
-.f3 #alles{animation:bunt 9s linear infinite}
+.f3 #start,.f3 .kiste .bild,.f3 #popo{animation:bunt 9s linear infinite}
+.weg,.weg *{animation-play-state:paused!important}
 @keyframes bunt{to{filter:hue-rotate(360deg)}}
 #alles.rolle{animation:rolle 2.2s cubic-bezier(.5,0,.3,1)}
 @keyframes rolle{to{transform:rotate(360deg)}}
@@ -425,18 +427,18 @@ const URTEIL=[['Döner. Dein Gesicht hat nach Fett gerufen.','Döner. Mehr als d
 let dreht=false;
 $('rad').onclick=()=>{
   if(dreht)return;dreht=true;fieber(.3);notiz('kann nicht mal ein Spiel aussuchen.');
-  const z=zz(4),k=[0,1,2,3].map(i=>$('k'+i));let n=0;
+  const k=[...document.querySelectorAll('.kiste')],z=zz(k.length);let n=0;
   $('urteil').textContent='Die Gurke denkt nach. Das dauert.';
-  (function tick(){k.forEach((e,i)=>e.classList.toggle('dran',i===n%4));
-    if(n>=9&&n%4===z){dreht=false;$('urteil').textContent=pick(URTEIL[z]);pups(2);k[z].scrollIntoView({block:'center',behavior:ruhig.matches?'auto':'smooth'});setTimeout(()=>k[z].classList.remove('dran'),4000);return}
+  (function tick(){k.forEach((e,i)=>e.classList.toggle('dran',i===n%k.length));
+    if(n>=9&&n%k.length===z){dreht=false;$('urteil').textContent=pick(URTEIL[z]);pups(2);k[z].scrollIntoView({block:'center',behavior:ruhig.matches?'auto':'smooth'});setTimeout(()=>k[z].classList.remove('dran'),4000);return}
     n++;setTimeout(tick,70+n*22)})();
 };
 
 /* ---------- Furz-Clicker ---------- */
 const WARE=[['Dose Bohnen','Plus 1 pro Klick. Der Klassiker.',15,'k',1],['Onkel Rüdiger','Sitzt da, macht, sagt nichts.',60,'s',1],['Zwiebelmett vom Vortag','Plus 12 pro Klick. Vortag von wann?',600,'k',12],['Fahrstuhl, Etage 4','Alle drin, keiner war es.',1500,'s',22],['Kuhherde mit Tarifvertrag','Pupst nur Mo bis Fr, dafür amtlich.',18000,'s',210],['Biogasanlage Bad Mettigel','Der Landkreis heizt jetzt mit dir.',240000,'s',2600],['Schwarzes Loch','Es ist hinten. Frag nicht.',4e6,'s',38000]];
 const REICH=[[0,'nirgendwo, du Anfänger'],[20,'unter die Bettdecke'],[200,'Badezimmer, Tür zu'],[2000,'Nachbar klopft'],[2e4,'Baumarkt-Parkplatz'],[2e5,'ganz Bielefeld, falls es das gibt'],[3e6,'Autobahnkreuz, beide Richtungen'],[5e7,'Mond, dort gab es Beschwerden'],[1e9,'Außerirdische drehen wieder um'],[1e11,'Gott hat ein Fenster aufgemacht']];
-const EIN=['',' Tsd.',' Mio.',' Mrd.',' Bio.',' Pupsilliarden',' Stinkillionen',' Arschtilliarden'];
-const zahl=n=>{let e=0;while(n>=1000&&e<EIN.length-1){n/=1000;e++}return (e?n.toFixed(1).replace('.',','):Math.floor(n))+EIN[e]};
+const EIN=['',' Tsd.',' Mio.',' Mrd.',' Bio.',' Pupsilliarden',' Stinkillionen',' Arschtilliarden',' Pofantastilliarden',' Mettigilliarden',' Rüdigillionen',' Omagillionen'];
+const zahl=n=>{let e=0;while(n>=1000&&e<EIN.length-1){n/=1000;e++}if(!(n<1000))return 'Viel zu viele';return (e?n.toFixed(1).replace('.',','):Math.floor(n))+EIN[e]};
 const roh=lade('db-furz',null),S={n:+roh?.n||0,g:+roh?.g||0,w:WARE.map((_,i)=>+roh?.w?.[i]||0),z:+roh?.z||Date.now()};
 const proK=()=>1+WARE.reduce((a,w,i)=>a+(w[3]==='k'?w[4]*S.w[i]:0),0),proS=()=>WARE.reduce((a,w,i)=>a+(w[3]==='s'?w[4]*S.w[i]:0),0),preis=i=>Math.ceil(WARE[i][2]*1.17**S.w[i]);
 $('laden').innerHTML=WARE.map((w,i)=>`<button data-i="${i}"><span>${w[0]} <i></i></span><small>${w[1]}</small><b></b></button>`).join('');
@@ -498,6 +500,8 @@ $('pa').onclick=$('pb').onclick=()=>{$('popup').hidden=true;pups();fieber(.1);no
 $('pb').onpointerenter=e=>{if(e.pointerType==='mouse'&&flucht<2&&!kur&&!ruhig.matches){flucht++;$('pb').style.translate=flucht===1?'70px -8px':'-60px 6px'}};
 naechst(9000);
 
+// Was nicht im Bild ist, muss auch nicht wackeln (spart Akku)
+if('IntersectionObserver' in window){const io=new IntersectionObserver(l=>{for(const e of l)e.target.classList.toggle('weg',!e.isIntersecting)},{rootMargin:'80px'});document.querySelectorAll('#alles>section,.band').forEach(e=>io.observe(e))}
 addEventListener('scroll',function w(){if(scrollY>innerHeight*4){removeEventListener('scroll',w);notiz('hat wirklich bis hier gescrollt.')}},{passive:true});
 }
 </script>

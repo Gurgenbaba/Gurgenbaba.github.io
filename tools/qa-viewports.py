@@ -32,6 +32,11 @@ PAGES = [
     "/demo/salon/",
     "/demo/fitness/",
     "/demo/hotel/",
+    "/daddelbude/",
+    "/one-giant-doener/",
+    "/1000-wege/",
+    "/kaff-ohne-ende/",
+    "/pfleg-los/",
 ]
 WIDTHS = [(1920, 1080), (1366, 768), (375, 812), (320, 700)]
 
@@ -44,7 +49,11 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     problems: list[str] = []
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
+        browser = p.chromium.launch(
+            headless=True,
+            # Software-3D, damit die Games auch ohne Grafikkarte starten
+            args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+        )
         for width, height in WIDTHS:
             context = browser.new_context(viewport={"width": width, "height": height}, device_scale_factor=1)
             # Skip the first-visit language dialog so screenshots show the page itself.

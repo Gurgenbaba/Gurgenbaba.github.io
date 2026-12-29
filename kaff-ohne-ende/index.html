@@ -102,6 +102,10 @@ body.maus #stick{display:none}body.maus #tacho{bottom:calc(var(--sb) + 14px);fon
 <div><p>Du bist eine Gurke. Du willst nur kurz Pfand wegbringen. Der Automat ist kaputt. Der im nächsten Dorf auch.</p><button id="los">Lade Dorfdeppen …</button><p id="tastinfo">WASD fahren, Shift furzen, Leertaste hüpfen, E pöbeln, F Schleudersitz, B Aktion (Bude, Klingeln, Duell), M Menü</p></div></div>
 <div id="duell" hidden><div id="dinhalt"></div></div>
 <div id="menue" hidden><div id="blatt"><div id="reiter"></div><div id="inhalt"></div></div></div>
+<script>
+/* Ohne 3D (WebGL) hing der Startknopf ewig auf "Lade ...": stattdessen sagen, was los ist */
+addEventListener('error', () => { const b = document.getElementById('los'), t = document.getElementById('tastinfo'); if (!b || !b.textContent.startsWith('Lade')) return; b.textContent = 'Kein 3D, kein Kaff'; b.disabled = true; if (t) t.textContent = 'Dein Browser zeigt gerade kein 3D (WebGL). Schalte die Grafikbeschleunigung ein oder nimm einen aktuellen Browser, dann neu laden.'; });
+</script>
 <script src="three.min.js"></script>
 <script>
 /* ===== TEXTE: hier einfach neue Sprüche reinwerfen ===== */

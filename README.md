@@ -16,16 +16,35 @@ en/case-study/genesis-colonies/     Case Study EN
 demo/salon/                         Demo-Website eines erfundenen Friseursalons (eigenes CSS/JS, noindex)
 demo/hotel/                         Fiktives Landhotel mit Zimmerauswahl, Preisrechner und Demo-Anfrage (noindex)
 demo/fitness/                       Demo-Web-App für Training & Ernährung (eigenes CSS/JS, localStorage, noindex)
+daddelbude/                         Hauptseite für alle Browsergames (Fiebertraum, absichtlich niveaulos)
+one-giant-doener/, 1000-wege/       Games, fertig gebaut (Quellcode liegt im PC-Ordner Projects)
+kaff-ohne-ende/, pfleg-los/         Games, direkt hier bearbeitbar (index.html ist der Quellcode)
 404.html                            Spielbare Fehlerseite (eigenes Inline-Script)
 impressum.html, datenschutz.html    Rechtstexte (nur DE)
 sitemap.xml, robots.txt             Für Suchmaschinen
 assets/css/site.css                 Alle Styles, 21 nummerierte Bereiche (Inhaltsverzeichnis oben)
 assets/js/site.js                   13 Module, jedes beendet sich selbst ohne passendes Markup
-assets/js/arcade.js                 Arcade-Spiel, wird erst beim Start nachgeladen
 assets/fonts/                       Unbounded (OFL), selbst gehostet
 assets/img/                         Nur optimierte Kopien, Herkunft in assets/README.md
 tools/                              Asset- und QA-Skripte (nicht Teil der Website)
 ```
+
+## Games
+
+| Ordner | Spiel | Schlüssel im `localStorage` |
+|---|---|---|
+| `daddelbude/` | Hauptseite mit Furz-Clicker | `db-furz`, `db-ton` |
+| `one-giant-doener/` | One Giant Döner | `one-giant-doener`, `one-giant-doener-pref` |
+| `1000-wege/` | 1000 Wege über die Mauer | `1000-wege`, `1000-wege-pref` |
+| `kaff-ohne-ende/` | Kaff ohne Ende | `kaff-ohne-ende` |
+| `pfleg-los/` | Pfleg los! | `pfleglos1` |
+
+Neues Game aufnehmen:
+
+1. Eigener Ordner mit `index.html` und `vorschau.jpg` (1200 × 630). Schriften und Bibliotheken mit hineinlegen, nichts von fremden Servern laden.
+2. Karte in `daddelbude/index.html` ergänzen, dazu ein Eintrag in `URTEIL` (Zufallsknopf) und in `AKTE` (Rüdigers Akte).
+3. Neue Schlüssel in `datenschutz.html` eintragen, Adresse in `sitemap.xml`, Pfad in `tools/qa-viewports.py`.
+4. Kein GitHub-Repo mit demselben Namen und eigenen Pages anlegen, sonst verdeckt es den Ordner.
 
 ## Lokal ansehen
 
@@ -43,7 +62,7 @@ Aufrufe an den stabilen API-Origin `genesis-colonies.com` (Live-Zahlen, Arcade-B
 python tools/qa-viewports.py
 ```
 
-Prüft alle 10 Seiten bei 1920, 1366, 375 und 320 px. Der Lauf schlägt fehl bei seitlichem Scrollen, kaputten Bildern, Script-Fehlern oder fehlgeschlagenen Anfragen. Screenshots landen in `artifacts/qa/` (ignoriert). Voraussetzung: `pip install playwright` und `playwright install chromium`.
+Prüft alle 15 Seiten samt Games bei 1920, 1366, 375 und 320 px. Der Lauf schlägt fehl bei seitlichem Scrollen, kaputten Bildern, Script-Fehlern oder fehlgeschlagenen Anfragen. Screenshots landen in `artifacts/qa/` (ignoriert). Voraussetzung: `pip install playwright` und `playwright install chromium`.
 
 ## Genesis Network URLs
 
@@ -71,6 +90,6 @@ CORS ist auf `GC_PUBLIC_STATS_ORIGINS` beschränkt (Standard `https://gurgenbaba
 
 - **Keine Unterseite darf wie ein Repo heißen.** `gurgenbaba.github.io/<repo-name>/` gehört GitHub für die Pages des gleichnamigen Repos. `/genesis-colonies/` zeigte deshalb „There isn't a GitHub Pages site here“. Unterseiten gehören unter Sammelordner wie `/case-study/…`.
 - **DE und EN gemeinsam pflegen.** Jede inhaltliche Änderung an `index.html` gehört auch in `en/index.html`, dasselbe gilt für die Case Study.
-- **Neue externe Aufrufe oder Speicherungen → Datenschutzerklärung anpassen.** Derzeit dokumentiert: GitHub Pages, `localStorage` (`gb-lang`), Live-Statistik, Arcade, Kontaktformular (Railway, GitHub-Tickets, Discord, Gmail).
+- **Neue externe Aufrufe oder Speicherungen → Datenschutzerklärung anpassen.** Derzeit dokumentiert: GitHub Pages, `localStorage` (`gb-lang`, `abbes-theme`, Demos, Games), Live-Statistik, Kontaktformular (Railway, GitHub-Tickets, Discord, Gmail).
 - **Bewegung nur unter `.fx`.** `<head>` setzt die Klasse nur, wenn die Person keine reduzierte Bewegung eingestellt hat.
 - **Bilder nur als optimierte Kopie ablegen** und in `assets/README.md` eintragen.
