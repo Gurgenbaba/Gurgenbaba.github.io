@@ -58,7 +58,7 @@ Jedes Game bindet am Ende von `<body>` diese Zeile ein:
 <script src="../daddelbude/album.js" defer></script>
 ```
 
-**Achtung bei One Giant Döner und 1000 Wege:** Die Zeile steckt nur im fertigen Build. Sie muss auch in die `index.html` im Quellordner auf dem PC, sonst ist sie nach dem nächsten Build weg.
+**One Giant Döner und 1000 Wege:** Die Zeile steht auch in der `index.html` im Quellordner auf dem PC und kommt damit bei jedem Build mit. Fürs itch-Paket muss sie raus.
 
 ## Lokal ansehen
 
