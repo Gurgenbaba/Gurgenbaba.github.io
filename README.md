@@ -18,6 +18,7 @@ demo/hotel/                         Fiktives Landhotel mit Zimmerauswahl, Preisr
 demo/fitness/                       Demo-Web-App für Training & Ernährung (eigenes CSS/JS, localStorage, noindex)
 daddelbude/                         Hauptseite für alle Browsergames (Fiebertraum, absichtlich niveaulos)
 one-giant-doener/, 1000-wege/       Games, fertig gebaut (Quellcode liegt im PC-Ordner Projects)
+handtuchkrieg/                      Game, fertig gebaut (dist/pages.html aus dem Projekt handtuchkrieg)
 kaff-ohne-ende/, pfleg-los/         Games, direkt hier bearbeitbar (index.html ist der Quellcode)
 404.html                            Spielbare Fehlerseite (eigenes Inline-Script)
 impressum.html, datenschutz.html    Rechtstexte (nur DE)
@@ -38,6 +39,7 @@ tools/                              Asset- und QA-Skripte (nicht Teil der Websit
 | `1000-wege/` | 1000 Wege über die Mauer | `1000-wege`, `1000-wege-pref` |
 | `kaff-ohne-ende/` | Kaff ohne Ende | `kaff-ohne-ende` |
 | `pfleg-los/` | Pfleg los! | `pfleglos1` |
+| `handtuchkrieg/` | Handtuchkrieg | `handtuchkrieg1` |
 
 Neues Game aufnehmen:
 

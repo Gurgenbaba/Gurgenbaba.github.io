@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Gurgenbabas Daddelbude</title>
-<meta name="claude:search" content="Gurgenbabas Daddelbude is a silly German landing page that collects free incremental browser games: One Giant Döner, 1000 Wege über die Mauer, Kaff ohne Ende and Pfleg los!. It looks like a loud fairground fever dream with a pickle on a flying toilet. Visitors start the games, click a fart clicker, draw flat jokes, raise the page's fever and get insulted. Also known as a game hub or arcade portal.">
+<meta name="claude:search" content="Gurgenbabas Daddelbude is a silly German landing page that collects free incremental browser games: One Giant Döner, 1000 Wege über die Mauer, Kaff ohne Ende, Pfleg los! and Handtuchkrieg. It looks like a loud fairground fever dream with a pickle on a flying toilet. Visitors start the games, click a fart clicker, draw flat jokes, raise the page's fever and get insulted. Also known as a game hub or arcade portal.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Vier kostenlose Browsergames, null Niveau: One Giant Döner, 1000 Wege über die Mauer, Kaff ohne Ende und Pfleg los!. Dazu ein Furz-Clicker, den keiner bestellt hat.">
+<meta name="description" content="Fünf kostenlose Browsergames, null Niveau: One Giant Döner, 1000 Wege über die Mauer, Kaff ohne Ende, Pfleg los! und Handtuchkrieg. Dazu ein Furz-Clicker, den keiner bestellt hat.">
 <meta name="theme-color" content="#ff2e88">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Gurgenbabas Daddelbude">
-<meta property="og:description" content="Vier kostenlose Games, null Niveau. Bitte vorher aufs Klo gehen.">
+<meta property="og:description" content="Fünf kostenlose Games, null Niveau. Bitte vorher aufs Klo gehen.">
 <meta property="og:url" content="https://gurgenbaba.github.io/daddelbude/">
 <meta property="og:image" content="https://gurgenbaba.github.io/daddelbude/vorschau.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -83,7 +83,7 @@ section{padding:clamp(48px,8vw,88px) 18px}
   <div class="strahl"></div><div class="boden"></div>
   <div class="kopf">
     <h1><span class="a">Gurgenbabas</span><span class="b">Daddelbude</span></h1>
-    <p>Vier Games, null Euro, null Niveau. Fass hier bitte alles an.</p>
+    <p>Fünf Games, null Euro, null Niveau. Fass hier bitte alles an.</p>
   </div>
   <button class="typ" id="t-doener" aria-label="Döner anstupsen"><svg viewBox="0 0 200 270" stroke="#210b2c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
     <path d="M100 8v40" stroke="#ddd" stroke-width="9"/><circle cx="100" cy="34" r="19" fill="#a8326e"/><path d="M90 20q-7 14 0 29M110 20q7 14 0 29" fill="none" stroke-width="3"/>
@@ -131,7 +131,8 @@ section{padding:clamp(48px,8vw,88px) 18px}
 .oben p{max-width:44ch;margin-top:12px}
 .regal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 26px;align-items:stretch}
 .kiste{display:flex;flex-direction:column;border:6px solid var(--tinte);border-radius:22px;overflow:hidden;color:#fff;box-shadow:0 10px 0 var(--tinte)}
-.kiste:nth-child(1){background:var(--rot);rotate:-1.2deg}.kiste:nth-child(2){background:#7a3fc4;rotate:.9deg}.kiste:nth-child(3){background:#2c7a1b;rotate:-.6deg}.kiste:nth-child(4){background:#0d5f6a;rotate:1deg}
+.kiste:nth-child(1){background:var(--rot);rotate:-1.2deg}.kiste:nth-child(2){background:#7a3fc4;rotate:.9deg}.kiste:nth-child(3){background:#2c7a1b;rotate:-.6deg}.kiste:nth-child(4){background:#0d5f6a;rotate:1deg}.kiste:nth-child(5){background:#a8431a;rotate:-.5deg}
+@media(min-width:701px){.kiste:nth-child(5){grid-column:1/-1;flex-direction:row}.kiste:nth-child(5) .bild{width:56%;aspect-ratio:auto;border-bottom:0;border-right:6px solid var(--tinte)}}
 .kiste .bild{display:block;aspect-ratio:1200/630;width:100%;height:auto;object-fit:cover;border-bottom:6px solid var(--tinte);background:#7cc9f2}
 .kiste .txt{padding:20px 20px 24px;display:flex;flex-direction:column;gap:13px;flex:1}
 .kiste h3{font-size:27px}
@@ -168,6 +169,11 @@ section{padding:clamp(48px,8vw,88px) 18px}
       <dl><div><dt>Personal</dt><dd>Justin, leider</dd></div><div><dt>Währung</dt><dd>Eierlikör</dd></div><div><dt>Gefeuert</dt><dd>täglich, schriftlich</dd></div></dl>
       <q>Wer hat dir das Wischen beigebracht? Ein Maulwurf?</q>
       <a class="knopf" href="https://gurgenbaba.github.io/pfleg-los/">Lappen nass machen</a></div></article>
+    <article class="kiste" id="k4"><img class="bild" src="handtuch.jpg" alt="Brite Barry steht voller Handtücher auf einer Riesenliege, drumherum Omas" width="900" height="472" loading="lazy">
+      <div class="txt"><h3>Handtuchkrieg</h3><p>Es ist halb sechs und du reservierst Liegen, auf denen du nie liegen wirst. 300 Omas helfen dir. Keiner weiß, wer sie gerufen hat.</p>
+      <dl><div><dt>Hotel</dt><dd>5 Sterne, selbst gemalt</dd></div><div><dt>Rivalen</dt><dd>im Pool, unfreiwillig</dd></div><div><dt>Erholung</dt><dd>keine</dd></div></dl>
+      <q>Abi, es ist FÜNF Uhr. Die Liege läuft nicht weg.</q>
+      <a class="knopf" href="https://gurgenbaba.github.io/handtuchkrieg/">Handtuch schmeißen</a></div></article>
   </div>
   <p id="urteil" aria-live="polite"></p>
 </div></section>
@@ -457,7 +463,7 @@ const BAND=['+++ Mann (43) findet Niveau wieder, gibt es sofort zurück +++','++
 {const s=BAND.map(t=>'<span>'+t+'</span>').join('');$('band').innerHTML=s+'<span aria-hidden="true">'+BAND.join('</span><span aria-hidden="true">')+'</span>'}
 
 /* ---------- Games ---------- */
-const URTEIL=[['Döner. Dein Gesicht hat nach Fett gerufen.','Döner. Mehr als drehen kapierst du eh nicht.','Döner. Der hört dir wenigstens zu.'],['Die Mauer. Du rennst doch sonst auch immer dagegen.','Oma fliegt. Einer in der Familie muss es ja zu was bringen.','Die Mauer. 1000 Wege und du findest trotzdem den falschen.'],['Kaff ohne Ende. Also Heimat.','Kaff ohne Ende. Der Dorftrottel wird noch gesucht.','Kaff ohne Ende. Sogar die Gurke ist klüger als du.'],['Pfleg los! Such dir schon mal ein Zimmer aus.','Pfleg los! Endlich putzt du mal was.','Pfleg los! Erna braucht jemanden zum Feuern.']];
+const URTEIL=[['Döner. Dein Gesicht hat nach Fett gerufen.','Döner. Mehr als drehen kapierst du eh nicht.','Döner. Der hört dir wenigstens zu.'],['Die Mauer. Du rennst doch sonst auch immer dagegen.','Oma fliegt. Einer in der Familie muss es ja zu was bringen.','Die Mauer. 1000 Wege und du findest trotzdem den falschen.'],['Kaff ohne Ende. Also Heimat.','Kaff ohne Ende. Der Dorftrottel wird noch gesucht.','Kaff ohne Ende. Sogar die Gurke ist klüger als du.'],['Pfleg los! Such dir schon mal ein Zimmer aus.','Pfleg los! Endlich putzt du mal was.','Pfleg los! Erna braucht jemanden zum Feuern.'],['Handtuchkrieg. Du liegst doch eh nur rum.','Handtuchkrieg. Endlich ein Sport für dich.','Handtuchkrieg. Barry war trotzdem vor dir da.']];
 let dreht=false;
 $('rad').onclick=()=>{
   if(dreht)return;dreht=true;fieber(.3);notiz('kann nicht mal ein Spiel aussuchen.');
@@ -475,7 +481,8 @@ const KERL=[
  '<path d="M24 98V46Q24 8 50 8T76 46V98Z" fill="#4fa62d"/><path d="M32 60v22M68 66v18M33 34v8" stroke="#8fd45f" stroke-width="5"/>',
  '<path d="M12 100Q14 76 50 74T88 100Z" fill="#7d4fd0"/><circle cx="50" cy="48" r="31" fill="#ffd9b8"/><path d="M18 48Q8 12 50 12T82 48Q70 26 50 28T18 48Z" fill="#e8e6ee"/><circle cx="50" cy="9" r="9" fill="#e8e6ee"/>',
  '<path d="M12 100Q14 78 50 76T88 100Z" fill="#3f9b5a"/><path d="M14 74Q6 14 50 12T86 74Q78 80 74 60H26Q22 80 14 74Z" fill="#c9822f"/><path d="M26 40Q50 28 74 40V60Q70 80 50 82T26 60Z" fill="#ffd0ae"/>',
- '<path d="M8 100Q10 72 50 72T92 100Z" fill="#fff"/><path d="M36 82l14 16 14-16" fill="none"/><circle cx="50" cy="48" r="32" fill="#f3b48e"/><path d="M20 38Q24 20 38 19M80 38Q76 20 62 19" fill="none" stroke="#5a3a22" stroke-width="6"/>'];
+ '<path d="M8 100Q10 72 50 72T92 100Z" fill="#fff"/><path d="M36 82l14 16 14-16" fill="none"/><circle cx="50" cy="48" r="32" fill="#f3b48e"/><path d="M20 38Q24 20 38 19M80 38Q76 20 62 19" fill="none" stroke="#5a3a22" stroke-width="6"/>',
+ '<path d="M8 100Q10 72 50 72T92 100Z" fill="#ff6a52"/><path d="M30 78v24M70 78v24" stroke="#ffe4d6" stroke-width="9"/><circle cx="50" cy="48" r="32" fill="#ff6a52"/><path d="M19 42Q16 28 25 24M81 42Q84 28 75 24" fill="none" stroke="#e08a2c" stroke-width="9"/><circle cx="50" cy="56" r="6" fill="#ff2d1c" stroke-width="3"/>'];
 const AUGE='<circle cx="39" cy="46" r="9" fill="#fff"/><circle cx="61" cy="46" r="9" fill="#fff"/><circle cx="41" cy="47" r="3" fill="#210b2c"/><circle cx="59" cy="47" r="3" fill="#210b2c"/>',MUND='<path d="M40 64q10 9 20 0" fill="none"/>';
 const KRAM=[
  [AUGE+MUND+'<path d="M50-8L34 20Q50 26 66 20Z" fill="#ffd21a"/><path d="M42 6l14 6M38 14l22 6" stroke="#ff2e88"/><circle cx="50" cy="-8" r="5" fill="#ff2e88"/>'],
@@ -491,7 +498,8 @@ const NAME=[
  ['Party-Gurke','Gurke undercover','Gurkenkönig von Kaff','Gurke, Finanzamt','Heilige Essiggurke','Badegurke','Gurke mit Fahne','Gurke im Weltglas'],
  ['Oma Fasching','Oma Schmuggel','Oma, die Vierte','Oma vor der Rasur','Oma, scheinheilig','Oma im Kinderbecken','Oma beim Frühstück','Oma, Überflug'],
  ['Hildegard lacht kurz','Hildegard observiert','Majestät am Fenster','Hildegard getarnt','Hildegard, schuldlos','Hildegard am Baggersee','Hildegard privat','Hildegard aus dem All'],
- ['Rüdiger wird 50','Rüdiger, der Pate','Rüdiger auf dem Thron','Rüdiger im Original','Rüdiger war es nicht','Rüdiger passt nicht rein','Rüdiger um elf Uhr früh','Rüdiger riecht sich selbst']];
+ ['Rüdiger wird 50','Rüdiger, der Pate','Rüdiger auf dem Thron','Rüdiger im Original','Rüdiger war es nicht','Rüdiger passt nicht rein','Rüdiger um elf Uhr früh','Rüdiger riecht sich selbst'],
+ ['Barry hat Hausverbot','Barry mit Tarnkappe','König der Liegen','Barry mit Schnauzbart-Sonnenbrand','Barry war um vier schon da','Barry im Planschbecken','Barry beim Frühstückspils','Barry auf dem Mond']];
 const BUNT=['#ffd21a','#ff8ab8','#9be3ff','#b8f06a','#ffb36b','#d9b8ff','#ffe58a','#8ff0d0'];
 const klebe=i=>`<svg viewBox="-10 -18 120 128" stroke="#210b2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="-6" y="-14" width="112" height="120" rx="16" fill="${BUNT[i%8]}" stroke="#fff" stroke-width="7"/>${KERL[i>>3]}${KRAM[i%8][0]}</svg>`;
 let albumN=0;
@@ -499,12 +507,12 @@ function zeigAlbum(){
   if(!window.GBAlbum)return $('album').hidden=true;
   const a=GBAlbum.pruef(),o=Math.max(0,a.m.length-a.s.length);albumN=a.s.length;
   $('tuete').disabled=!o;$('tbild').innerHTML=`<text x="100" y="150" text-anchor="middle" font-family="Bude,Impact" font-size="${o>9?70:92}" fill="#ffd21a" stroke-width="10" paint-order="stroke">${o}</text>`;
-  if(!$('neu').firstChild||!o)$('tsagt').textContent=albumN>=40?'Album voll. Geh raus. Es gibt da Bäume.':$('neu').firstChild?$('tsagt').textContent:o?(o===1?'Eine Tüte':o+' Tüten')+' zum Aufreißen. Los, reiß!':'Keine Tüte da. Geh zocken, du Schnorrer.';
+  if(!$('neu').firstChild||!o)$('tsagt').textContent=albumN>=48?'Album voll. Geh raus. Es gibt da Bäume.':$('neu').firstChild?$('tsagt').textContent:o?(o===1?'Eine Tüte':o+' Tüten')+' zum Aufreißen. Los, reiß!':'Keine Tüte da. Geh zocken, du Schnorrer.';
   $('next').replaceChildren(...GBAlbum.naechste().map(z=>{const li=document.createElement('li'),b=document.createElement('b'),e=document.createElement('span');b.append(z.spiel);if(z.text){e.textContent=Math.min(z.ist,z.ziel).toLocaleString('de-DE')+' von '+z.ziel.toLocaleString('de-DE');b.append(e);const i=document.createElement('i'),u=document.createElement('u');u.style.width=Math.min(100,z.ist/z.ziel*100)+'%';i.append(u);li.append(b,z.text,i)}else li.append(b,'Alles geholt. Wir machen uns Sorgen.');return li}));
   if($('heft').dataset.n===String(albumN))return;$('heft').dataset.n=albumN;
   $('heft').innerHTML=NAME.flat().map((n,i)=>a.s.includes(i)?`<div class="stick">${klebe(i)}${n}</div>`:`<div class="stick leer"><div>${i+1}</div>fehlt noch</div>`).join('');
 }
-$('tuete').onclick=()=>{const i=GBAlbum.tuete();if(i<0)return zeigAlbum();$('neu').innerHTML=klebe(i);const n=NAME.flat()[i];$('tsagt').textContent=n;notiz('klebt sich '+n+' ein.');[0,130].forEach((t,k)=>setTimeout(()=>pups(k+1),t));fieber(.2);regen(14);zeigAlbum();$('tsagt').textContent=albumN>=40?n+'. Album voll. Geh raus. Es gibt da Bäume.':n;zeigFurz()};
+$('tuete').onclick=()=>{const i=GBAlbum.tuete();if(i<0)return zeigAlbum();$('neu').innerHTML=klebe(i);const n=NAME.flat()[i];$('tsagt').textContent=n;notiz('klebt sich '+n+' ein.');[0,130].forEach((t,k)=>setTimeout(()=>pups(k+1),t));fieber(.2);regen(14);zeigAlbum();$('tsagt').textContent=albumN>=48?n+'. Album voll. Geh raus. Es gibt da Bäume.':n;zeigFurz()};
 
 const WARE=[['Dose Bohnen','Plus 1 pro Klick. Der Klassiker.',15,'k',1],['Onkel Rüdiger','Sitzt da, macht, sagt nichts.',60,'s',1],['Zwiebelmett vom Vortag','Plus 12 pro Klick. Vortag von wann?',600,'k',12],['Fahrstuhl, Etage 4','Alle drin, keiner war es.',1500,'s',22],['Kuhherde mit Tarifvertrag','Pupst nur Mo bis Fr, dafür amtlich.',18000,'s',210],['Biogasanlage Bad Mettigel','Der Landkreis heizt jetzt mit dir.',240000,'s',2600],['Schwarzes Loch','Es ist hinten. Frag nicht.',4e6,'s',38000]];
 const REICH=[[0,'nirgendwo, du Anfänger'],[20,'unter die Bettdecke'],[200,'Badezimmer, Tür zu'],[2000,'Nachbar klopft'],[2e4,'Baumarkt-Parkplatz'],[2e5,'ganz Bielefeld, falls es das gibt'],[3e6,'Autobahnkreuz, beide Richtungen'],[5e7,'Mond, dort gab es Beschwerden'],[1e9,'Außerirdische drehen wieder um'],[1e11,'Gott hat ein Fenster aufgemacht']];
@@ -547,13 +555,13 @@ $('buh').onclick=()=>{$('richter').textContent=ziehB();pups(2);fieber(.2);notiz(
 witz();
 
 /* ---------- Rüdigers Akte ---------- */
-const AKTE=[['One Giant Döner',['one-giant-doener','one-giant-doener-pref'],'Gramm Fleisch'],['1000 Wege',['1000-wege','1000-wege-pref'],'Omas im Anflug'],['Kaff ohne Ende',['kaff-ohne-ende'],'Pfandflaschen'],['Pfleg los!',['pfleglos1'],'feuchte Lappen'],['Furz-Clicker',['db-furz','db-ton'],'Kubikmeter Mief'],['Stickeralbum',['db-album'],'Klebereste']];
+const AKTE=[['One Giant Döner',['one-giant-doener','one-giant-doener-pref'],'Gramm Fleisch'],['1000 Wege',['1000-wege','1000-wege-pref'],'Omas im Anflug'],['Kaff ohne Ende',['kaff-ohne-ende'],'Pfandflaschen'],['Pfleg los!',['pfleglos1'],'feuchte Lappen'],['Handtuchkrieg',['handtuchkrieg1'],'nasse Handtücher'],['Furz-Clicker',['db-furz','db-ton'],'Kubikmeter Mief'],['Stickeralbum',['db-album'],'Klebereste']];
 const hol=k=>{try{return localStorage.getItem(k)||''}catch{return ''}};
 const zeigAkte=()=>$('ordner').replaceChildren(...AKTE.map(([n,ks,e])=>{const g=ks.reduce((a,k)=>a+hol(k).length,0),li=document.createElement('li'),b=document.createElement('b');b.textContent=g?g.toLocaleString('de-DE')+' '+e:'nix, du Feigling';li.append(n,b);return li}));
 let sicherheit=0;
 const zurueck=t=>{sicherheit=0;$('friss').textContent='Rüdiger, friss die Akte';$('nix').hidden=true;$('rsagt').textContent=t};
 $('friss').onclick=()=>{
-  if(!sicherheit){sicherheit=1;$('friss').textContent='Ja, alles weg!';$('nix').hidden=false;$('rsagt').textContent='Echt jetzt? Deine Spielstände aus allen vier Games, deine Fürze und dein Stickeralbum sind dann weg, für immer. Offene Spiele vorher zumachen.';pups();return}
+  if(!sicherheit){sicherheit=1;$('friss').textContent='Ja, alles weg!';$('nix').hidden=false;$('rsagt').textContent='Echt jetzt? Deine Spielstände aus allen fünf Games, deine Fürze und dein Stickeralbum sind dann weg, für immer. Offene Spiele vorher zumachen.';pups();return}
   for(const [,ks] of AKTE)for(const k of ks)try{localStorage.removeItem(k)}catch{}
   S.n=S.g=0;S.w.fill(0);stufe=-1;$('neu').textContent='';zeigAlbum();zeigFurz();zeigAkte();
   $('rsvg').classList.remove('mampf');void $('rsvg').getBoundingClientRect();$('rsvg').classList.add('mampf');

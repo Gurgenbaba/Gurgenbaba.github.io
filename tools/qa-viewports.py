@@ -37,6 +37,7 @@ PAGES = [
     "/1000-wege/",
     "/kaff-ohne-ende/",
     "/pfleg-los/",
+    "/handtuchkrieg/",
 ]
 WIDTHS = [(1920, 1080), (1366, 768), (375, 812), (320, 700)]
 

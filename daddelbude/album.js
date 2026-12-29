@@ -5,7 +5,7 @@
   const roh = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const lies = k => { try { return JSON.parse(roh(k)) || {}; } catch { return {}; } };
   const an = o => Object.values(o || {}).filter(Boolean).length;
-  const SPIELE = [['doener', 'One Giant Döner', 'one-giant-doener'], ['mauer', '1000 Wege', '1000-wege'], ['kaff', 'Kaff ohne Ende', 'kaff-ohne-ende'], ['pfleg', 'Pfleg los!', 'pfleglos1'], ['furz', 'Furz-Clicker', 'db-furz']];
+  const SPIELE = [['doener', 'One Giant Döner', 'one-giant-doener'], ['mauer', '1000 Wege', '1000-wege'], ['kaff', 'Kaff ohne Ende', 'kaff-ohne-ende'], ['pfleg', 'Pfleg los!', 'pfleglos1'], ['furz', 'Furz-Clicker', 'db-furz'], ['handtuch', 'Handtuchkrieg', 'handtuchkrieg1']];
   // [Kennung, Spiel, Text, Ziel, Zähler]. Kennungen nie ändern, nur hinten anfügen.
   const ZIELE = [
     ['d1', 0, '50 Kunden bedient', 50, s => s.served], ['d2', 0, '25 Volltreffer geschnitten', 25, s => s.crits], ['d3', 0, '10 Erfolge geholt', 10, s => an(s.ach)], ['d4', 0, '1.000 Kunden bedient', 1000, s => s.served],
@@ -16,7 +16,9 @@
     ['k6', 2, '2.000 Sachen zerdeppert', 2000, s => s.rek?.kaputt], ['k7', 2, '30 Wunderkisten geknackt', 30, s => s.rek?.kisten], ['k8', 2, '12 Urkunden gesammelt', 12, s => s.urk?.length], ['k9', 2, 'Einmal eingelegt', 1, s => s.gold], ['k10', 2, '9 Medaillen geholt', 9, s => (s.medal?.r || 0) + (s.medal?.p || 0) + (s.medal?.f || 0)],
     ['p1', 3, '25 Handgriffe erledigt', 25, s => s.done], ['p2', 3, '3 goldene Pfirsiche erwischt', 3, s => s.gold], ['p3', 3, '5-mal eskaliert', 5, s => s.esk], ['p4', 3, '1 Mio € verdient', 1e6, s => s.all], ['p5', 3, '500 Handgriffe erledigt', 500, s => s.done],
     ['p6', 3, '100 Noten beim Tanztee', 100, s => s.tanz], ['p7', 3, '10 Erfolge geholt', 10, s => s.ach?.length], ['p8', 3, '25 goldene Pfirsiche erwischt', 25, s => s.gold], ['p9', 3, 'Eine Revolution angezettelt', 1, s => s.rev], ['p10', 3, 'Einen Fluch besiegt', 1, s => s.siegel?.length],
-    ['f1', 4, '500 Fürze gelassen', 500, s => s.g], ['f2', 4, '100.000 Fürze gelassen', 1e5, s => s.g], ['f3', 4, '50 Sachen im Furzladen gekauft', 50, s => (s.w || []).reduce((a, b) => a + (+b || 0), 0)], ['f4', 4, '100 Mio. Fürze gelassen', 1e8, s => s.g]
+    ['f1', 4, '500 Fürze gelassen', 500, s => s.g], ['f2', 4, '100.000 Fürze gelassen', 1e5, s => s.g], ['f3', 4, '50 Sachen im Furzladen gekauft', 50, s => (s.w || []).reduce((a, b) => a + (+b || 0), 0)], ['f4', 4, '100 Mio. Fürze gelassen', 1e8, s => s.g],
+    ['h1', 5, '50 Liegen belegt', 50, s => s.st?.beds], ['h2', 5, '10 Rivalen in den Pool geklatscht', 10, s => s.st?.slaps], ['h3', 5, 'Brite Barry versenkt', 11, s => s.max], ['h4', 5, '5 Cocktails geschnappt', 5, s => s.st?.drinks],
+    ['h5', 5, 'Einmal den nächsten Sommer gebucht', 1, s => s.runs], ['h6', 5, '10 Sammelhandtücher', 10, s => s.tw?.length], ['h7', 5, 'Tag 50 erreicht', 50, s => s.max], ['h8', 5, 'DAS SCHILD zugedeckt', 1, s => s.won]
   ];
   const stand = () => { const a = lies('db-album'); const nur = x => Array.isArray(x) ? [...new Set(x)] : []; return { s: nur(a.s).filter(i => Number.isInteger(i) && i >= 0 && i < ZIELE.length), m: nur(a.m).filter(i => ZIELE.some(z => z[0] === i)), t: +a.t || 0 }; };
   const merk = a => { try { localStorage.setItem('db-album', JSON.stringify(a)); } catch { } };
