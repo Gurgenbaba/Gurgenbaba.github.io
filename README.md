@@ -33,7 +33,7 @@ tools/                              Asset- und QA-Skripte (nicht Teil der Websit
 
 | Ordner | Spiel | Schlüssel im `localStorage` |
 |---|---|---|
-| `daddelbude/` | Hauptseite mit Furz-Clicker | `db-furz`, `db-ton` |
+| `daddelbude/` | Hauptseite mit Furz-Clicker | `db-furz`, `db-ton`, `db-album` |
 | `one-giant-doener/` | One Giant Döner | `one-giant-doener`, `one-giant-doener-pref` |
 | `1000-wege/` | 1000 Wege über die Mauer | `1000-wege`, `1000-wege-pref` |
 | `kaff-ohne-ende/` | Kaff ohne Ende | `kaff-ohne-ende` |
@@ -45,6 +45,18 @@ Neues Game aufnehmen:
 2. Karte in `daddelbude/index.html` ergänzen, dazu ein Eintrag in `URTEIL` (Zufallsknopf) und in `AKTE` (Rüdigers Akte).
 3. Neue Schlüssel in `datenschutz.html` eintragen, Adresse in `sitemap.xml`, Pfad in `tools/qa-viewports.py`.
 4. Kein GitHub-Repo mit demselben Namen und eigenen Pages anlegen, sonst verdeckt es den Ordner.
+
+### Stickeralbum
+
+`daddelbude/album.js` liest die Spielstände aller Games im selben Browser und zählt Meilensteine (`ZIELE`). Pro Meilenstein gibt es eine Tüte, geöffnet wird in `daddelbude/#album`. Kennungen in `ZIELE` nie ändern, neue nur hinten anfügen, dazu Namen und Bilder in `daddelbude/index.html`.
+
+Jedes Game bindet am Ende von `<body>` diese Zeile ein:
+
+```html
+<script src="../daddelbude/album.js" defer></script>
+```
+
+**Achtung bei One Giant Döner und 1000 Wege:** Die Zeile steckt nur im fertigen Build. Sie muss auch in die `index.html` im Quellordner auf dem PC, sonst ist sie nach dem nächsten Build weg.
 
 ## Lokal ansehen
 

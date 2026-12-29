@@ -69,7 +69,7 @@ body.maus #stick{display:none}body.maus #tacho{bottom:calc(var(--sb) + 14px);fon
 #tastinfo{font-size:16px!important;margin:12px 0 0!important}body:not(.maus) #tastinfo{display:none}
 #menue{position:fixed;inset:0;background:#0009;display:flex;justify-content:center;align-items:flex-end}
 #blatt{width:min(760px,100%);height:min(86%,760px);background:var(--papier);border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}
-#reiter{display:flex;background:var(--gelb);border-bottom:4px solid var(--ink)}#reiter button{flex:1;background:none;min-height:54px;font-size:19px;padding:0 4px}#reiter button.an{background:var(--papier)}#reiter #zu{flex:0 0 58px;background:var(--rot);color:#fff;font-size:26px}
+#reiter{display:flex;background:var(--gelb);border-bottom:4px solid var(--ink)}#reiter button{flex:1 1 auto;background:none;min-height:54px;font-size:clamp(15px,4.3vw,19px);padding:0 3px}#reiter button.an{background:var(--papier)}#reiter #zu{flex:0 0 58px;background:var(--rot);color:#fff;font-size:26px}
 #inhalt{overflow-y:auto;touch-action:pan-y;padding:12px 16px calc(var(--sb) + 26px);-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #inhalt h2{margin:14px 0 4px;font-size:27px;line-height:1.05;font-weight:800}#inhalt h2:first-child{margin-top:2px}#inhalt p{margin:0 0 10px}
 .zeile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:9px 0;border-top:2px solid #e7dfc4}.zeile b{font-size:20px;line-height:1.1}.zeile div{font-size:16px;line-height:1.2;color:#4a4638}.zeile div b{color:var(--ink)}
@@ -78,14 +78,20 @@ body.maus #stick{display:none}body.maus #tacho{bottom:calc(var(--sb) + 14px);fon
 @media(max-width:600px) and (orientation:portrait){#zettel{bottom:calc(var(--sb) + 218px);width:min(330px,72vw);left:12px;transform:rotate(-.8deg)}#bude{bottom:calc(var(--sb) + 384px)}#kombo{bottom:calc(var(--sb) + 292px)}#gross{top:calc(var(--st) + 292px)}#bossbar{top:calc(var(--st) + 250px);width:50vw}#tacho{bottom:calc(var(--sb) + 160px)}}
 @media(max-height:480px){#karte{width:74px;height:74px;top:calc(var(--st) + 104px)}#menueknopf{right:calc(var(--sr) + 122px);top:calc(var(--st) + 112px)}#auftrag p{font-size:15px}#bude{bottom:84px}#tasten{transform:scale(.86);transform-origin:100% 100%}#stick{width:116px;height:116px}#tacho{left:150px;bottom:18px}#start h1{font-size:54px}#start p{font-size:17px;margin-bottom:8px}#start .unter{font-size:22px;margin-top:8px}#kombo{bottom:70px;font-size:32px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Update 4 */
+#rb{position:fixed;left:0;right:0;top:var(--st);height:8px;background:#0006;pointer-events:none;z-index:3}#rb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a8e04a,#ffd21f,#ff4a8a)}
+#rand{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;box-shadow:inset 0 0 9vmin 1.4vmin #ff2e88;z-index:0}#hud{z-index:1}#menue,#duell,#start,#blitzbild{z-index:4}#rand.an{opacity:1;animation:bunt 1.6s linear infinite}@keyframes bunt{to{filter:hue-rotate(360deg)}}
+#chips{display:flex;flex-direction:column;align-items:flex-start;gap:5px}#chips span{background:#7a2fc4;color:#fff;border:2px solid #fff;border-radius:7px;font-size:16px;font-weight:700;padding:0 8px 2px}
+#vg{background:var(--rot);color:#fff;border:3px solid #fff;border-radius:9px;padding:4px 12px 6px;font-weight:800;font-size:clamp(20px,5vw,27px);line-height:1.02;pointer-events:auto}#vg small{display:block;font-size:15px;font-weight:700}#vg button{background:#0004;color:#fff;border-radius:6px;font-size:15px;min-height:32px;padding:0 10px;margin-top:3px}
+.vgp{font-size:clamp(44px,13vw,72px);font-weight:800;line-height:.9;text-align:center}.mreihe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.mreihe div{border:3px solid var(--ink);border-radius:10px;text-align:center;font-size:15px;font-weight:700;line-height:1.1;padding:6px 2px;background:#e6dfc8;color:#6d6754}.mreihe div.an{background:var(--gelb);color:var(--ink)}
 </style>
 </head>
 <body>
 <canvas id="welt"></canvas>
 <div id="hud" hidden>
   <div id="links"><div id="ort" class="tafel"><b></b><span></span></div>
-  <button id="story" hidden></button>
-  <div id="auftrag" hidden><b></b><p></p><div class="z"><svg viewBox="-12 -12 24 24"><path d="M0-10 8 8 0 4-8 8z" fill="#d3131b" stroke="#141414" stroke-width="2"/></svg><span></span><button>Auflegen</button></div><div id="qbalken"><i></i></div></div></div>
+  <div id="vg" hidden></div><button id="story" hidden></button>
+  <div id="auftrag" hidden><b></b><p></p><div class="z"><svg viewBox="-12 -12 24 24"><path d="M0-10 8 8 0 4-8 8z" fill="#d3131b" stroke="#141414" stroke-width="2"/></svg><span></span><button>Auflegen</button></div><div id="qbalken"><i></i></div></div><div id="chips"></div></div>
   <div id="geldbox"><div id="geld">0</div><div id="prosek"></div><div id="niveau"></div><div id="knollen"></div></div>
   <canvas id="karte" width="208" height="208"></canvas>
   <button id="menueknopf">Menü</button>
@@ -97,7 +103,7 @@ body.maus #stick{display:none}body.maus #tacho{bottom:calc(var(--sb) + 14px);fon
   <div id="tacho"></div><div id="stick"><i></i></div>
   <div id="tasten"><button id="tF">Furz</button><button id="tH">Hüpf</button><button id="tP">Pöbeln</button><button id="tA">Abflug</button></div>
 </div>
-<div id="blitzbild"></div>
+<div id="rand"></div><div id="rb" hidden><i></i></div><div id="blitzbild"></div>
 <div id="start"><div><h1 class="tafel">Kaff<br>ohne Ende</h1><div class="unter">Niveau</div></div>
 <div><p>Du bist eine Gurke. Du willst nur kurz Pfand wegbringen. Der Automat ist kaputt. Der im nächsten Dorf auch.</p><button id="los">Lade Dorfdeppen …</button><p id="tastinfo">WASD fahren, Shift furzen, Leertaste hüpfen, E pöbeln, F Schleudersitz, B Aktion (Bude, Klingeln, Duell), M Menü</p></div></div>
 <div id="duell" hidden><div id="dinhalt"></div></div>
@@ -628,9 +634,9 @@ const TOUCH = matchMedia('(pointer:coarse)').matches; if (!TOUCH) document.body.
 const RUHIG = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- Spielstand ---------- */
-const LEER = () => ({ v: 1, geld: 0, lauf: 0, f: 0, fz: [0], up: { tempo: 0, wumms: 0, furz: 0, sprung: 0, magnet: 0, maul: 0 }, buden: {}, essig: 0, hut: 0, huete: [0], gold: {}, bosse: {}, dorf: {}, niveau: 0, nstufe: 0, ton: 1, musik: 1, stimme: 1, urk: [], pers: [], story: 0, sgesehen: -1, sb: null, bei: -1, beis: [], radio: 1, rek: { archiv: 0, amt: 0, rennen: 0, duell: 0, wohn: 0, kern: 0, boss: 0, tempo: 0, flug: 0, kombo: 0, kaputt: 0, haus: 0, poebel: 0, ring: 0, automat: 0, furz: 0, auftrag: 0, blitz: 0 }, zeit: Date.now() });
+const LEER = () => ({ v: 1, geld: 0, lauf: 0, f: 0, fz: [0], up: { tempo: 0, wumms: 0, furz: 0, sprung: 0, magnet: 0, maul: 0 }, buden: {}, essig: 0, hut: 0, huete: [0], gold: {}, bosse: {}, dorf: {}, niveau: 0, nstufe: 0, ton: 1, musik: 1, stimme: 1, urk: [], pers: [], story: 0, sgesehen: -1, sb: null, bei: -1, beis: [], radio: 1, medal: { r: 0, p: 0, f: 0 }, vg: { r: 0, p: 0, f: 0 }, rek: { kisten: 0, rausch: 0, luft: 0, archiv: 0, amt: 0, rennen: 0, duell: 0, wohn: 0, kern: 0, boss: 0, tempo: 0, flug: 0, kombo: 0, kaputt: 0, haus: 0, poebel: 0, ring: 0, automat: 0, furz: 0, auftrag: 0, blitz: 0 }, zeit: Date.now() });
 let S = LEER();
-try { const a = JSON.parse(localStorage.getItem('kaff-ohne-ende')); if (a && a.v === 1) { const l = LEER(); S = { ...l, ...a, up: { ...l.up, ...a.up }, rek: { ...l.rek, ...a.rek } }; } } catch (e) { }
+try { const a = JSON.parse(localStorage.getItem('kaff-ohne-ende')); if (a && a.v === 1) { const l = LEER(); S = { ...l, ...a, up: { ...l.up, ...a.up }, rek: { ...l.rek, ...a.rek }, medal: { ...l.medal, ...a.medal }, vg: { ...l.vg, ...a.vg } }; } } catch (e) { }
 const speichern = () => { S.zeit = Date.now(); try { localStorage.setItem('kaff-ohne-ende', JSON.stringify(S)); } catch (e) { } };
 const EINH = ['', ' Tsd.', ' Mio.', ' Mrd.', ' Bio.', ' Brd.', ' Trio.', ' Fantastilliarden', ' Gurkillionen', ' Pupsilliarden', ' Zwergillionen', ' Hildegardillionen'];
 function zahl(n) { if (n < 1000) return String(Math.floor(n)); const e = Math.min(EINH.length - 1, Math.floor(Math.log10(n) / 3 + 1e-9)), w = n / 1000 ** e; return (w < 100 ? w.toFixed(w < 10 ? 2 : 1).replace('.', ',') : Math.floor(w)) + EINH[e]; }
@@ -742,8 +748,8 @@ function setzHut() { held.hut.clear(); const h = HUETE[S.hut]; if (h.b) held.hut
 const E = { x: 0, y: 0, furz: false }; /* Eingabe */
 let furz = 100, hitze = 0, kombo = 0, komboT = 0, grav = 26, zeitlupe = 0, wackel = 0, laeuft = false, pause = false, uhr = 0, jetzt = null, doppelt = 0, schwer = 0;
 let aktiv = []; const cops = [], schuesse = [], puffer = [], puffer2 = [];
-const mult = () => (1 + .25 * S.essig) * (1 + .1 * (S.huete.length - 1)) * (1 + .05 * S.urk.length) * (doppelt > 0 ? 2 : 1) * (nacht > .6 ? 2 : 1), ringMul = r => 1.42 ** Math.min(r, 60);
-const wumms = () => FAHR[S.f].wumms * 1.22 ** S.up.wumms * (hatBei(3) ? 1.25 : 1) * (furzt ? 1.9 : 1) * (P.modus === 'flug' ? .8 : 1), maxFurz = () => 100 * (1 + .15 * S.up.furz) * (hatBei(0) ? 1.4 : 1);
+const mult = () => (1 + .25 * S.essig) * (1 + .1 * (S.huete.length - 1)) * (1 + .05 * S.urk.length) * (doppelt > 0 ? 2 : 1) * (nacht > .6 ? 2 : 1) * extraMul(), ringMul = r => 1.42 ** Math.min(r, 60);
+const wumms = () => FAHR[S.f].wumms * 1.22 ** S.up.wumms * (hatBei(3) ? 1.25 : 1) * (riese > 0 ? 8 : 1) * (rausch > 0 ? 2 : 1) * (furzt ? 1.9 : 1) * (P.modus === 'flug' ? .8 : 1), maxFurz = () => 100 * (1 + .15 * S.up.furz) * (hatBei(0) ? 1.4 : 1);
 let furzt = false;
 function geld(n, wo) { S.geld += n; S.lauf += n; if (wo && n >= 1) plus(wo, '+' + zahl(n)); }
 
@@ -759,7 +765,7 @@ function kaputt(o) {
   if (z && z.k === 'innen' && !t.npc && t.n !== 'fisch') z.kaputt++; else if (z && !t.npc && !o.cop) { z.kaputt++; if (!z.platt && z.kaputt > z.gesamt * .55) { z.platt = 1; const b = 1500 * ringMul(ring) * mult(); geld(b); gross('Dorf plattgemacht', z.name + ' braucht jetzt keine Postleitzahl mehr. +' + zahl(b)); Ton.spiel('kauf'); } }
   const hoere = o.p.distanceTo(P.p) < 70; if (hoere) { Ton.spiel(t.snd || (t.tier === 'kuh' ? 'muh' : t.tier === 'huhn' ? 'gack' : t.npc ? 'schrei' : 'plopp'), kl(20 / o.p.distanceTo(P.p), .2, 1));
     funk(o.p, t.gross ? 26 : 6, t.braun ? 0x6b4a22 : t.npc ? 0xffffff : t.gross ? [0xb8452c, 0xf7e9d0, 0x9b9084] : [0xffffff, 0xf5c518, 0xb98a4e], t.gross ? { v: 12, hoch: 12, gr: .6, streu: 3 } : {}); if (t.gross) { wackel = Math.max(wackel, .8); if (zz() < .5) { sag(o, satz(t.n === 'hilde' ? TXT.hildegardHaus : TXT.hausFliegt), 'n', 1.3); } } else if (t.tier && zz() < .5) sag(o, satz(TXT[t.tier]), 'n', o.stimme); else if (t.npc && zz() < .6) sag(o, satz(TXT.getroffen), 'n', o.stimme); }
-  if (t.bumm) { o.bummT = .06 + zz(.12); } questZaehl('kaputt', art); if (zz() < .035 && !t.gross || t.n === 'hilde') hilde(TXT.hildegardChaos);
+  if (t.bumm) { o.bummT = .06 + zz(.12); } questZaehl('kaputt', art); nachKaputt(o); if (zz() < .035 && !t.gross || t.n === 'hilde') hilde(TXT.hildegardChaos);
 }
 function bumm(p, rad, braun) {
   Ton.spiel('bumm'); wackel = 1; funk(p, 34, braun ? [0x5a3b18, 0x7a5524, 0x8c6a30] : [0xffb020, 0xff5a1a, 0xffe08a, 0x444444], { v: 13, hoch: 14, gr: .5, streu: 1 }); funk(p, 8, braun ? 0x7a6a30 : 0x666666, { v: 3, hoch: 3, gr: .7, g: -1, leb: 1.2, w: 1.2 });
@@ -804,7 +810,7 @@ function abflug(vorn, hoch, absicht) {
   if (P.modus !== 'fahr') return; P.modus = 'flug'; P.start.copy(P.p); P.ruhe = 0; P.flugT = 0; P.absicht = absicht; const l = Math.hypot(P.v.x, P.v.z), dx = l > 1 ? P.v.x / l : Math.sin(P.yaw), dz = l > 1 ? P.v.z / l : Math.cos(P.yaw); P.p.y += FAHR[S.f].sitz[1] + .6; P.v.set(dx * vorn, hoch, dz * vorn); P.dreh.set(zz(4, 9), zz(-3, 3), zz(-4, 4)); P.boden = false;
   sag(P, satz(absicht ? TXT.gurkeFlug : TXT.gurkeCrash), 'g', .75, true); Ton.spiel('schrei'); wackel = .7; if (wagen) { wagen.userData.liegt = { v: new V3(-dx * 3, 5, -dz * 3), w: zz(-5, 5) }; }
 }
-function einsteigen() { const w = P.p.distanceTo(P.start); if (P.absicht) { if (w > S.rek.flug) S.rek.flug = w; const g = w * w * .05 * ringMul(jetzt ? jetzt.ring : 0) * mult(); geld(g, P.p); if (w > 25) gross(Math.round(w) + ' Meter Gurkenflug', w > 150 ? 'Die Flugsicherung hat Fragen.' : w > 80 ? 'Neue Postleitzahl.' : 'Haltungsnote: Kartoffelsack.'); questZaehl('flug', null, w); } P.modus = 'fahr'; P.p.y = hoehe(P.p.x, P.p.z) + .5; P.v.set(0, 3, 0); P.schutz = 2; wagen.userData.liegt = null; funk(P.p, 14, [0xffffff, 0xd9d9d9], { v: 5, hoch: 4, gr: .6, g: 0, leb: .6 }); Ton.spiel('boing'); held.g.rotation.set(0, 0, 0); }
+function einsteigen() { const w = P.p.distanceTo(P.start); if (P.absicht) { if (w > S.rek.flug) S.rek.flug = w; const g = w * w * .05 * ringMul(jetzt ? jetzt.ring : 0) * mult(); geld(g, P.p); if (w > 25) gross(Math.round(w) + ' Meter Gurkenflug', w > 150 ? 'Die Flugsicherung hat Fragen.' : w > 80 ? 'Neue Postleitzahl.' : 'Haltungsnote: Kartoffelsack.'); questZaehl('flug', null, w); vgZaehl('f', w); } P.modus = 'fahr'; P.p.y = hoehe(P.p.x, P.p.z) + .5; P.v.set(0, 3, 0); P.schutz = 2; wagen.userData.liegt = null; funk(P.p, 14, [0xffffff, 0xd9d9d9], { v: 5, hoch: 4, gr: .6, g: 0, leb: .6 }); Ton.spiel('boing'); held.g.rotation.set(0, 0, 0); }
 const gN = new V3();
 function kollision() {
   const sp = Math.hypot(P.v.x, P.v.z), mom = wumms() * (.35 + sp / 12) * (innen ? 3 : 1), Rr = P.modus === 'flug' ? .6 : P.r; for (const o of nahe(P.p.x, P.p.z, Rr + .5, puffer).slice()) {
@@ -816,8 +822,8 @@ function kollision() {
   }
 }
 function fahren(dt) {
-  const f = FAHR[S.f], dx = Math.sin(P.yaw), dz = Math.cos(P.yaw), mx = f.max * (1 + .05 * S.up.tempo); let v = P.v.x * dx + P.v.z * dz; furzt = E.furz && furz > 1; if (furzt) { furz = Math.max(0, furz - 24 * dt); S.rek.furz += dt; if ((P.furzT = (P.furzT || 0) - dt) < 0) { P.furzT = .32; Ton.furz(.36, .8); } const h = _v.set(P.p.x - dx * (P.r + .5), P.p.y + .8, P.p.z - dz * (P.r + .5)); if (zz() < .75) funk(h, 1, f.feuer ? [0xff8a1a, 0xffd21f, 0xff4a1a] : f.braun ? [0x6b4a22, 0x8c6a30] : [0xa8c94a, 0xc3d96a, 0x8fae3a], { v: 1.6, hoch: 1.5, gr: .3, g: -.6, leb: .7, w: 1.8 }); } else furz = Math.min(maxFurz(), furz + 7 * dt);
-  const halt = P.boden ? 1 : .25; let a = E.y * f.acc * (E.y < 0 && v > 0 ? 1.8 : 1) * halt; if (E.y > 0 && v > mx || E.y < 0 && v < -mx * .4) a = 0; if (furzt && v < mx * 1.65) a += f.acc * 1.7 * (P.boden ? 1 : .8); if (furzt && !P.boden) P.v.y += 9 * dt; P.v.x += dx * a * dt; P.v.z += dz * a * dt; P.yaw -= E.x * f.turn * (innen ? 1.35 : 1) * (E.y && Math.abs(v) < 5 ? .72 * E.y : kl(v / 7, -1, 1)) / (1 + Math.abs(v) / 75) * (P.boden ? 1 : .5) * dt; const nx = Math.sin(P.yaw), nz = Math.cos(P.yaw); v = P.v.x * nx + P.v.z * nz;
+  const f = FAHR[S.f], dx = Math.sin(P.yaw), dz = Math.cos(P.yaw), mx = f.max * (1 + .05 * S.up.tempo) * (brause > 0 ? 1.7 : 1) * (rausch > 0 ? 1.25 : 1); let v = P.v.x * dx + P.v.z * dz; furzt = E.furz && furz > 1; if (furzt) { furz = Math.max(0, furz - 24 * dt); S.rek.furz += dt; if ((P.furzT = (P.furzT || 0) - dt) < 0) { P.furzT = .32; Ton.furz(.36, .8); } const h = _v.set(P.p.x - dx * (P.r + .5), P.p.y + .8, P.p.z - dz * (P.r + .5)); if (zz() < .75) funk(h, 1, f.feuer ? [0xff8a1a, 0xffd21f, 0xff4a1a] : f.braun ? [0x6b4a22, 0x8c6a30] : [0xa8c94a, 0xc3d96a, 0x8fae3a], { v: 1.6, hoch: 1.5, gr: .3, g: -.6, leb: .7, w: 1.8 }); } else furz = Math.min(maxFurz(), furz + 7 * dt);
+  const halt = P.boden ? 1 : .25; let a = E.y * f.acc * (brause > 0 ? 1.8 : 1) * (E.y < 0 && v > 0 ? 1.8 : 1) * halt; if (E.y > 0 && v > mx || E.y < 0 && v < -mx * .4) a = 0; if (furzt && v < mx * 1.65) a += f.acc * 1.7 * (P.boden ? 1 : .8); if (furzt && !P.boden) P.v.y += 9 * dt; P.v.x += dx * a * dt; P.v.z += dz * a * dt; P.yaw -= E.x * f.turn * (innen ? 1.35 : 1) * (E.y && Math.abs(v) < 5 ? .72 * E.y : kl(v / 7, -1, 1)) / (1 + Math.abs(v) / 75) * (P.boden ? 1 : .5) * dt; const nx = Math.sin(P.yaw), nz = Math.cos(P.yaw); v = P.v.x * nx + P.v.z * nz;
   const lx = P.v.x - nx * v, lz = P.v.z - nz * v, gr = 1 - Math.exp(-f.grip * halt * dt), zg = Math.exp(-(E.y ? .12 : .9) * halt * dt) * (v > mx * 1.02 && !furzt && P.boden ? Math.exp(-1.2 * dt) : 1); P.v.x = (P.v.x - lx * gr) * zg; P.v.z = (P.v.z - lz * gr) * zg; if (P.boden && Math.hypot(lx, lz) > 5 && zz() < .5) funk(P.p, 1, 0xd8cdb0, { v: 1.5, hoch: 1.5, gr: .3, g: 0, leb: .5, w: 1 });
   bodenKontakt(dt, false); const g = wagen.userData; for (const [m, r] of g.raeder) m.rotation.x += v / r * dt;
 }
@@ -911,7 +917,7 @@ function grossZeig() { const g = $('gross'); g.textContent = ''; const n = gross
 function zettel(w, t) { const e = $('zettel'); e.textContent = ''; const b = document.createElement('b'); b.textContent = w + ': '; e.append(b, t); e.style.opacity = 1; zetT = 5; }
 let hildT = 0; function hilde(l) { if (hildT > 0) return; hildT = 7; const t = satz(l); zettel('Hildegards Protokoll', t); Stimme.sag(t, 1.8); }
 function tief(n) { S.niveau += n; const s = NIVEAU[S.nstufe]; if (s && S.niveau >= s[0]) { S.nstufe++; const g = 400 * 4 ** S.nstufe * mult(); geld(g); gross('Niveau: ' + s[1], s[2] + ' +' + zahl(g)); Ton.spiel('kauf'); Stimme.sag(s[2], .4, true); } }
-const einkommen = () => Object.values(S.buden).reduce((a, b) => a + ertrag(b), 0) * (1 + .25 * S.essig) * (1 + .1 * (S.huete.length - 1)) * (1 + .05 * S.urk.length) * persMul(), ertrag = b => 3 * 2.05 ** b.i * b.l * 2 ** Math.floor(b.l / 10), budenPreis = () => 250 * 2.7 ** Object.keys(S.buden).length, budenUp = b => 3 * 2.05 ** b.i * 28 * 1.22 ** b.l;
+const einkommen = () => Object.values(S.buden).reduce((a, b) => a + ertrag(b), 0) * (1 + .25 * S.essig) * (1 + .1 * (S.huete.length - 1)) * (1 + .05 * S.urk.length) * persMul() * dauerMul(), ertrag = b => 3 * 2.05 ** b.i * b.l * 2 ** Math.floor(b.l / 10), budenPreis = () => 250 * 2.7 ** Object.keys(S.buden).length, budenUp = b => 3 * 2.05 ** b.i * 28 * 1.22 ** b.l;
 let budeDa = null, hudT = 0;
 function hud(dt) {
   grossT -= dt; if (grossT <= 0 && $('gross').firstChild) { $('gross').textContent = ''; grossL.length && grossZeig(); } zetT -= dt; if (zetT < 0 && zetT > -1) $('zettel').style.opacity = 0; if ((hudT -= dt) > 0) return; hudT = .1; $('geld').textContent = zahl(S.geld); const e = einkommen(); $('prosek').textContent = 'Pfand' + (e ? ', +' + zahl(e) + '/s' : ''); $('niveau').textContent = 'Niveau −' + zahl(S.niveau) + ' m'; const st = Math.floor(hitze); $('knollen').innerHTML = st ? '<i class="an"></i>'.repeat(st) + '<i></i>'.repeat(5 - st) : '';
@@ -931,11 +937,12 @@ let reiter = 'Werkstatt'; const el = (t, c, x) => { const e = document.createEle
 function zeile(name, text, knopf, an, tu, art = '') { const z = el('div', 'zeile'), l = el('div'); l.append(el('b', '', name), document.createElement('br'), text); const k = el('button', 'kauf ' + art, knopf); k.disabled = !an; k.onclick = () => { tu(); menue(); speichern(); }; z.append(l, k); return z; }
 const zahle = n => { if (S.geld < n) return false; S.geld -= n; Ton.spiel('kauf'); return true; }; const essigPlus = () => S.lauf < 5e6 ? 0 : Math.floor((S.lauf / 5e6) ** .42); let sicher = 0;
 function menue() {
-  const rt = $('reiter'), I = $('inhalt'), sc = I.scrollTop; rt.textContent = ''; for (const n of ['Werkstatt', 'Imperium', 'Hüte', 'Akte']) { const b = el('button', n === reiter ? 'an' : '', n); b.onclick = () => { reiter = n; I.scrollTop = 0; sicher = 0; menue(); }; rt.append(b); } const zu = el('button', '', '×'); zu.id = 'zu'; zu.setAttribute('aria-label', 'Menü schließen'); zu.onclick = () => auf_(false); rt.append(zu); I.textContent = '';
+  const rt = $('reiter'), I = $('inhalt'), sc = I.scrollTop; rt.textContent = ''; for (const n of ['Werkstatt', 'Vollgas', 'Imperium', 'Hüte', 'Akte']) { const b = el('button', n === reiter ? 'an' : '', n); b.onclick = () => { reiter = n; I.scrollTop = 0; sicher = 0; menue(); }; rt.append(b); } const zu = el('button', '', '×'); zu.id = 'zu'; zu.setAttribute('aria-label', 'Menü schließen'); zu.onclick = () => auf_(false); rt.append(zu); I.textContent = '';
   if (reiter === 'Werkstatt') { I.append(el('h2', '', zahl(S.geld) + ' Pfand auf Tasche')); for (const k in UPS) { const u = UPS[k], voll = S.up[k] >= u[4], p = upPreis(k); I.append(zeile(`${u[0]}, Stufe ${S.up[k]}`, u[1], voll ? 'Voll' : zahl(p), !voll && S.geld >= p, () => { if (zahle(p)) S.up[k]++; })); } I.append(el('h2', '', 'Fuhrpark des Grauens')); FAHR.forEach((f, i) => { const hat = S.fz.includes(i); I.append(zeile(f.n, `${f.t} ${Math.round(f.max * 3.6)} km/h, Wumms ${f.wumms}`, S.f === i ? 'Sitzt du drin' : hat ? 'Einsteigen' : zahl(f.preis), S.f !== i && (hat || S.geld >= f.preis), () => { if (hat || zahle(f.preis)) { if (!hat) { S.fz.push(i); gross(f.n, f.t); } S.f = i; setzWagen(); } }, hat ? 'w' : '')); }); }
   if (reiter === 'Werkstatt') { I.append(el('h2', '', 'Beifahrer')); if (S.bei >= 0) I.append(zeile('Allein fahren', 'Ruhe. Endlich.', 'Rausschmeißen', true, () => { S.bei = -1; }, 'w')); BEI.forEach((b, i) => { const hat = S.beis.includes(i); I.append(zeile(b[0], b[1], S.bei === i ? 'Sitzt drin' : hat ? 'Mitnehmen' : zahl(b[4]), S.bei !== i && (hat || S.geld >= b[4]), () => { if (hat || zahle(b[4])) { if (!hat) S.beis.push(i); S.bei = i; } }, hat ? 'w' : '')); }); }
   if (reiter === 'Imperium') { const l = Object.entries(S.buden); I.append(el('h2', '', l.length ? `${l.length} ${l.length > 1 ? 'Buden' : 'Bude'}, +${zahl(einkommen())} pro Sekunde` : 'Noch kein Imperium'), el('p', '', l.length ? 'Alle 10 Stufen verdoppelt sich der Umsatz. Keiner weiß warum.' : 'Fahr in einem Dorf an den Gurken-Grill ran und vergurk ihn. Dann arbeitet Kevin für dich. Also „arbeitet“.')); for (const [k, b] of l) I.append(zeile(`${b.n}, Stufe ${b.l}`, `Bringt ${zahl(ertrag(b))} pro Sekunde`, zahl(budenUp(b)), S.geld >= budenUp(b), () => { if (zahle(budenUp(b))) b.l++; })); I.append(el('h2', '', 'Personal')); PERS.forEach(([n, t, p, m], i) => { const hat = S.pers.includes(i); if (i > 0 && !S.pers.includes(i - 1) && !hat) return; I.append(zeile(n, t + ' Umsatz mal ' + String(m).replace('.', ','), hat ? 'Eingestellt' : zahl(p), !hat && S.geld >= p, () => { if (zahle(p)) S.pers.push(i); })); }); const e = essigPlus(); I.append(el('h2', '', 'Einlegen lassen')); I.append(zeile(`Essig: ${S.essig} (+${S.essig * 25} % auf alles)`, e ? `Du springst ins Glas und startest neu. Weg sind Pfand, Buden, Personal, Fuhrpark und Stufen. Hüte, Urkunden und Akte bleiben. Du kriegst ${e} Essig.` : `Ab 5 Mio. verdientem Pfand. Bisher: ${zahl(S.lauf)}.`, sicher ? 'Echt jetzt!' : e ? 'Ab ins Glas' : 'Zu frisch', !!e, () => { if (!sicher) { sicher = 1; return; } const n = LEER(); Object.assign(S, { essig: S.essig + e, geld: 0, lauf: 0, f: 0, fz: [0], up: n.up, buden: {}, pers: [], bosse: {} }); sicher = 0; if (innen) rausDa(); bossWeg(); setzWagen(); auf_(false); gross('Frisch eingelegt', 'Riecht streng, verdient besser.'); Ton.furz(1.2); }, 'r')); }
   if (reiter === 'Hüte') { I.append(el('h2', '', `${S.huete.length - 1} von ${HUETE.length - 1} Hüten`), el('p', '', 'Jeder Hut bringt 10 % mehr Pfand, auch im Schrank. Hüte gibt\'s für goldene Gurken auf den Feldern, für Endgegner und für je fünf gewonnene Pöbel-Duelle.')); HUETE.forEach((h, i) => { const hat = S.huete.includes(i); I.append(zeile(hat ? h.n : 'Unbekannte Kopfbedeckung', hat ? h.t : 'Noch nicht gefunden.', S.hut === i ? 'Auf der Rübe' : hat ? 'Aufsetzen' : 'Fehlt', hat && S.hut !== i, () => { S.hut = i; setzHut(); }, 'w')); }); }
+  if (reiter === 'Vollgas') vollgasMenue(I);
   if (reiter === 'Akte') { I.append(el('h2', '', 'Deine Polizeiakte')); const r = S.rek; for (const [a, b] of [['Niveau', '−' + zahl(S.niveau) + ' m'], ['Kaputte Sachen', zahl(r.kaputt)], ['Umgezogene Häuser', zahl(r.haus)], ['Leute beleidigt', zahl(r.poebel)], ['Größte Kombo', r.kombo], ['Weitester Gurkenflug', Math.round(r.flug) + ' m'], ['Schönstes Blitzerfoto', Math.round(r.blitz) + ' km/h'], ['Kaputte Pfandautomaten', r.automat], ['Weg von zu Hause', r.ring + ' Dörfer'], ['Gefurzt', Math.round(r.furz) + ' Sekunden'], ['Aufträge erledigt', r.auftrag], ['Verwüstete Wohnungen', r.wohn], ['Gewonnene Pöbel-Duelle', r.duell], ['Besiegte Endgegner', r.boss], ['Gewonnene Dorfrennen', r.rennen], ['Gerammte Dienstwagen', r.amt], ['Story', S.story >= KAP.length ? 'Beendet' : 'Kapitel ' + (S.story + 1) + ' von ' + KAP.length]]) { const z = el('div', 'zeile'); z.append(el('b', '', a), el('b', '', String(b))); I.append(z); } I.append(el('h2', '', `Urkunden: ${S.urk.length} von ${URK.length}`), el('p', '', 'Jede bringt 5 % mehr Pfand, auch nach dem Einlegen.')); URK.forEach((u, i) => { const z = el('div', 'zeile'), l = el('div'); l.append(el('b', '', u[0]), document.createElement('br'), u[1]); z.append(l, el('b', '', S.urk.includes(i) ? 'Hängt an der Wand' : 'Offen')); I.append(z); }); I.append(el('h2', '', 'Einstellungen')); for (const [k, n, t] of [['ton', 'Ton', 'Krach, Fürze, Schreie'], ['musik', 'Humpta-Musik', 'Tuba bis der Arzt kommt'], ['stimme', 'Sprachausgabe', 'Dein Gerät pöbelt laut mit'], ['radio', 'Radio Kaff', 'Nachrichten, die keiner braucht']]) I.append(zeile(n, t, S[k] ? 'An' : 'Aus', true, () => { S[k] = S[k] ? 0 : 1; Ton.laut(); if (!S.stimme) try { speechSynthesis.cancel(); } catch (e) { } }, S[k] ? '' : 'r')); I.append(zeile('Spielstand löschen', 'Alles weg. Auch die Hüte.', sicher === 2 ? 'Wirklich weg!' : 'Löschen', true, () => { if (sicher !== 2) { sicher = 2; return; } S = LEER(); sicher = 0; setzWagen(); setzHut(); }, 'r')); }
   I.scrollTop = sc;
 }
@@ -962,8 +969,8 @@ function dorfWechsel(z) {
   if (neu_ && laeuft) { S.dorf[z.k] = 1; const g = 60 * ringMul(z.ring) * mult(); geld(g); gross(z.name, z.w.n + '. Neues Kaff, +' + zahl(g)); } else S.dorf[z.k] = S.dorf[z.k] || 1;
 }
 function sammeln(dt) {
-  const mag = S.up.magnet + (hatBei(1) ? 4 : 0), rad = P.r + .9 + mag * 1.5; for (const z of zellen.values()) { if (Math.abs(z.cx - P.p.x) > 125 || Math.abs(z.cz - P.p.z) > 125) continue; for (let i = z.picks.length - 1; i >= 0; i--) { const o = z.picks[i], dx = P.p.x - o.p.x, dz = P.p.z - o.p.z, d = Math.hypot(dx, dz); if (d > 60) continue; o.ry += dt * 2.5; o.q.setFromAxisAngle(HOCH, o.ry); if (d < rad + 3 && Math.abs(P.p.y - o.p.y) < 6 + rad) { const k = dt * 16 / (d || 1); o.p.x += dx * k * (mag ? 1 : .3); o.p.z += dz * k * (mag ? 1 : .3); }
-    if (d < P.r + .9 && Math.abs(P.p.y - o.p.y) < 3.5) { z.picks.splice(i, 1); z.dinge.delete(o); raus(o); o.tot = 1; if (o.t.pick === 'pfand') { geld(o.t.w * ringMul(z.ring) * mult(), o.p); Ton.spiel('muenze'); } if (o.t.pick === 'bohnen') { furz = maxFurz(); Ton.spiel('furz'); plus(o.p, 'Bohnen!'); } if (o.t.pick === 'gold') { S.gold[z.k] = 1; const h = neuerHut(); gross('Goldene Gurke', 'Neuer Hut: ' + h); Ton.spiel('kauf'); } continue; } zeig(o); } }
+  const mag = S.up.magnet + (hatBei(1) ? 4 : 0) + (sauger > 0 ? 14 : 0), rad = P.r + .9 + mag * 1.5; for (const z of zellen.values()) { if (Math.abs(z.cx - P.p.x) > 125 || Math.abs(z.cz - P.p.z) > 125) continue; for (let i = z.picks.length - 1; i >= 0; i--) { const o = z.picks[i], dx = P.p.x - o.p.x, dz = P.p.z - o.p.z, d = Math.hypot(dx, dz); if (d > 60) continue; o.ry += dt * 2.5; o.q.setFromAxisAngle(HOCH, o.ry); if (d < rad + 3 && Math.abs(P.p.y - o.p.y) < 6 + rad) { const k = dt * 16 / (d || 1); o.p.x += dx * k * (mag ? 1 : .3); o.p.z += dz * k * (mag ? 1 : .3); }
+    if (d < P.r + .9 && Math.abs(P.p.y - o.p.y) < 3.5) { z.picks.splice(i, 1); z.dinge.delete(o); raus(o); o.tot = 1; if (o.t.pick === 'pfand') { vgZaehl('p', 1); geld(o.t.w * ringMul(z.ring) * mult(), o.p); Ton.spiel('muenze'); } if (o.t.pick === 'bohnen') { furz = maxFurz(); Ton.spiel('furz'); plus(o.p, 'Bohnen!'); } if (o.t.pick === 'gold') { S.gold[z.k] = 1; const h = neuerHut(); gross('Goldene Gurke', 'Neuer Hut: ' + h); Ton.spiel('kauf'); } continue; } zeig(o); } }
 }
 function blitzer() { if (blitzT > 0 || !jetzt) return; const v = Math.hypot(P.v.x, P.v.z) * 3.6; if (v < 50) return; for (const o of nahe(P.p.x, P.p.z, 9, puffer2)) if (o.t.n === 'blitzer' && !o.done && !o.fliegt && Math.hypot(o.p.x - P.p.x, o.p.z - P.p.z) < 9) { blitzT = 3; const b = $('blitzbild'); b.style.transition = 'none'; b.style.opacity = RUHIG ? .3 : .9; requestAnimationFrame(() => { b.style.transition = 'opacity .5s'; b.style.opacity = 0; }); Ton.spiel('blitz'); S.rek.blitz = Math.max(S.rek.blitz, v); const g = v * 1.5 * ringMul(jetzt.ring) * mult(); geld(g); hitze = Math.min(5.99, hitze + .3); zettel('Blitzerfoto, ' + Math.round(v) + ' km/h', pick(TXT.blitzer) + ' +' + zahl(g)); questZaehl('blitz', null, v); break; } }
 function automat() { const z = jetzt; if (!z || z.autoWar || Math.hypot(P.p.x - z.automat[0], P.p.z - z.automat[1]) > 7) return; z.autoWar = 1; const k = 'a' + z.k, neu_ = !S.dorf[k]; if (neu_) { S.dorf[k] = 1; S.rek.automat++; } const t = pick(TXT.automat); if (neu_) { const g = 80 * ringMul(z.ring) * mult(); geld(g, P.p); } zettel('Pfandautomat Nr. ' + S.rek.automat, t); Stimme.sag(t, .2, true); Ton.spiel('pech'); }
@@ -972,12 +979,12 @@ function tick(dt) {
   uhr += dt; if (komboT > 0 && (komboT -= dt) <= 0) kombo = 0; for (const [a, b] of [['schutz', P], ['poebelT', P]]) if (b[a] > 0) b[a] -= dt; blitzT -= dt; hildT -= dt; doppelt -= dt; schwer -= dt; bohnT -= dt; if (bohnT > 0) furz = maxFurz();
   const g0 = 26 * (jetzt && jetzt.w.grav || 1) * (schwer > 0 ? .22 : 1); grav = mix(grav, g0, 1 - Math.exp(-3 * dt)); S.geld += einkommen() * dt; S.lauf += einkommen() * dt; const n = Math.max(1, Math.ceil(dt / .02)); for (let i = 0; i < n; i++) { P.modus === 'fahr' ? fahren(dt / n) : fliegen(dt / n); kollision(); } if (P.p.y < hoehe(P.p.x, P.p.z)) P.p.y = hoehe(P.p.x, P.p.z);
   bewegAktive(dt); leuteLeben(dt); if (innen) innenTick(dt); else { amt_(dt); bossDran(dt); sammeln(dt); blitzer(); automat(); luft(); radio(dt); rennTick(dt); } urkunden(dt); storyTick(dt); if (pause) return; welt(); const z = zelleBei(P.p.x, P.p.z); if (z && z !== jetzt) dorfWechsel(z); S.rek.tempo = Math.max(S.rek.tempo, Math.hypot(P.v.x, P.v.z) * 3.6);
-  if (innen || rennen) { } else if (q) { q.zeit -= dt; if (q.a === 'kombo') questZaehl('kombo', null, kombo); if (q && q.ziel && Math.hypot(P.p.x - q.x, P.p.z - q.z) < 28) { q.hat = 1; questEnde(true); } if (q && q.zeit <= 0) questEnde(false); } else if ((qPause -= dt) < 0) questNeu(); if (!innen && !rennen && (erT -= dt) < 0) { erT = zz(70, 115); const e = pick(EREIG); gross(e[0], e[1]); Stimme.sag(e[0] + '! ' + e[1], .9, true); e[2](); } if ((saveT -= dt) < 0) { saveT = 5; speichern(); }
-  Ton.dreh(Math.hypot(P.v.x, P.v.z), P.modus === 'fahr'); Ton.musik(Math.floor(hitze), !!boss);
+  extraTick(dt); if (innen || rennen || vollgas) { } else if (q) { q.zeit -= dt; if (q.a === 'kombo') questZaehl('kombo', null, kombo); if (q && q.ziel && Math.hypot(P.p.x - q.x, P.p.z - q.z) < 28) { q.hat = 1; questEnde(true); } if (q && q.zeit <= 0) questEnde(false); } else if ((qPause -= dt) < 0) questNeu(); if (!innen && !rennen && !vollgas && (erT -= dt) < 0) { erT = zz(70, 115); const e = pick(EREIG); gross(e[0], e[1]); Stimme.sag(e[0] + '! ' + e[1], .9, true); e[2](); } if ((saveT -= dt) < 0) { saveT = 5; speichern(); }
+  Ton.dreh(Math.hypot(P.v.x, P.v.z), P.modus === 'fahr'); Ton.musik(rausch > 0 || vollgas ? 5 : Math.floor(hitze), !!boss);
 }
 function bild(ms) {
   requestAnimationFrame(bild); let dt = Math.min(.05, (ms - letzte) / 1000 || .016); const echt = (ms - letzte) / 1000; letzte = ms; if (laeuft && !pause) { if (echt > .034) langs++; schritte++; if (schritte > 150) { if (langs > 90) { if (dpr > 1) { dpr = Math.max(1, dpr - .35); R.setPixelRatio(dpr); groesse(); } else if (sonne.castShadow) sonne.castShadow = false; } langs = schritte = 0; } }
-  if (zeitlupe > 0) { zeitlupe -= dt; dt *= .3; } tagNacht(dt); if (laeuft && !pause) tick(dt); else if (!laeuft) { uhr += dt; } if (pause) return; zeigHeld(dt); beifahrer(dt); kamera(dt); partikel(dt);
+  if (zeitlupe > 0) { zeitlupe -= dt; dt *= .3; } tagNacht(dt); if (laeuft && !pause) tick(dt); else if (!laeuft) { uhr += dt; } if (pause) return; zeigHeld(dt); riesig(dt); beifahrer(dt); kamera(dt); partikel(dt);
   const w = jetzt ? jetzt.w : WELT[0], k = 1 - Math.exp(-1.5 * dt); hO.lerp(fA.set(w.oben), k); hU.lerp(fA.set(w.unten), k); const hN = himmel.material.uniforms; hN.o.value.copy(hO).lerp(nO, nacht * .92); hN.u.value.copy(hU).lerp(nU, nacht * .85); szene.fog.color.copy(hN.u.value); bergMat.color.copy(hN.u.value).lerp(fA.set(w.boden), .35); WOLKMAT.color.copy(hN.u.value).lerp(fA.set(0xffffff), w.k === 'mond' ? 0 : .7 * (1 - nacht)); himmel.position.set(P.p.x, 0, P.p.z); berge.position.copy(himmel.position); wolken.position.copy(himmel.position); wolken.rotation.y += dt * .004;
   sonne.position.set(P.p.x + 45, P.p.y + 80, P.p.z - 35); if (!laeuft) sonne.position.set(P.p.x + 30, 70, P.p.z + 45); sonne.target.position.copy(P.p); if (laeuft) { schirm(dt); hud(dt); } R.render(szene, kam);
 }
@@ -1023,7 +1030,7 @@ function duellEnde() { const d = duell, o = d.o, ring = jetzt.ring; duell = null
 
 /* ---------- Knopf unten: tut, was gerade passt ---------- */
 let ktx = null;
-function kontext(b) { ktx = null; if (budeDa || innen || pause) return; if (rennen) { b.hidden = true; return; } const rs = rennNah(), k = duellNah(); if (rs) { ktx = () => rennStart(rs); b.textContent = 'Dorfrennen starten'; } else if (k) { ktx = () => duellStart(k); b.textContent = 'Pöbel-Duell starten'; } else { const h = haustuer(); if (h) { ktx = () => reinDa(h); b.textContent = h.t.n === 'hilde' ? 'Bei Hildegard einbrechen' : /^laden/.test(h.t.n) ? 'Einkaufen (ohne Bezahlen)' : 'Klingeln und ausrasten'; } } b.hidden = !ktx; b.style.opacity = 1; }
+function kontext(b) { ktx = null; if (budeDa || innen || pause) return; if (rennen || vollgas) { b.hidden = true; return; } const rs = rennNah(), k = duellNah(); if (rs) { ktx = () => rennStart(rs); b.textContent = 'Dorfrennen starten'; } else if (k) { ktx = () => duellStart(k); b.textContent = 'Pöbel-Duell starten'; } else { const h = haustuer(); if (h) { ktx = () => reinDa(h); b.textContent = h.t.n === 'hilde' ? 'Bei Hildegard einbrechen' : /^laden/.test(h.t.n) ? 'Einkaufen (ohne Bezahlen)' : 'Klingeln und ausrasten'; } } b.hidden = !ktx; b.style.opacity = 1; }
 function aktion() { if (innen) return; if (budeDa) budeKauf(); else if (ktx) { ktx(); ktx = null; $('bude').hidden = true; } }
 
 /* ---------- Personal ---------- */
@@ -1065,6 +1072,7 @@ const basis = () => { S.sb = { automat: S.rek.automat, duell: S.rek.duell, archi
 let stT = 1.5, stOrt = null, stBereit = false;
 function kapStart() { const k = KAP[S.story]; stBereit = false; if (!k) return; dialog(k.d, () => { basis(); S.sgesehen = S.story; stBereit = true; gross('Kapitel ' + (S.story + 1) + ': ' + k.t, k.ziel); }, 'Kapitel ' + (S.story + 1) + ' von ' + KAP.length + ': ' + k.t); }
 function storyTick(dt) {
+  if (vollgas) return;
   if ((stT -= dt) > 0) return; stT = .4; const k = KAP[S.story], c = $('story'); if (!k) { if (!S.ende && !innen && !boss && !rennen && P.modus === 'fahr' && grossT <= 0) return abspann(); c.hidden = !rennen; if (rennen) rennText(); stOrt = null; return; } if (!stBereit) { if (S.sgesehen === S.story) stBereit = true; else if (!innen && !boss && !rennen && P.modus === 'fahr' && grossT <= 0) return kapStart(); else return; }
   const [a, n] = k.fort(); c.hidden = false; if (rennen) rennText(); else c.textContent = `Kapitel ${S.story + 1}: ${k.ziel}${n > 1 ? `, ${Math.min(a, n)} von ${n}` : ''}`; stOrt = k.ort ? k.ort() : null;
   if (a >= n && !innen && !rennen && P.modus === 'fahr') { const g = 900 * 2.7 ** S.story * mult(); geld(g); S.story++; stBereit = false; stT = 1.6; Ton.spiel('kauf'); gross('Kapitel geschafft', '+' + zahl(g) + ' Pfand'); } }
@@ -1105,7 +1113,86 @@ URK.push(['Rennsau', '3 Dorfrennen gewonnen', s => s.rek.rennen >= 3], ['Pfand i
 $('story').onclick = () => { const k = KAP[S.story]; if (k && !rennen && !innen && !boss && laeuft && !pause && stBereit) dialog(k.d, null, 'Kapitel ' + (S.story + 1) + ': ' + k.t); };
 </script>
 <script>
+/* ===== UPDATE 4: Gurkenrausch, Wunderkisten, Vollgas-Minute ===== */
+let rausch = 0, rMeter = 0, riese = 0, brause = 0, sauger = 0, kanone = 0, kanT = 0, gs = 1, vollgas = null;
+const ALBUMZAHL = () => { try { return JSON.parse(localStorage.getItem('db-album') || '{}').s.length || 0; } catch (e) { return 0; } }; let albumN = ALBUMZAHL();
+const medalien = () => S.medal.r + S.medal.p + S.medal.f, dauerMul = () => (1 + .05 * medalien()) * (1 + .02 * albumN), extraMul = () => dauerMul() * (rausch > 0 ? 3 : 1);
+
+/* ----- Gurkenrausch: Balken oben füllt sich durch Zerstörung ----- */
+function nachKaputt(o) { const m = Math.max(.2, o.t.m * o.s); if (rausch <= 0) { rMeter = Math.min(100, rMeter + .8 + Math.min(3, m ** .35 * .4)); if (rMeter >= 100) rauschAn(); } else rausch = Math.min(16, rausch + .06); if (vollgas && vollgas.a === 'r') vgZaehl('r', 10 * Math.max(1, m) ** .35 * (1 + Math.min(kombo, 200) * .05)); }
+function rauschAn() { rausch = 12; rMeter = 0; S.rek.rausch++; zeitlupe = RUHIG ? 0 : .5; gross('GURKENRAUSCH', 'Alles mal drei. Die Gurke haftet für nichts.'); Ton.spiel('kauf'); Ton.furz(1.4, 1.3); sag(P, pick(['ICH BIN DAS GEMÜSE!', 'WER HAT DIE GURKE BESTELLT?!', 'ICH SEH FARBEN! ICH SCHMECK SIE AUCH!', 'HALT MEIN GEWÜRZGLAS!']), 'g', .6, true); $('rand').classList.add('an'); }
+
+/* ----- Wunderkiste: immer eine unterwegs, irgendwo vor dir ----- */
+const kiste = (() => { const g = new THREE.Group(), m = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.4, 2.4), new THREE.MeshLambertMaterial({ map: schild('?', { bg: '#ff2e88', fg: '#ffffff', w: 128, h: 128 }), emissive: 0x551030 })); m.castShadow = true; const s = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, 40, 10, 1, true), new THREE.MeshBasicMaterial({ color: 0xff2e88, transparent: true, opacity: .28, side: 2, depthWrite: false, fog: false })); s.position.y = 20; g.add(m, s); g.visible = false; g.m = m; szene.add(g); return g; })();
+let kT = 9, kLeb = 0, kBeutel = [];
+const INHALT = [
+  ['Riesengurke', 'Du passt jetzt durch keine Tür mehr. Durch Häuser schon.', () => { riese = 13; }],
+  ['Turbobrause', 'Zucker, Koffein, Reue. Festhalten.', () => { brause = 11; furz = maxFurz(); }],
+  ['Pfandstaubsauger', 'Alles Pfand im Umkreis liebt dich plötzlich.', () => { sauger = 15; }],
+  ['Zwergenkanone', 'Gartenzwerge, vollautomatisch. Der Baumarkt weint.', () => { kanone = 10; }],
+  ['Bombenstimmung', 'Jemand hat Böller neben den Gasgrill gestellt.', () => { for (let i = 0; i < 10; i++) setTimeout(() => { if (pause || innen) return; const a = i * 2.4, d = 13 + i * 2.2, x = P.p.x + Math.sin(a) * d, z = P.p.z + Math.cos(a) * d; bumm(new V3(x, hoehe(x, z) + 1, z), 9); }, 250 + i * 260); }],
+  ['Hildegards Handtasche', 'Drin: Kleingeld, Bonbons, belastende Fotos von dir.', () => { const g = 900 * ringMul(jetzt ? jetzt.ring : 0) * mult() + einkommen() * 60; geld(g, P.p); zettel('Hildegard', 'DIEB! Das waren ' + zahl(g) + ' Pfand! Und mein gutes Bonbon!'); Ton.spiel('muenze'); }]
+];
+function kistenTick(dt) {
+  if (kiste.visible) {
+    kLeb -= dt; const k = kiste.position, d = Math.hypot(k.x - P.p.x, k.z - P.p.z); kiste.m.rotation.y += dt * 2.4; kiste.m.position.y = Math.sin(uhr * 3) * .3;
+    if (d < P.r + 2.4 && P.p.y - k.y < 5) { kiste.visible = false; kT = zz(15, 24); S.rek.kisten++; if (!kBeutel.length) kBeutel = INHALT.slice().sort(() => Math.random() - .5); const i = kBeutel.pop(); gross(i[0], i[1]); Ton.spiel('kauf'); Stimme.sag(i[0] + '!', .6, true); funk(k, 40, [0xff2e88, 0xffd21f, 0xffffff, 0x3fae3a], { v: 10, hoch: 11, gr: .3 }); rMeter = Math.min(99, rMeter + 12); i[2](); }
+    else if (d > 130 || kLeb < 0) { kiste.visible = false; kT = 4; }
+  } else if ((kT -= dt) < 0) { const a = P.yaw + zz(-.7, .7), d = zz(38, 62); let x = P.p.x + Math.sin(a) * d, z = P.p.z + Math.cos(a) * d; for (let n = 0; n < 6; n++) { if (!nahe(x, z, 2, puffer2).some(o => o.t.gross || o.t.fest)) break; x += zz(-9, 9); z += zz(-9, 9); } kiste.position.set(x, hoehe(x, z) + 2, z); kiste.visible = true; kLeb = 45; }
+}
+
+/* ----- Alles, was pro Bild tickt ----- */
+let luftT = 0, chT = 0;
+function extraTick(dt) {
+  for (const o of cops.slice()) if (o.tot) cops.splice(cops.indexOf(o), 1);
+  if (rausch > 0) { rausch -= dt; furz = maxFurz(); if (kombo) komboT = Math.max(komboT, .6); if (zz() < .4) funk(P.p, 1, [0xff2e88, 0xffd21f, 0x3fae3a, 0x3f9be0, 0xffffff], { v: 5, hoch: 8, gr: .28, leb: 1.1 }); if (rausch <= 0) { $('rand').classList.remove('an'); zettel('Gurke', pick(['Puh. Wer hat das alles kaputt gemacht?', 'Nochmal. Sofort.', 'Ich hab Muskelkater in der Schale.'])); } }
+  else if (!kombo) rMeter = Math.max(0, rMeter - dt * 1.3);
+  riese -= dt; brause -= dt; sauger -= dt; kanone -= dt;
+  if (kanone > 0 && !innen && (kanT -= dt) < 0) { kanT = .3; const a = P.yaw + zz(-.12, .12), x = P.p.x + Math.sin(a) * (P.r + 2.5), z = P.p.z + Math.cos(a) * (P.r + 2.5), o = neu(zelleBei(x, z) || jetzt, 'zwerg', x, z, a, 1.7); o.p.y += 1.5 + P.r; stoss(o, Math.sin(a), Math.cos(a), 46, 5, false); Ton.spiel('plopp'); }
+  if (P.modus === 'fahr' && !innen) { if (!P.boden) luftT += dt; else { if (luftT > 1.1) { const g = 45 * luftT * luftT * ringMul(jetzt ? jetzt.ring : 0) * mult(); geld(g); S.rek.luft = Math.max(S.rek.luft, luftT); plus(P.p, 'Luftzeit ' + luftT.toFixed(1).replace('.', ',') + ' s'); if (rausch <= 0) rMeter = Math.min(99, rMeter + luftT * 5); } luftT = 0; } }
+  if (!innen) kistenTick(dt); else kiste.visible = false; vgTick(dt);
+  if ((chT -= dt) < 0) { chT = .2; $('rb').hidden = false; $('rb').firstChild.style.width = (rausch > 0 ? rausch / 12 * 100 : rMeter) + '%'; const c = [['Gurkenrausch', rausch], ['Riesengurke', riese], ['Turbobrause', brause], ['Staubsauger', sauger], ['Zwergenkanone', kanone]].filter(x => x[1] > 0), h = $('chips'), t = c.map(x => x[0] + ' ' + Math.ceil(x[1]) + ' s'); while (h.children.length > t.length) h.lastChild.remove(); t.forEach((x, i) => { const e = h.children[i] || h.appendChild(document.createElement('span')); if (e.textContent !== x) e.textContent = x; }); }
+}
+function riesig(dt) { const z = innen ? 1 : riese > 0 ? 2.7 : rausch > 0 ? 1.35 : 1; gs = mix(gs, z, 1 - Math.exp(-6 * dt)); if (Math.abs(gs - z) < .01) gs = z; P.r = FAHR[S.f].r * (1 + (gs - 1) * .75); if (gs === 1) return; if (P.modus === 'fahr') { wagen.scale.multiplyScalar(gs); held.g.position.sub(wagen.position).multiplyScalar(gs).add(wagen.position); } held.g.scale.multiplyScalar(gs); }
+
+/* ----- Vollgas-Minute: drei Disziplinen, vier Medaillen, ein Rekord ----- */
+const DIS = {
+  r: { n: 'Randale', t: 'Mach in 60 Sekunden so viel kaputt wie möglich. Hohe Kombo zählt mehr.', z: 60, m: [1500, 8000, 40000, 120000], e: 'Punkte' },
+  p: { n: 'Pfandrausch', t: 'Sammle in 60 Sekunden so viele Flaschen wie möglich.', z: 60, m: [12, 22, 35, 55], e: 'Flaschen' },
+  f: { n: 'Gurkenweitwurf', t: '40 Sekunden, beliebig viele Abflüge. Der weiteste zählt.', z: 40, m: [150, 400, 750, 1200], e: 'Meter' }
+}, MED = ['Blech', 'Silber', 'Gold', 'Gurke'];
+const vgStufe = (a, w) => DIS[a].m.filter(x => w >= x).length;
+function vgZaehl(a, w) { const v = vollgas; if (!v || v.a !== a || v.vor > 0) return; v.p = a === 'f' ? Math.max(v.p, w) : v.p + w; }
+function vgStart(a) {
+  if (innen || rennen || !jetzt) { zettel('Schiedsrichter', innen ? 'Erst raus aus der Wohnung.' : 'Erst das Rennen zu Ende bringen.'); auf_(false); return; }
+  auf_(false); bossWeg(); q = null; $('auftrag').hidden = true; if (P.modus !== 'fahr') { P.absicht = false; einsteigen(); } const kx = jetzt.kx, kz = jetzt.kz; P.p.set(kx * GR, 0, kz * GR - 26); P.v.set(0, 0, 0); P.yaw = 0; kYaw = 0; for (const z of [...zellen.values()]) weg(z); cops.length = 0; schuesse.length && (schuesse.length = 0); jetzt = null; welt(true); dorfWechsel(zelleBei(P.p.x, P.p.z)); P.p.y = hoehe(P.p.x, P.p.z);
+  grossL.length = 0; grossT = 0; zetT = 0; kombo = 0; komboT = 0; hitze = 0; rausch = riese = brause = sauger = kanone = 0; rMeter = 0; $('rand').classList.remove('an'); furz = maxFurz(); kiste.visible = false; kT = 3; vollgas = { a, p: 0, t: DIS[a].z, vor: 3.2, alt: vgStufe(a, 0) }; $('vg').hidden = false; $('story').hidden = true;
+}
+function vgTick(dt) {
+  const v = vollgas; if (!v) return; const D = DIS[v.a];
+  if (v.vor > 0) { const a = Math.ceil(v.vor); v.vor -= dt; P.v.x = P.v.z = 0; if (Math.ceil(v.vor) !== a) Ton.o('square', v.vor > 0 ? 440 : 880, v.vor > 0 ? 440 : 880, .25, .15); vgText(v.vor > 0 ? 'Gleich: ' + Math.ceil(v.vor) : 'LOS!', D.n); return; }
+  const a = Math.ceil(v.t); v.t -= dt; if (a <= 6 && Math.ceil(v.t) !== a) Ton.o('square', 660, 660, .08, .12); const s = vgStufe(v.a, v.p); if (s > v.alt) { v.alt = s; gross('Medaille: ' + MED[s - 1], s > 3 ? 'Mehr geht nicht. Dachten wir.' : 'Weiter! ' + MED[s] + ' gibt es ab ' + zahl(D.m[s]) + '.'); Ton.spiel('kauf'); }
+  const flug = v.a === 'f' && P.modus === 'flug' && P.absicht ? P.p.distanceTo(P.start) : 0; if (flug > v.p && flug > v.live) { } v.live = flug;
+  vgText(Math.ceil(Math.max(0, v.t)) + ' s, ' + zahl(Math.max(v.p, flug)) + ' ' + D.e, s < 4 ? MED[s] + ' ab ' + zahl(D.m[s]) : 'Rekord jagen'); if (v.t <= 0 && !(flug && P.flugT < 14)) vgEnde();
+}
+function vgText(a, b) { const e = $('vg'); if (e.dataset.t === a + b) return; e.dataset.t = a + b; e.textContent = a; e.append(el('small', '', b)); const k = el('button', '', 'Abbrechen'); k.onclick = () => { vollgas = null; e.hidden = true; }; e.append(k); }
+function vgEnde() {
+  const v = vollgas, D = DIS[v.a], p = Math.floor(v.p), alt = S.vg[v.a], s = vgStufe(v.a, p), neuM = s > S.medal[v.a], rek = p > alt; vollgas = null; $('vg').hidden = true; if (rek) S.vg[v.a] = p; if (neuM) S.medal[v.a] = s; const g = (150 + 350 * s) * ringMul(jetzt ? jetzt.ring : 0) * mult(); geld(g); speichern(); Ton.spiel(rek ? 'kauf' : 'pech'); Ton.dreh(0, false); pause = true; E.x = E.y = 0; E.furz = false; for (const k in tasten) tasten[k] = 0;
+  const F = $('dinhalt'); F.textContent = ''; F.append(el('div', 'dtitel', D.n + (rek ? ': neuer Rekord!' : ': vorbei')), el('div', 'vgp', p.toLocaleString('de-DE')), el('p', 'dspruch', rek && p ? pick(['Hildegard hat applaudiert. Mit einer Hand. Der anderen fehlt der Stift.', 'Das Dorf braucht jetzt eine neue Postleitzahl.', 'Dein Vater wäre stolz. Dein Vater ist Salat.']) : pick(['Meine Oma schafft mehr. Im Schlaf. Im Heim.', 'War das Absicht oder ein Hilferuf?', 'Das Dorf hat dich nicht mal bemerkt.'])));
+  const m = el('div', 'mreihe'); D.m.forEach((x, i) => { const e = el('div', i < S.medal[v.a] ? 'an' : '', MED[i]); e.append(document.createElement('br'), zahl(x)); m.append(e); }); F.append(m, el('p', 'dtitel', neuM ? `${MED[s - 1]}! Ab jetzt ${medalien() * 5} % mehr Pfand durch Medaillen.` : s < 4 ? `Noch ${zahl(D.m[s] - p)} bis ${MED[s]}. Rekord: ${S.vg[v.a].toLocaleString('de-DE')}` : `Rekord: ${S.vg[v.a].toLocaleString('de-DE')}`));
+  const zu = () => { $('duell').hidden = true; pause = false; }, a = el('button', 'dwahl w', 'Nochmal!'), b = el('button', 'dwahl', 'Reicht. Zurück ins Kaff (+' + zahl(g) + ' Pfand)'); a.onclick = () => { zu(); vgStart(v.a); }; b.onclick = zu; F.append(a, b); $('duell').hidden = false;
+}
+function vollgasMenue(I) {
+  I.append(el('h2', '', 'Vollgas-Minute'), el('p', '', `Das Dorf wird frisch aufgebaut, dann geht die Uhr los. Jede Medaille bringt für immer 5 % mehr Pfand. Du hast ${medalien()} von 12.`));
+  for (const k in DIS) { const D = DIS[k], s = S.medal[k]; I.append(zeile(D.n + (s ? ', ' + MED[s - 1] : ''), D.t + ' Rekord: ' + S.vg[k].toLocaleString('de-DE') + ' ' + D.e + '. ' + (s < 4 ? MED[s] + ' ab ' + zahl(D.m[s]) + '.' : 'Alle Medaillen geholt.'), 'Los!', !innen && !rennen, () => setTimeout(() => vgStart(k), 0), 'r')); }
+  I.append(el('h2', '', 'Wunderkisten'), el('p', '', `Pinke Lichtsäule heißt: Kiste. Rein da. Jede Sorte kommt dran, bevor sich was wiederholt. Bisher ${S.rek.kisten} geknackt.`), el('h2', '', 'Gurkenrausch'), el('p', '', `Der Balken ganz oben füllt sich, wenn du Sachen kaputt machst. Ist er voll: 12 Sekunden alles mal drei. Bisher ${S.rek.rausch}-mal durchgedreht.`), el('h2', '', 'Stickeralbum'), el('p', '', albumN ? `${albumN} Sticker aus der Daddelbude bringen dir hier ${albumN * 2} % mehr Pfand.` : 'In der Daddelbude gibt es ein Stickeralbum für alle vier Games. Jeder Sticker bringt hier 2 % mehr Pfand.'));
+}
+URK.push(['Kistenkind', '25 Wunderkisten geknackt', s => s.rek.kisten >= 25], ['Berauscht', '10-mal im Gurkenrausch', s => s.rek.rausch >= 10], ['Bodenlos', '3 Sekunden Luftzeit', s => s.rek.luft >= 3], ['Vergoldet', 'Gold in allen drei Disziplinen', s => s.medal.r > 2 && s.medal.p > 2 && s.medal.f > 2]);
+addEventListener('visibilitychange', () => { if (!document.hidden) albumN = ALBUMZAHL(); });
+</script>
+<script>
 /* ---------- Start ---------- */
 setzWagen(); setzHut(); welt(true); jetzt = zelleBei(P.p.x, P.p.z); $('los').textContent = S.rek.kaputt ? 'Weiter eskalieren' : 'Pfand wegbringen'; requestAnimationFrame(bild);
 </script>
+<script src="../daddelbude/album.js" defer></script>
 </body></html>

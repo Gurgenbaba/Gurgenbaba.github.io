@@ -173,6 +173,39 @@ section{padding:clamp(48px,8vw,88px) 18px}
 </div></section>
 
 <style>
+#album{background:#23a7a0;border-top:6px solid var(--tinte)}
+#album .worte{margin:12px 0 22px;max-width:56ch}
+.tisch{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:26px 40px;align-items:start}
+#tuete{background:none;border:0;padding:0;cursor:pointer;display:block;width:min(230px,70%);margin:0 auto 12px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#tuete svg{display:block;width:100%;overflow:visible}#tuete:not([disabled]) svg{animation:zappel 1.1s infinite}#tuete[disabled]{cursor:default;filter:grayscale(1);opacity:.6}
+@keyframes zappel{0%,70%,100%{transform:none}78%{transform:rotate(-5deg) scale(1.04)}86%{transform:rotate(5deg) scale(1.04)}}
+#tuete.weg svg{animation:none!important}
+#tsagt{text-align:center;font:400 20px/1.25 Bude,Impact,sans-serif;min-height:2.5em}
+#neu{text-align:center}#neu svg{width:min(210px,62%);animation:plopp .55s cubic-bezier(.2,1.7,.4,1)}
+@keyframes plopp{from{transform:scale(0) rotate(-200deg)}}
+#next{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+#next li{background:var(--papier);border:4px solid var(--tinte);border-radius:14px;padding:8px 14px 11px;line-height:1.35}
+#next b{display:flex;justify-content:space-between;gap:10px}#next i{display:block;height:12px;border:3px solid var(--tinte);border-radius:9px;background:#fff;margin-top:6px;overflow:hidden}#next u{display:block;height:100%;background:var(--pink)}
+#heft{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px 10px;background:var(--papier);border:6px solid var(--tinte);border-radius:20px;padding:20px 16px;margin-top:32px}
+.stick{text-align:center;font-size:15px;line-height:1.2;font-weight:700;overflow-wrap:break-word;hyphens:auto;min-width:0}
+.stick svg{display:block;width:100%;max-width:120px;margin:0 auto 4px}.stick:nth-child(3n) svg{rotate:4deg}.stick:nth-child(4n+1) svg{rotate:-5deg}
+.stick.leer{color:#786d5c;font-weight:400}.stick.leer div{aspect-ratio:1;max-width:120px;margin:0 auto 4px;border:4px dashed #b9ab8b;border-radius:14px;display:grid;place-items:center;font:400 26px/1 Bude,Impact,sans-serif;color:#b9ab8b}
+@media(max-width:1000px){#heft{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:800px){.tisch{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){#heft{grid-template-columns:repeat(3,minmax(0,1fr));padding:16px 10px}}
+</style>
+<section id="album"><div class="in">
+  <h2>Das Stickeralbum der Schande</h2>
+  <p class="worte">Jedes Ziel in einem der Games bringt dir eine Tüte. In jeder Tüte steckt ein Sticker, den du noch nicht hast, weil wir schlecht rechnen können. Jeder Sticker bringt 2 % mehr im Kaff, bei Pfleg los! und beim Furzen.</p>
+  <div class="tisch">
+    <div><button id="tuete" aria-label="Stickertüte aufreißen"><svg viewBox="0 0 200 240" stroke="#210b2c" stroke-width="6" stroke-linejoin="round"><path d="M22 34l13-14 13 14 13-14 13 14 13-14 13 14 13-14 13 14 13-14 13 14 13-14 13 14V218H22Z" fill="#ff2e88"/><path d="M22 60H178M22 200H178" fill="none" stroke-width="4"/><g id="tbild"></g></svg></button>
+      <div id="neu" aria-live="polite"></div><p id="tsagt"></p></div>
+    <ul id="next"></ul>
+  </div>
+  <div id="heft"></div>
+</div></section>
+
+<style>
 #furz{background:var(--senf);border-block:6px solid var(--tinte)}
 .klo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px 48px;align-items:center;margin-top:30px}
 .links{text-align:center;position:relative}
@@ -340,6 +373,7 @@ footer a{color:var(--senf);display:inline-flex;min-height:44px;align-items:cente
 <div id="regen" aria-hidden="true"></div>
 <aside id="popup" role="dialog" aria-labelledby="pt" hidden><h3 id="pt"></h3><p id="px"></p><div><button class="knopf" id="pa"></button><button class="knopf" id="pb"></button></div></aside>
 
+<script src="album.js" data-still></script>
 <script>
 {
 const $=i=>document.getElementById(i), zz=n=>Math.floor(Math.random()*n), pick=a=>a[zz(a.length)];
@@ -435,12 +469,49 @@ $('rad').onclick=()=>{
 };
 
 /* ---------- Furz-Clicker ---------- */
+/* ---------- Stickeralbum ---------- */
+const KERL=[
+ '<path d="M50 6v14" stroke="#ddd" stroke-width="5"/><path d="M18 24Q50 12 82 24Q82 38 76 46Q80 58 72 68L66 94Q50 102 34 94L28 68Q20 58 24 46Q18 38 18 24Z" fill="#b5652c"/><path d="M22 44Q50 54 78 44M27 70Q50 82 73 70" fill="none" stroke="#6f3412"/>',
+ '<path d="M24 98V46Q24 8 50 8T76 46V98Z" fill="#4fa62d"/><path d="M32 60v22M68 66v18M33 34v8" stroke="#8fd45f" stroke-width="5"/>',
+ '<path d="M12 100Q14 76 50 74T88 100Z" fill="#7d4fd0"/><circle cx="50" cy="48" r="31" fill="#ffd9b8"/><path d="M18 48Q8 12 50 12T82 48Q70 26 50 28T18 48Z" fill="#e8e6ee"/><circle cx="50" cy="9" r="9" fill="#e8e6ee"/>',
+ '<path d="M12 100Q14 78 50 76T88 100Z" fill="#3f9b5a"/><path d="M14 74Q6 14 50 12T86 74Q78 80 74 60H26Q22 80 14 74Z" fill="#c9822f"/><path d="M26 40Q50 28 74 40V60Q70 80 50 82T26 60Z" fill="#ffd0ae"/>',
+ '<path d="M8 100Q10 72 50 72T92 100Z" fill="#fff"/><path d="M36 82l14 16 14-16" fill="none"/><circle cx="50" cy="48" r="32" fill="#f3b48e"/><path d="M20 38Q24 20 38 19M80 38Q76 20 62 19" fill="none" stroke="#5a3a22" stroke-width="6"/>'];
+const AUGE='<circle cx="39" cy="46" r="9" fill="#fff"/><circle cx="61" cy="46" r="9" fill="#fff"/><circle cx="41" cy="47" r="3" fill="#210b2c"/><circle cx="59" cy="47" r="3" fill="#210b2c"/>',MUND='<path d="M40 64q10 9 20 0" fill="none"/>';
+const KRAM=[
+ [AUGE+MUND+'<path d="M50-8L34 20Q50 26 66 20Z" fill="#ffd21a"/><path d="M42 6l14 6M38 14l22 6" stroke="#ff2e88"/><circle cx="50" cy="-8" r="5" fill="#ff2e88"/>'],
+ ['<path d="M24 38H76V44Q74 58 62 58T51 44H49Q48 58 38 58T24 44Z" fill="#210b2c"/><path d="M31 43l8 0M58 43l8 0" stroke="#fff"/>'+MUND],
+ [AUGE+MUND+'<path d="M28 20L24-4L38 8L50-10L62 8L76-4L72 20Z" fill="#ffd21a"/><circle cx="50" cy="12" r="4" fill="#d3201f"/>'],
+ [AUGE+'<path d="M50 60Q38 54 24 66Q38 74 50 66Q62 74 76 66Q62 54 50 60Z" fill="#210b2c"/>'],
+ ['<path d="M31 47q8-8 16 0M53 47q8-8 16 0" fill="none"/>'+MUND+'<ellipse cx="50" cy="-1" rx="22" ry="7" fill="none" stroke="#210b2c" stroke-width="9"/><ellipse cx="50" cy="-1" rx="22" ry="7" fill="none" stroke="#ffd21a" stroke-width="5"/>'],
+ [AUGE+'<circle cx="50" cy="65" r="5" fill="#210b2c"/><path d="M4 88Q50 68 96 88Q96 106 50 106T4 88Z" fill="#fff"/><path d="M20 82l4 20M50 78v28M80 82l-4 20" stroke="#d3201f" stroke-width="9"/>'],
+ [AUGE+'<path d="M40 62h20q-2 11-10 11t-10-11Z" fill="#d3201f"/><path d="M70 66h22v32H70zM92 72h9v18h-9" fill="#ffb81a"/><path d="M67 66q3-11 14-8q12-3 14 8Z" fill="#fff"/>'],
+ [AUGE+'<circle cx="50" cy="65" r="4" fill="#210b2c"/><circle cx="50" cy="48" r="45" fill="#bfeaff" fill-opacity=".38"/><path d="M20 34q6-14 18-18" fill="none" stroke="#fff" stroke-width="6"/><path d="M50 3v-12" /><circle cx="50" cy="-10" r="4" fill="#d3201f"/>']];
+const NAME=[
+ ['Kindergeburtstags-Döner','Türsteher-Döner','Dönig der Erste','Schnauzer mit alles','Sankt Knoblauch','Döner am Ballermann','Döner nach acht Halben','Döner Armstrong'],
+ ['Party-Gurke','Gurke undercover','Gurkenkönig von Kaff','Gurke, Finanzamt','Heilige Essiggurke','Badegurke','Gurke mit Fahne','Gurke im Weltglas'],
+ ['Oma Fasching','Oma Schmuggel','Oma, die Vierte','Oma vor der Rasur','Oma, scheinheilig','Oma im Kinderbecken','Oma beim Frühstück','Oma, Überflug'],
+ ['Hildegard lacht kurz','Hildegard observiert','Majestät am Fenster','Hildegard getarnt','Hildegard, schuldlos','Hildegard am Baggersee','Hildegard privat','Hildegard aus dem All'],
+ ['Rüdiger wird 50','Rüdiger, der Pate','Rüdiger auf dem Thron','Rüdiger im Original','Rüdiger war es nicht','Rüdiger passt nicht rein','Rüdiger um elf Uhr früh','Rüdiger riecht sich selbst']];
+const BUNT=['#ffd21a','#ff8ab8','#9be3ff','#b8f06a','#ffb36b','#d9b8ff','#ffe58a','#8ff0d0'];
+const klebe=i=>`<svg viewBox="-10 -18 120 128" stroke="#210b2c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="-6" y="-14" width="112" height="120" rx="16" fill="${BUNT[i%8]}" stroke="#fff" stroke-width="7"/>${KERL[i>>3]}${KRAM[i%8][0]}</svg>`;
+let albumN=0;
+function zeigAlbum(){
+  if(!window.GBAlbum)return $('album').hidden=true;
+  const a=GBAlbum.pruef(),o=Math.max(0,a.m.length-a.s.length);albumN=a.s.length;
+  $('tuete').disabled=!o;$('tbild').innerHTML=`<text x="100" y="150" text-anchor="middle" font-family="Bude,Impact" font-size="${o>9?70:92}" fill="#ffd21a" stroke-width="10" paint-order="stroke">${o}</text>`;
+  if(!$('neu').firstChild||!o)$('tsagt').textContent=albumN>=40?'Album voll. Geh raus. Es gibt da Bäume.':$('neu').firstChild?$('tsagt').textContent:o?(o===1?'Eine Tüte':o+' Tüten')+' zum Aufreißen. Los, reiß!':'Keine Tüte da. Geh zocken, du Schnorrer.';
+  $('next').replaceChildren(...GBAlbum.naechste().map(z=>{const li=document.createElement('li'),b=document.createElement('b'),e=document.createElement('span');b.append(z.spiel);if(z.text){e.textContent=Math.min(z.ist,z.ziel).toLocaleString('de-DE')+' von '+z.ziel.toLocaleString('de-DE');b.append(e);const i=document.createElement('i'),u=document.createElement('u');u.style.width=Math.min(100,z.ist/z.ziel*100)+'%';i.append(u);li.append(b,z.text,i)}else li.append(b,'Alles geholt. Wir machen uns Sorgen.');return li}));
+  if($('heft').dataset.n===String(albumN))return;$('heft').dataset.n=albumN;
+  $('heft').innerHTML=NAME.flat().map((n,i)=>a.s.includes(i)?`<div class="stick">${klebe(i)}${n}</div>`:`<div class="stick leer"><div>${i+1}</div>fehlt noch</div>`).join('');
+}
+$('tuete').onclick=()=>{const i=GBAlbum.tuete();if(i<0)return zeigAlbum();$('neu').innerHTML=klebe(i);const n=NAME.flat()[i];$('tsagt').textContent=n;notiz('klebt sich '+n+' ein.');[0,130].forEach((t,k)=>setTimeout(()=>pups(k+1),t));fieber(.2);regen(14);zeigAlbum();$('tsagt').textContent=albumN>=40?n+'. Album voll. Geh raus. Es gibt da Bäume.':n;zeigFurz()};
+
 const WARE=[['Dose Bohnen','Plus 1 pro Klick. Der Klassiker.',15,'k',1],['Onkel Rüdiger','Sitzt da, macht, sagt nichts.',60,'s',1],['Zwiebelmett vom Vortag','Plus 12 pro Klick. Vortag von wann?',600,'k',12],['Fahrstuhl, Etage 4','Alle drin, keiner war es.',1500,'s',22],['Kuhherde mit Tarifvertrag','Pupst nur Mo bis Fr, dafür amtlich.',18000,'s',210],['Biogasanlage Bad Mettigel','Der Landkreis heizt jetzt mit dir.',240000,'s',2600],['Schwarzes Loch','Es ist hinten. Frag nicht.',4e6,'s',38000]];
 const REICH=[[0,'nirgendwo, du Anfänger'],[20,'unter die Bettdecke'],[200,'Badezimmer, Tür zu'],[2000,'Nachbar klopft'],[2e4,'Baumarkt-Parkplatz'],[2e5,'ganz Bielefeld, falls es das gibt'],[3e6,'Autobahnkreuz, beide Richtungen'],[5e7,'Mond, dort gab es Beschwerden'],[1e9,'Außerirdische drehen wieder um'],[1e11,'Gott hat ein Fenster aufgemacht']];
 const EIN=['',' Tsd.',' Mio.',' Mrd.',' Bio.',' Pupsilliarden',' Stinkillionen',' Arschtilliarden',' Pofantastilliarden',' Mettigilliarden',' Rüdigillionen',' Omagillionen'];
 const zahl=n=>{let e=0;while(n>=1000&&e<EIN.length-1){n/=1000;e++}if(!(n<1000))return 'Viel zu viele';return (e?n.toFixed(1).replace('.',','):Math.floor(n))+EIN[e]};
 const roh=lade('db-furz',null),S={n:+roh?.n||0,g:+roh?.g||0,w:WARE.map((_,i)=>+roh?.w?.[i]||0),z:+roh?.z||Date.now()};
-const proK=()=>1+WARE.reduce((a,w,i)=>a+(w[3]==='k'?w[4]*S.w[i]:0),0),proS=()=>WARE.reduce((a,w,i)=>a+(w[3]==='s'?w[4]*S.w[i]:0),0),preis=i=>Math.ceil(WARE[i][2]*1.17**S.w[i]);
+const proK=()=>(1+WARE.reduce((a,w,i)=>a+(w[3]==='k'?w[4]*S.w[i]:0),0))*(1+.02*albumN),proS=()=>WARE.reduce((a,w,i)=>a+(w[3]==='s'?w[4]*S.w[i]:0),0)*(1+.02*albumN),preis=i=>Math.ceil(WARE[i][2]*1.17**S.w[i]);
 $('laden').innerHTML=WARE.map((w,i)=>`<button data-i="${i}"><span>${w[0]} <i></i></span><small>${w[1]}</small><b></b></button>`).join('');
 const regale=[...$('laden').children];let stufe=-1;
 function zeigFurz(){
@@ -449,6 +520,7 @@ function zeigFurz(){
   const r=REICH.filter(x=>S.g>=x[0]).length-1;if(r!==stufe){if(stufe>=0)notiz('stinkt jetzt bis: '+REICH[r][1].split(',')[0]);stufe=r;$('reich').textContent='Geruch reicht bis: '+REICH[r][1]}
 }
 const dazu=n=>{S.n+=n;S.g+=n};
+zeigAlbum();setInterval(()=>{if(!document.hidden)zeigAlbum()},4000);addEventListener('visibilitychange',()=>{if(!document.hidden)zeigAlbum()});
 {const s=Math.min(8*3600,(Date.now()-S.z)/1000),v=s*proS();if(s>60&&v>=1){dazu(v);setTimeout(()=>popup(['Du warst weg','In der Zeit hat Rüdiger '+zahl(v)+' Fürze ohne dich gemacht. Das Sofa ist hin.','Braver Rüdiger','Sofa verbrennen']),900)}}
 const LAUT=['Pfffrt','Brööp','Prrrt','Pff','Blubb','Quietsch','Rattatat'];
 $('popo').onclick=e=>{
@@ -475,15 +547,15 @@ $('buh').onclick=()=>{$('richter').textContent=ziehB();pups(2);fieber(.2);notiz(
 witz();
 
 /* ---------- Rüdigers Akte ---------- */
-const AKTE=[['One Giant Döner',['one-giant-doener','one-giant-doener-pref'],'Gramm Fleisch'],['1000 Wege',['1000-wege','1000-wege-pref'],'Omas im Anflug'],['Kaff ohne Ende',['kaff-ohne-ende'],'Pfandflaschen'],['Pfleg los!',['pfleglos1'],'feuchte Lappen'],['Furz-Clicker',['db-furz','db-ton'],'Kubikmeter Mief']];
+const AKTE=[['One Giant Döner',['one-giant-doener','one-giant-doener-pref'],'Gramm Fleisch'],['1000 Wege',['1000-wege','1000-wege-pref'],'Omas im Anflug'],['Kaff ohne Ende',['kaff-ohne-ende'],'Pfandflaschen'],['Pfleg los!',['pfleglos1'],'feuchte Lappen'],['Furz-Clicker',['db-furz','db-ton'],'Kubikmeter Mief'],['Stickeralbum',['db-album'],'Klebereste']];
 const hol=k=>{try{return localStorage.getItem(k)||''}catch{return ''}};
 const zeigAkte=()=>$('ordner').replaceChildren(...AKTE.map(([n,ks,e])=>{const g=ks.reduce((a,k)=>a+hol(k).length,0),li=document.createElement('li'),b=document.createElement('b');b.textContent=g?g.toLocaleString('de-DE')+' '+e:'nix, du Feigling';li.append(n,b);return li}));
 let sicherheit=0;
 const zurueck=t=>{sicherheit=0;$('friss').textContent='Rüdiger, friss die Akte';$('nix').hidden=true;$('rsagt').textContent=t};
 $('friss').onclick=()=>{
-  if(!sicherheit){sicherheit=1;$('friss').textContent='Ja, alles weg!';$('nix').hidden=false;$('rsagt').textContent='Echt jetzt? Deine Spielstände aus allen vier Games und deine Fürze sind dann weg, für immer. Offene Spiele vorher zumachen.';pups();return}
+  if(!sicherheit){sicherheit=1;$('friss').textContent='Ja, alles weg!';$('nix').hidden=false;$('rsagt').textContent='Echt jetzt? Deine Spielstände aus allen vier Games, deine Fürze und dein Stickeralbum sind dann weg, für immer. Offene Spiele vorher zumachen.';pups();return}
   for(const [,ks] of AKTE)for(const k of ks)try{localStorage.removeItem(k)}catch{}
-  S.n=S.g=0;S.w.fill(0);stufe=-1;zeigFurz();zeigAkte();
+  S.n=S.g=0;S.w.fill(0);stufe=-1;$('neu').textContent='';zeigAlbum();zeigFurz();zeigAkte();
   $('rsvg').classList.remove('mampf');void $('rsvg').getBoundingClientRect();$('rsvg').classList.add('mampf');
   [0,350,800,1500].forEach((t,i)=>setTimeout(()=>pups(i+1),t));notiz('lässt Rüdiger Beweise fressen.');fieber(.5);zurueck('Mampf. Rülps. Alles weg. Schmeckte nach Enttäuschung und Döner.');
 };
@@ -491,7 +563,7 @@ $('nix').onclick=()=>{zurueck('Schade. Dann ess ich halt wieder den Drucker.');n
 zeigAkte();setInterval(()=>{if(!document.hidden)zeigAkte()},5200);
 
 /* ---------- Pop-ups wie früher ---------- */
-const POP=[['Keks-Hinweis','Wir haben keine Kekse. Rüdiger hat sie gefressen. Gespeichert werden nur dein Furzstand und dein Tonschalter, und beides bleibt in deinem Browser.','Schade','Frechheit'],['Glückwunsch, du Pfosten','Du bist ungefähr der dritte Besucher. Du gewinnst: nichts. Versand übernimmst du.','Nichts annehmen','Nichts ablehnen'],['Heiße Gurken in deiner Nähe','Sie sind 40 Grad, liegen in der Sonne und wollen nur gegessen werden.','Lecker','Hilfe'],['Dein Klo wurde aktualisiert','Version 2.0 spült jetzt auch nach oben. Bitte aufstehen und neu starten.','Neu starten','Zu spät'],['Newsletter?','Einmal pro Woche ein Foto von Rüdigers Fuß. Wir fragen nicht nach deiner Adresse, wir haben Würde. Kleiner Scherz.','Nein','Um Gottes willen nein']];
+const POP=[['Keks-Hinweis','Wir haben keine Kekse. Rüdiger hat sie gefressen. Gespeichert werden nur Furzstand, Stickeralbum und Tonschalter, und alles bleibt in deinem Browser.','Schade','Frechheit'],['Glückwunsch, du Pfosten','Du bist ungefähr der dritte Besucher. Du gewinnst: nichts. Versand übernimmst du.','Nichts annehmen','Nichts ablehnen'],['Heiße Gurken in deiner Nähe','Sie sind 40 Grad, liegen in der Sonne und wollen nur gegessen werden.','Lecker','Hilfe'],['Dein Klo wurde aktualisiert','Version 2.0 spült jetzt auch nach oben. Bitte aufstehen und neu starten.','Neu starten','Zu spät'],['Newsletter?','Einmal pro Woche ein Foto von Rüdigers Fuß. Wir fragen nicht nach deiner Adresse, wir haben Würde. Kleiner Scherz.','Nein','Um Gottes willen nein']];
 let pIdx=0,flucht=0;
 function popup(p){$('pt').textContent=p[0];$('px').textContent=p[1];$('pa').textContent=p[2];$('pb').textContent=p[3];$('pb').style.translate='';flucht=0;$('popup').hidden=false}
 const naechst=ms=>setTimeout(()=>{if(kur||rollt||!$('popup').hidden||document.hidden)return naechst(15000);if(pIdx<POP.length)popup(POP[pIdx++])},ms);

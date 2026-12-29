@@ -1,0 +1,38 @@
+/* Stickeralbum für alle Games der Daddelbude.
+   Liest nur die Spielstände im selben Browser, zählt erreichte Meilensteine und merkt sie sich unter "db-album".
+   Jeder Meilenstein = eine Tüte, jede Tüte = garantiert ein neuer Sticker. Geöffnet wird in /daddelbude/#album. */
+(() => {
+  const roh = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const lies = k => { try { return JSON.parse(roh(k)) || {}; } catch { return {}; } };
+  const an = o => Object.values(o || {}).filter(Boolean).length;
+  const SPIELE = [['doener', 'One Giant Döner', 'one-giant-doener'], ['mauer', '1000 Wege', '1000-wege'], ['kaff', 'Kaff ohne Ende', 'kaff-ohne-ende'], ['pfleg', 'Pfleg los!', 'pfleglos1'], ['furz', 'Furz-Clicker', 'db-furz']];
+  // [Kennung, Spiel, Text, Ziel, Zähler]. Kennungen nie ändern, nur hinten anfügen.
+  const ZIELE = [
+    ['d1', 0, '50 Kunden bedient', 50, s => s.served], ['d2', 0, '25 Volltreffer geschnitten', 25, s => s.crits], ['d3', 0, '10 Erfolge geholt', 10, s => an(s.ach)], ['d4', 0, '1.000 Kunden bedient', 1000, s => s.served],
+    ['d5', 0, '3 Gegner besiegt', 3, s => an(s.beaten)], ['d6', 0, 'Einen Boss geplättet', 1, s => s.bossWins], ['d7', 0, '5 Trophäen gesammelt', 5, s => an(s.troph)], ['d8', 0, 'Einmal wiedergeboren', 1, s => s.reborn],
+    ['m1', 1, '10 Wege über die Mauer', 10, s => an([...String(s.way || '')].map(Number))], ['m2', 1, '20-mal auf die Fresse geflogen', 20, s => s.crashes], ['m3', 1, '100 Bananen gesammelt', 100, s => s.bananas], ['m4', 1, '10 Erfolge geholt', 10, s => an(s.ach)],
+    ['m5', 1, '100 Wege über die Mauer', 100, s => an([...String(s.way || '')].map(Number))], ['m6', 1, '100-mal abgehoben', 100, s => s.flights], ['m7', 1, '300 Wege über die Mauer', 300, s => an([...String(s.way || '')].map(Number))], ['m8', 1, 'Einmal gewonnen', 1, s => s.wins],
+    ['k1', 2, '100 Sachen zerdeppert', 100, s => s.rek?.kaputt], ['k2', 2, '5 Wunderkisten geknackt', 5, s => s.rek?.kisten], ['k3', 2, '3-mal im Gurkenrausch', 3, s => s.rek?.rausch], ['k4', 2, '3 Medaillen geholt', 3, s => (s.medal?.r || 0) + (s.medal?.p || 0) + (s.medal?.f || 0)], ['k5', 2, '5 Kapitel geschafft', 5, s => s.story],
+    ['k6', 2, '2.000 Sachen zerdeppert', 2000, s => s.rek?.kaputt], ['k7', 2, '30 Wunderkisten geknackt', 30, s => s.rek?.kisten], ['k8', 2, '12 Urkunden gesammelt', 12, s => s.urk?.length], ['k9', 2, 'Einmal eingelegt', 1, s => s.gold], ['k10', 2, '9 Medaillen geholt', 9, s => (s.medal?.r || 0) + (s.medal?.p || 0) + (s.medal?.f || 0)],
+    ['p1', 3, '25 Handgriffe erledigt', 25, s => s.done], ['p2', 3, '3 goldene Pfirsiche erwischt', 3, s => s.gold], ['p3', 3, '5-mal eskaliert', 5, s => s.esk], ['p4', 3, '1 Mio € verdient', 1e6, s => s.all], ['p5', 3, '500 Handgriffe erledigt', 500, s => s.done],
+    ['p6', 3, '100 Noten beim Tanztee', 100, s => s.tanz], ['p7', 3, '10 Erfolge geholt', 10, s => s.ach?.length], ['p8', 3, '25 goldene Pfirsiche erwischt', 25, s => s.gold], ['p9', 3, 'Eine Revolution angezettelt', 1, s => s.rev], ['p10', 3, 'Einen Fluch besiegt', 1, s => s.siegel?.length],
+    ['f1', 4, '500 Fürze gelassen', 500, s => s.g], ['f2', 4, '100.000 Fürze gelassen', 1e5, s => s.g], ['f3', 4, '50 Sachen im Furzladen gekauft', 50, s => (s.w || []).reduce((a, b) => a + (+b || 0), 0)], ['f4', 4, '100 Mio. Fürze gelassen', 1e8, s => s.g]
+  ];
+  const stand = () => { const a = lies('db-album'); const nur = x => Array.isArray(x) ? [...new Set(x)] : []; return { s: nur(a.s).filter(i => Number.isInteger(i) && i >= 0 && i < ZIELE.length), m: nur(a.m).filter(i => ZIELE.some(z => z[0] === i)), t: +a.t || 0 }; };
+  const merk = a => { try { localStorage.setItem('db-album', JSON.stringify(a)); } catch { } };
+  /* Neue Meilensteine einsammeln, einmal erreicht bleibt erreicht. */
+  const pruef = () => { const a = stand(), sp = SPIELE.map(s => lies(s[2])); let neu = 0; for (const [id, g, , ziel, f] of ZIELE) if (!a.m.includes(id)) { let n = 0; try { n = +f(sp[g]) || 0; } catch { } if (n >= ziel) { a.m.push(id); neu++; } } if (neu) merk(a); return a; };
+  /* Nächstes offenes Ziel pro Spiel, mit Fortschritt. */
+  const naechste = () => { const a = pruef(); return SPIELE.map((s, g) => { const sp = lies(s[2]); const z = ZIELE.filter(z => z[1] === g && !a.m.includes(z[0])).map(z => { let n = 0; try { n = +z[4](sp) || 0; } catch { } return { text: z[2], ist: Math.floor(n), ziel: z[3] }; }).sort((x, y) => y.ist / y.ziel - x.ist / x.ziel)[0]; return { spiel: s[1], pfad: s[0], ...z }; }); };
+  const tuete = () => { const a = pruef(), frei = ZIELE.map((_, i) => i).filter(i => !a.s.includes(i)); if (a.m.length <= a.s.length || !frei.length) return -1; const i = frei[Math.floor(Math.random() * frei.length)]; a.s.push(i); a.t = Math.max(a.t, a.m.length); merk(a); return i; };
+  window.GBAlbum = { ZIELE, stand, pruef, naechste, tuete };
+
+  /* In den Spielen: kurze Meldung, blockiert nichts. */
+  if (document.currentScript?.dataset.still !== undefined) return;
+  const melde = () => {
+    if (document.hidden) return; const a = pruef(), n = a.m.length - a.t; if (n <= 0) return; a.t = a.m.length; merk(a);
+    const d = document.createElement('div'); d.setAttribute('role', 'status'); d.style.cssText = 'position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%) rotate(-1.5deg);z-index:2147483000;pointer-events:none;background:#ff2e88;color:#fff;border:4px solid #210b2c;border-radius:14px;padding:9px 16px 11px;font:800 17px/1.25 system-ui,sans-serif;text-align:center;width:max-content;max-width:min(330px,88vw);box-shadow:0 6px 0 #210b2c';
+    d.textContent = n > 1 ? n + ' Stickertüten verdient!' : 'Stickertüte verdient!'; const k = document.createElement('div'); k.style.cssText = 'font-weight:600;font-size:15px'; k.textContent = 'Aufreißen in der Daddelbude'; d.append(k); document.body.append(d); setTimeout(() => d.remove(), 5000);
+  };
+  setTimeout(melde, 9000); setInterval(melde, 15000);
+})();
