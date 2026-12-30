@@ -40,6 +40,7 @@ PAGES = [
     "/handtuchkrieg/",
     "/neun-spieler-online/",
     "/wg-der-abgesetzten/",
+    "/terlik/",
     "/monster-imbiss/",
 ]
 WIDTHS = [(1920, 1080), (1366, 768), (375, 812), (320, 700)]
