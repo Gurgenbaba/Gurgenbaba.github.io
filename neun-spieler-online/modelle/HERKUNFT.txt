@@ -1,1 +1,2 @@
 Koerpermodelle: MakeHuman-Basisnetz und Skelettgewichte (CC0). Kleidung, Haare, Autos, Texturen und Animationen: selbst erzeugt fuer 9 Spieler online.
+Pflanzen, Felsen und Steine: Poly Haven (CC0), Scans "Jacaranda Tree", "Othonna Cerarioides", "Leipoldtia Schultzei", "Namaqualand Boulders/Cliffs/Stones/Rocks", klein gerechnet. Bodentexturen daraus selbst gerendert.
