@@ -95,9 +95,9 @@ export function netz(f,n=56,uvArt){
 }
 
 /* ---------- Material mit Lichtkante ---------- */
-export const licht={rand:{value:new THREE.Color('#ffd9a8')},kraft:{value:.5},zeit:{value:0},nacht:{value:0}};
+export const licht={rand:{value:new THREE.Color('#ffd9a8')},kraft:{value:.5},zeit:{value:0},nacht:{value:0},nass:{value:0},schnee:{value:0}};
 export function mat(o={}){
-  const {rand=.5,wind=0,tri=0,falte=0,...r}=o;
+  const {rand=.5,wind=0,tri=0,falte=0,wetter=0,haut=0,...r}=o;
   const m=new THREE.MeshStandardMaterial({roughness:.75,...r});
   m.onBeforeCompile=s=>{
     s.uniforms.uRand=licht.rand;s.uniforms.uKraft=licht.kraft;s.uniforms.uZeit=licht.zeit;
@@ -113,15 +113,42 @@ export function mat(o={}){
       if(falte)s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
        {vec3 vp=-vViewPosition,sx=dFdx(vp),sy=dFdy(vp);float hh=(texture2D(map,tp.zy).g*tw.x+texture2D(map,tp.xz).g*tw.y+texture2D(map,tp.xy).g*tw.z)*${falte.toFixed(4)};
         vec3 r1=cross(sy,normal),r2=cross(normal,sx);float de=dot(sx,r1);vec3 gd=sign(de)*(dFdx(hh)*r1+dFdy(hh)*r2);normal=normalize(abs(de)*normal-gd*smoothstep(9.,2.,length(vp)));}`)}
+    if(wetter){ // Regen macht glänzend und dunkel, Schnee legt sich auf alles, was nach oben zeigt
+      s.uniforms.uNass=licht.nass;s.uniforms.uSchnee=licht.schnee;
+      s.vertexShader='varying vec3 vWp;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;');
+      s.fragmentShader='uniform float uNass,uSchnee;varying vec3 vWp;\nfloat hS(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float nS(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hS(i),hS(i+vec2(1,0)),f.x),mix(hS(i+vec2(0,1)),hS(i+vec2(1,1)),f.x),f.y);}\n'+s.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+       {vec3 wn=inverseTransformDirection(normal,viewMatrix);float ob=clamp(wn.y,0.,1.);
+        diffuseColor.rgb*=1.-uNass*.28;roughnessFactor=mix(roughnessFactor,roughnessFactor*.32+.04,uNass*(.45+.55*ob));
+        float fl=nS(vWp.xz*2.3+vWp.y)*.6+nS(vWp.xz*7.)*.4;float sn=uSchnee*smoothstep(.34,.62,ob+(fl-.5)*.45)*${wetter.toFixed(2)};
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.90,.94,1.),sn);roughnessFactor=mix(roughnessFactor,.82,sn);}`)}
+    if(haut){ // feine Poren und rötlicher Übergang ins Dunkle
+      s.vertexShader='varying vec3 vHp;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvHp=position;');
+      s.fragmentShader='varying vec3 vHp;\nfloat h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}\n'+s.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+       {vec3 q=vHp*${haut.toFixed(1)};float hh=n3(q)*.6+n3(q*2.3)*.4;vec3 vp=-vViewPosition,sx=dFdx(vp),sy=dFdy(vp),r1=cross(sy,normal),r2=cross(normal,sx);float de=dot(sx,r1);vec3 gd=sign(de)*(dFdx(hh)*r1+dFdy(hh)*r2)*.0006;normal=normalize(abs(de)*normal-gd*smoothstep(6.,1.5,length(vp)));
+        float fl=n3(vHp*${(haut*.09).toFixed(2)});diffuseColor.rgb*=mix(vec3(1.02,.985,.98),vec3(.99,1.005,1.),fl);roughnessFactor*=.82+.3*hh;}`).replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+       {float lh=dot(reflectedLight.directDiffuse,vec3(.4));reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(.12,.03,.022)*(1.-smoothstep(.0,.34,lh));}`)}
     if(wind)s.vertexShader='uniform float uZeit;\n'+s.vertexShader.replace('#include <begin_vertex>',`vec3 transformed=position;
       {float q=uv.y;q=(1.-q);vec4 wp=modelMatrix*vec4(position,1.);
        transformed.z+=(sin(uZeit*2.1+wp.x*1.7+q*2.)*.16+sin(uZeit*3.7+wp.x*3.1)*.05)*q*${wind.toFixed(2)};
        transformed.x+=sin(uZeit*1.6+wp.x)*.05*q*${wind.toFixed(2)};}`);
   };
-  m.customProgramCacheKey=()=>'r'+rand+'w'+wind+'t'+tri+'f'+falte;
+  m.customProgramCacheKey=()=>'r'+rand+'w'+wind+'t'+tri+'f'+falte+'n'+wetter+'h'+haut;
   return m;
 }
 
+// Fenster mit Tiefe: hinter der Scheibe liegt ein gerechnetes Zimmer, je Fenster anders (Zufall steckt in der Eckenfarbe)
+export function zimmer(o,hell){const m=new THREE.MeshStandardMaterial({vertexColors:true,...o});m.onBeforeCompile=s=>{s.uniforms.uNacht=licht.nacht;
+  s.vertexShader='varying vec2 vUw;varying vec3 vRz;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvUw=uv;vRz=color;');
+  s.fragmentShader=`varying vec2 vUw;varying vec3 vRz;uniform float uNacht;
+   vec3 raum(vec3 V,vec3 N){vec3 a=dFdx(V),b=dFdy(V);vec2 u=dFdx(vUw),w=dFdy(vUw);vec3 p2=cross(b,N),p1=cross(N,a);vec3 T=normalize(p2*u.x+p1*w.x),B=normalize(p2*u.y+p1*w.y),d=normalize(V);vec3 r=vec3(dot(d,T),dot(d,B)*.62,max(.02,dot(d,-N)));
+    vec3 o=vec3(vUw,0.),lo=vec3(-.7,-.22,-1.),hi=vec3(1.7,1.12,1.5+vRz.z);vec3 t3=(mix(lo,hi,step(0.,r))-o)/(r+vec3(1e-5));float t=min(t3.x,min(t3.y,t3.z));vec3 h=o+r*t;float id=fract(vRz.x*7.13+vRz.y*3.7);
+    vec3 wa=mix(mix(vec3(.93,.72,.42),vec3(.55,.78,.74),step(.33,id)),vec3(.86,.52,.44),step(.66,id)),c=wa;
+    if(t==t3.z){vec2 q=h.xy-vec2(.25+.5*vRz.y,.62);float bi=step(abs(q.x),.24)*step(abs(q.y),.15);c=mix(c,mix(vec3(.32,.16,.08),mix(vec3(.12,.42,.62),vec3(.95,.72,.25),step(0.,q.y+.04*sin(q.x*30.))),step(abs(q.x),.2)*step(abs(q.y),.115)),bi);
+      vec2 s=h.xy-vec2(.9-.7*vRz.x,.02);c=mix(c,vec3(.62,.14,.16),step(abs(s.x),.46)*step(abs(s.y),.2));c=mix(c,vec3(.8,.24,.2),step(abs(s.x),.4)*step(abs(s.y-.13),.09));}
+    else if(t==t3.y)c=h.y<.4?vec3(.42,.24,.13)*(.8+.2*step(.5,fract(h.z*6.))):vec3(.92,.88,.8);else c*=.78;
+    vec2 l=vec2(length(h.xz-vec2(.5,.8)),1.12-h.y);c*=.45+.95*exp(-l.x*1.1-l.y*.7);return c;}
+  `+s.fragmentShader.replace('#include <color_fragment>',`vec3 rau=raum(-vViewPosition,normalize(vNormal));diffuseColor.rgb=mix(rau*.34,rau*.12,uNacht)*${hell?'1.':'.55'};`).replace('#include <emissivemap_fragment>',hell?'totalEmissiveRadiance*=rau*1.55;':'totalEmissiveRadiance=rau*mix(.30,.07,uNacht);')};
+  m.customProgramCacheKey=()=>'zi'+(hell?1:0);return m}
 /* ---------- Gemalte Texturen ---------- */
 export function leinwand(b,h,f){const c=document.createElement('canvas');c.width=b;c.height=h;f(c.getContext('2d',{willReadFrequently:true}),b,h);return c}
 export function tex(c,{farbe=true,rx=1,ry=1,an=4}={}){const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=an;if(farbe)t.colorSpace=THREE.SRGBColorSpace;return t}

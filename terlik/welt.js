@@ -1,6 +1,6 @@
 // Antalya von der Dachterrasse: Altstadt, Meer, Hotelbunker, Himmel, Licht von Nachmittag bis Nacht
 import * as THREE from 'three';
-import {mat,tex,normalen,bilder,licht,wuerfel,klemm,misch,sanft,leinwand,koernen,rausch,form,E,K,netz,tulpe} from './stoffe.js';
+import {mat,zimmer,ueberall,tex,normalen,bilder,licht,wuerfel,klemm,misch,sanft,leinwand,koernen,rausch,form,E,K,netz,tulpe} from './stoffe.js';
 import {bund,M,nazar,simit,terlik,ding} from './figuren.js';
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),C=c=>new THREE.Color(c);
 
@@ -20,20 +20,26 @@ export function welt(scene,stufe){
   const W={anstoss:[],lichter:[],tag:0},uni={zeit:licht.zeit,zenit:{value:C('#fff')},hor:{value:C('#fff')},sonne:{value:V(0,1,0)},sonneF:{value:C('#fff')},nacht:licht.nacht,nebel:{value:C('#fff')}};
   scene.fog=new THREE.Fog('#fff',90,760);
   /* ---- Licht ---- */
-  const son=new THREE.DirectionalLight('#fff',3);son.castShadow=true;const sz=stufe>1?2048:1024;son.shadow.mapSize.set(sz,sz);
+  const son=new THREE.DirectionalLight('#fff',3);son.castShadow=true;const sz=stufe>1?4096:1024;son.shadow.mapSize.set(sz,sz);
   Object.assign(son.shadow.camera,{left:-26,right:26,top:22,bottom:-16,near:1,far:130});son.shadow.normalBias=.05;son.shadow.bias=-.0004;scene.add(son,son.target);son.target.position.set(0,0,-16);
   const him=new THREE.HemisphereLight('#fff','#fff',1);scene.add(him);
   const lampe=new THREE.PointLight('#ffb566',0,9,1.6);lampe.position.set(.6,3.0,-.6);scene.add(lampe);
   /* ---- Himmel ---- */
-  const himmel=new THREE.Mesh(new THREE.SphereGeometry(420,40,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:uni,
+  const himmel=new THREE.Mesh(new THREE.SphereGeometry(420,40,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:uni,defines:stufe>1?{FEIN:1}:{},
     vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.z=gl_Position.w*.99999;}',
     fragmentShader:`varying vec3 d;uniform float zeit,nacht;uniform vec3 zenit,hor,sonne,sonneF;${RAUSCH}
      void main(){vec3 r=normalize(d);float y=max(r.y,0.);vec3 c=mix(hor,zenit,pow(smoothstep(0.,.55,y),.5));float s=max(dot(r,sonne),0.);
       c+=sonneF*(pow(s,9.)*.24+pow(s,70.)*.5)*(1.-nacht*.75);
-      vec2 p=r.xz/(r.y+.16);vec2 w=vec2(zeit*.006,0.);
-      float n=fb(p*.85+w),n2=fb(p*.85+w+sonne.xz*.13);float wo=smoothstep(.47,.78,n)*smoothstep(.02,.16,r.y);
-      float hell=clamp((n-n2)*3.2+.62,0.,1.3);vec3 wc=mix(mix(zenit,hor,.45)*.8,mix(vec3(1.),sonneF,.55)*1.25,hell)*(1.-nacht*.72);
-      wc+=sonneF*pow(s,5.)*.5*(1.-nacht);c=mix(c,wc,wo*.88);
+      vec2 p=r.xz/(r.y+.16);vec2 w=vec2(zeit*.006,0.);vec2 q=p*.8+w;
+      #ifdef FEIN
+      q+=.42*(vec2(fb(q*1.6+3.1),fb(q*1.6+9.7))-.5);float n=fb(q);float rn=fb(q*4.2+w*3.);n+=(rn-.5)*.16;vec2 ld=normalize(sonne.xz+1e-4)*.075;float sch0=0.;for(int i=1;i<5;i++)sch0+=max(0.,fb(q+ld*float(i))-.44);
+      float hell=exp(-sch0*2.5)*1.18+.12*(rn-.5);
+      #else
+      float n=fb(q),n2=fb(q+sonne.xz*.13);float hell=clamp((n-n2)*3.2+.62,0.,1.3);
+      #endif
+      float wo=smoothstep(.47,.66,n)*smoothstep(.015,.14,r.y);
+      vec3 wc=mix(mix(zenit,hor,.5)*.62+sonneF*.05,mix(vec3(1.),sonneF,.5)*1.32,clamp(hell,0.,1.25))*(1.-nacht*.72);
+      wc+=sonneF*pow(s,6.)*(.35+1.1*(1.-smoothstep(.47,.6,n)))*(1.-nacht);c=mix(c,wc,wo*.94);
       float ci=fb(vec2(p.x*.5,p.y*2.6)+w*2.);c=mix(c,mix(hor,vec3(1.),.4),smoothstep(.55,.85,ci)*.3*smoothstep(.1,.3,r.y)*(1.-nacht*.8));
       float sch=smoothstep(.9993,.9996,s);c=mix(c,mix(mix(sonneF,vec3(1.),.45)*4.,vec3(1.,.97,.86)*1.5*(.82+.18*vn(r.xy*160.)),nacht),sch*(1.-wo*.6));
       if(nacht>.01){vec2 g=vec2(atan(r.x,-r.z)*70.,r.y*90.);vec2 i=floor(g);float k=h2(i);vec2 f=fract(g)-.5-(vec2(h2(i+3.),h2(i+7.))-.5)*.6;
@@ -58,16 +64,16 @@ export function welt(scene,stufe){
   /* ---- Materialsammler: alles Unbewegliche wird zusammengefasst ---- */
   const zN=normalen(leinwand(512,512,(x,b,h)=>x.drawImage(bilder.ziegel(true),0,0)),3.2);
   const tk=bilder.terrakotta();const pb=bilder.putz(),hb=bilder.bretter(),pf=bilder.pflaster();
-  const MAT={putz:mat({map:tex(pb),normalMap:normalen(pb,1.5),vertexColors:true,roughness:.95,rand:.35}),
-    holz:mat({map:tex(hb),normalMap:normalen(hb,1.6),vertexColors:true,roughness:.8,rand:.35}),
-    ziegel:mat({map:tex(bilder.ziegel()),normalMap:zN,vertexColors:true,roughness:.85,rand:.4}),
-    glatt:mat({vertexColors:true,roughness:.6,rand:.45}),metall:mat({vertexColors:true,roughness:.35,metalness:.7,rand:.4}),
-    stein:mat({map:tex(pf),normalMap:normalen(pf,2),vertexColors:true,roughness:.9,rand:.3}),
-    platte:mat({map:tex(tk,{an:8}),normalMap:normalen(bilder.terrakotta(true),2.2),vertexColors:true,roughness:.5,rand:.2}),
-    laub:mat({vertexColors:true,roughness:.9,rand:0,side:THREE.DoubleSide}),
-    iznik:mat({map:tex(bilder.iznik()),roughness:.18,vertexColors:true,rand:.4}),
-    fenster:mat({vertexColors:true,roughness:.08,metalness:.35,rand:.5}),
-    leucht:new THREE.MeshStandardMaterial({color:'#20160e',emissive:'#ffb055',emissiveIntensity:0,roughness:.4}),fern:new THREE.MeshBasicMaterial({color:'#ffc37a',fog:false,transparent:true,opacity:0})};
+  const MAT={putz:mat({wetter:1,map:tex(pb),normalMap:normalen(pb,1.5),vertexColors:true,roughness:.95,rand:.35}),
+    holz:mat({wetter:1,map:tex(hb),normalMap:normalen(hb,1.6),vertexColors:true,roughness:.8,rand:.35}),
+    ziegel:mat({wetter:1,map:tex(bilder.ziegel()),normalMap:zN,vertexColors:true,roughness:.85,rand:.4}),
+    glatt:mat({wetter:1,vertexColors:true,roughness:.6,rand:.45}),metall:mat({vertexColors:true,roughness:.35,metalness:.7,rand:.4}),
+    stein:mat({wetter:1,map:tex(pf),normalMap:normalen(pf,2),vertexColors:true,roughness:.9,rand:.3}),
+    platte:mat({wetter:1,map:tex(tk,{an:8}),normalMap:normalen(bilder.terrakotta(true),2.2),vertexColors:true,roughness:.5,rand:.2}),
+    laub:mat({wetter:1,vertexColors:true,roughness:.9,rand:0,side:THREE.DoubleSide}),
+    iznik:mat({wetter:1,map:tex(bilder.iznik()),roughness:.18,vertexColors:true,rand:.4}),
+    fenster:zimmer({roughness:.06,metalness:.25},false),
+    leucht:zimmer({color:'#20160e',emissive:'#ffb055',emissiveIntensity:0,roughness:.4},true),fern:new THREE.MeshBasicMaterial({color:'#ffc37a',fog:false,transparent:true,opacity:0})};
   const S={};for(const k in MAT)S[k]=[];
   const rein=(m,g,x,c)=>S[m].push([g,x,c]);
   // Quader mit Texturmaß in Metern
@@ -84,7 +90,7 @@ export function welt(scene,stufe){
   const fensterHell=[];
   /* Fenster samt Rahmen, Läden, Sims */
   const fenster=(m,b,h,rahmen,laden,nah)=>{const L=(x,g,q,c)=>rein(x,g,m.clone().multiply(q),c);
-    const an=r();const g=new THREE.PlaneGeometry(b,h);if(an<.62)L('leucht',g,M(0,0,.03));else L('fenster',g,M(0,0,.03),'#2c4657');
+    const an=r();const g=new THREE.PlaneGeometry(b,h);{const zf='#'+[0,1,2].map(()=>(40+r()*215|0).toString(16).padStart(2,'0')).join('');L(an<.62?'leucht':'fenster',g,M(0,0,.03),zf)}
     if(an<.62&&nah&&r()<.7){L('glatt',new THREE.PlaneGeometry(b*.3,h*.95),M(-b*.34,0,.045),'#f4e6cf');L('glatt',new THREE.PlaneGeometry(b*.3,h*.95),M(b*.34,0,.045),'#f4e6cf')}
     const R=(x,y,w,q)=>L('glatt',new THREE.BoxGeometry(w,q,.1),M(x,y,.05),rahmen);R(0,h/2+.04,b+.2,.1);R(0,-h/2-.05,b+.3,.11);R(-b/2-.04,0,.09,h);R(b/2+.04,0,.09,h);R(0,0,.055,h);R(0,h*.12,b,.05);
     L('glatt',new THREE.BoxGeometry(b+.36,.07,.24),M(0,-h/2-.1,.1),rahmen);
@@ -160,7 +166,11 @@ export function welt(scene,stufe){
     // Mosaiklampen, werden mit jedem geschafften Abschnitt mehr
     W.lampen=[];const mes=mat({color:'#c08a35',metalness:.9,roughness:.3,rand:.4});[[-1.05,.0],[1.45,.1],[-2.15,.25],[2.15,-.05],[-.35,.3],[.7,.35],[-1.6,-.1],[2.7,.2]].forEach(([x,dy],i)=>{const g=new THREE.Group(),t=tex(bilder.mosaik(i)),m=new THREE.MeshStandardMaterial({map:t,emissiveMap:t,emissive:'#fff',emissiveIntensity:.35,roughness:.25});const k=new THREE.Mesh(new THREE.SphereGeometry(.15,24,16),m);k.scale.y=1.12;const l=.34+dy*.6+(i%3)*.12;const y0=3.65-Math.sin((x+3.3)/6.6*Math.PI)*.5;
       const st=new THREE.Mesh(zyl(.007,.007,l,5),mes);st.position.y=l/2+.16;const ka=new THREE.Mesh(new THREE.ConeGeometry(.09,.09,16),mes);ka.position.y=.19;const un=new THREE.Mesh(new THREE.SphereGeometry(.03,10,8),mes);un.position.y=-.2;g.add(k,st,ka,un);g.position.set(x,y0-l-.16,-2.6);g.visible=i<2;scene.add(g);W.lampen.push({g,m,ph:i})});
-    W.stufe=n=>W.lampen.forEach((l,i)=>l.g.visible=i<2+Math.floor(n/3));
+    const fleck=tex(leinwand(256,256,(x,b,h)=>{x.fillStyle='#000';x.fillRect(0,0,b,h);for(let j=1;j<9;j++){const n=6+j*3;for(let i=0;i<n;i++){const a=(i+(j%2)*.5)/n*6.283,R=j*13.5,g=R*.2+3;x.save();x.translate(128+Math.cos(a)*R,128+Math.sin(a)*R);x.rotate(a);x.globalAlpha=Math.max(0,1-j/9.5);x.fillStyle='#fff';x.beginPath();x.moveTo(-6,0);x.lineTo(0,-g*.5);x.lineTo(6,0);x.lineTo(0,g*.5);x.fill();x.restore()}}x.globalAlpha=1}));
+    const LF=['#ff8a3a','#4ab8ff','#ff5ac0','#7ae05a','#ff9a2a'];W.lampen.forEach((l,i)=>{const m=new THREE.MeshBasicMaterial({map:fleck,color:LF[i%5],transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}),o=new THREE.Mesh(new THREE.PlaneGeometry(2.3,2.3),m);o.rotation.x=-Math.PI/2;o.position.set(l.g.position.x*.95,.024+i*.0012,-2.15);o.renderOrder=2;scene.add(o);l.f=o});
+    W.stufe=n=>W.lampen.forEach((l,i)=>{l.g.visible=l.f.visible=i<2+Math.floor(n/3)});
+    // Wimpelkette quer über die Gasse
+    {const L=[],c=['#e9283d','#ffc83a','#17a3aa','#fff6e6','#ff7fae'],a=V(-8.4,3.9,-15.5),b=V(8.4,3.7,-16.5);const p=[];for(let i=0;i<=24;i++){const t=i/24;p.push(a.clone().lerp(b,t).add(V(0,-Math.sin(t*3.1416)*1.15,0)))}const k=new THREE.CatmullRomCurve3(p);scene.add(new THREE.Mesh(new THREE.TubeGeometry(k,40,.012,4),mat({color:'#ece4d4'})));for(let i=1;i<30;i++){const q=k.getPoint(i/30),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([-.2,0,0,.2,0,0,0,-.5,.0],3));g.setAttribute('normal',new THREE.Float32BufferAttribute([0,0,1,0,0,1,0,0,1],3));g.setAttribute('uv',new THREE.Float32BufferAttribute([0,1,1,1,.5,0],2));g.setIndex([0,2,1]);L.push([g,M(q.x,q.y,q.z,0,r()*.5-.25,0),c[i%5]])}const o=new THREE.Mesh(bund(L),mat({vertexColors:true,side:THREE.DoubleSide,wind:.55,rand:.4}));o.castShadow=true;scene.add(o)}
     // Sitzkissen am Teetisch
     const kt=['#c9202f','#0f8f98','#ffc83a'].map((c,i)=>mat({map:tex(leinwand(256,256,(x,b,h)=>{x.fillStyle=c;x.fillRect(0,0,b,h);for(let k=5;k>0;k--){x.fillStyle=['#fff1dc','#3b0f16','#ffcf4a','#0f8f98','#c9202f'][(k+i)%5];x.beginPath();x.moveTo(128,128-k*22);x.lineTo(128+k*22,128);x.lineTo(128,128+k*22);x.lineTo(128-k*22,128);x.fill()}koernen(x,b,h,.12,4,32,3)})),roughness:1,rand:.9}));
     [[2.75,.13,-1.7,.3,0],[2.95,.13,-2.45,-.5,1],[1.05,.13,-3.15,.9,2],[2.85,.36,-1.72,.7,2]].forEach(([x,y,z,ry,k])=>{const g=new THREE.SphereGeometry(1,28,18),p=g.attributes.position;for(let i=0;i<p.count;i++){const a=p.getX(i),b=p.getY(i),c=p.getZ(i),q=(v,e)=>Math.sign(v)*Math.abs(v)**e;p.setXYZ(i,q(a,.42)*.34,q(b,.9)*.13,q(c,.42)*.34)}g.computeVertexNormals();const u=g.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i)/.7+.5,p.getZ(i)/.7+.5);const m=new THREE.Mesh(g,kt[k]);m.position.set(x,y,z);m.rotation.y=ry;m.castShadow=m.receiveShadow=true;scene.add(m)});
@@ -256,6 +266,10 @@ export function welt(scene,stufe){
   const wm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{zeit:licht.zeit,art:{value:0},h:{value:800}},vertexShader:`uniform float zeit,art,h;varying float a;void main(){vec3 b=vec3(26.,15.,26.);vec3 v=art>1.5?vec3(.5,-1.1,.2):vec3(-1.6,-17.,0.);vec3 p=mod(position*b+v*zeit+(art>1.5?vec3(sin(zeit+position.y*40.)*.6,0.,cos(zeit*.8+position.x*40.)*.5):vec3(0.)),b);p+=vec3(-13.,-2.5,-24.);p.xz+=cameraPosition.xz;vec4 m=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;gl_PointSize=(art>1.5?.11:.62)*h/-m.z;a=smoothstep(.5,3.,-m.z);}`,
     fragmentShader:`uniform float art;varying float a;void main(){vec2 q=gl_PointCoord-.5;float k=art>1.5?smoothstep(.5,.15,length(q)):smoothstep(.022,.0,abs(q.x+q.y*.09))*smoothstep(.5,.1,abs(q.y))*.42;gl_FragColor=vec4(vec3(.86,.93,1.)*(art>1.5?1.15:1.),k*a);if(gl_FragColor.a<.01)discard;}`});
   const wo=new THREE.Points(wg,wm);wo.frustumCulled=false;wo.visible=false;scene.add(wo);W.wetter=wm;W.stimmung='normal';W.blitz=0;
+  // Blütenstaub im Gegenlicht
+  const pn=stufe>1?170:70,pp=new Float32Array(pn*3);for(let i=0;i<pn*3;i++)pp[i]=r();const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+  const pm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{zeit:licht.zeit,h:wm.uniforms.h,f:uni.sonneF,k:{value:1}},vertexShader:`uniform float zeit,h;varying float a;void main(){vec3 b=vec3(13.,6.,11.);vec3 p=mod(position*b+vec3(zeit*.16+sin(zeit*.4+position.y*30.)*.5,sin(zeit*.3+position.x*40.)*.5+zeit*.05,cos(zeit*.35+position.z*30.)*.5),b)+vec3(-6.5,.1,-10.);vec4 m=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;gl_PointSize=(.018+.03*position.x)*h/-m.z;a=(.35+.65*pow(.5+.5*sin(zeit*(1.+position.z*2.)+position.x*50.),3.))*smoothstep(.6,1.8,-m.z);}`,fragmentShader:'uniform vec3 f;uniform float k;varying float a;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(f*(smoothstep(.5,.0,d)*a*k),1.);}'});
+  const po=new THREE.Points(pg,pm);po.frustumCulled=false;po.renderOrder=3;scene.add(po);
   W.wetterlage=n=>{W.stimmung=n;wo.visible=n==='gewitter'||n==='schnee';wm.uniforms.art.value=n==='schnee'?2:1};
   const LAGE={gewitter:{z:'#3d4d68',h:'#8d9db0',n:'#8798a8',s:'#c9d6ea',m:.72,sk:.42,hk:1.15},schnee:{z:'#8fb4d6',h:'#e4eef6',n:'#dce9f2',s:'#fff2e0',m:.6,sk:.75,hk:1.15},hitze:{z:'#1c8fd6',h:'#ffd79a',n:'#ffd2a0',s:'#ffd08a',m:.55,sk:1.15,hk:1}};for(const k in LAGE)for(const q of'zhns')LAGE[k][q]=C(LAGE[k][q]);
   W.setz=t=>{if(W.stimmung==='bayram')t=Math.max(t,.86);t=klemm(t);W.tag=t;let i=0;while(i<ZEIT.length-2&&t>ZEIT[i+1].t)i++;const a=ZEIT[i],b=ZEIT[i+1],q=sanft((t-a.t)/(b.t-a.t)),F=(k,o)=>o.copy(a[k]).lerp(b[k],q),Z=k=>misch(a[k],b[k],q);
@@ -266,11 +280,11 @@ export function welt(scene,stufe){
     // Schein-Sonne für das Licht: immer schräg von der Seite, damit alles Form behält
     const lx=t>.72?-.62:.78;son.position.set(lx*50,Math.max(.3,Math.sin(ho)+.28)*52,-16+30*(1-.5*t));F('s',son.color);son.intensity=Z('sk');
     F('o',him.color);F('u',him.groundColor);if(lg){son.color.lerp(lg.s,lm);son.intensity*=misch(1,lg.sk,Math.min(1,lm*1.4))}him.intensity=Z('hk')*(lg?lg.hk:1);scene.environmentIntensity=Z('env');
-    MAT.leucht.emissiveIntensity=misch(.05,1.9,sanft((t-.4)/.4));MAT.leucht.color.set(t<.5?'#3a4a52':'#20160e');W.birnen.emissiveIntensity=misch(.5,5,sanft((t-.35)/.4));lampe.intensity=misch(0,16,sanft((t-.5)/.4));MAT.fern.opacity=nacht;for(const l of W.lampen)l.m.emissiveIntensity=misch(.35,2.1,sanft((t-.35)/.4));for(const q of W.schilder)q.m.emissiveIntensity=misch(.16,.95,nacht)*q.k};
+    MAT.leucht.emissiveIntensity=misch(.05,1.9,sanft((t-.4)/.4));MAT.leucht.color.set(t<.5?'#3a4a52':'#20160e');W.birnen.emissiveIntensity=misch(.5,5,sanft((t-.35)/.4));lampe.intensity=misch(0,16,sanft((t-.5)/.4));MAT.fern.opacity=nacht;for(const l of W.lampen){l.m.emissiveIntensity=misch(.35,2.1,sanft((t-.35)/.4));l.f.material.opacity=sanft((t-.4)/.4)*.5}pm.uniforms.k.value=lg&&W.stimmung!=='hitze'?0:misch(.8,.28,nacht);for(const q of W.schilder)q.m.emissiveIntensity=misch(.16,.95,nacht)*q.k};
   W.setz(0);
   W.tick=(t,dt)=>{licht.zeit.value=t;const f=W.faehre;f.position.x+=dt*2.1;if(f.position.x>120)f.position.x=-120;f.rotation.z=Math.sin(t*.7)*.012;W.segel.forEach((s,i)=>{s.position.x+=dt*(.5+i*.12)*(i%2?1:-1);if(Math.abs(s.position.x)>130)s.position.x*=-.98;s.rotation.z=Math.sin(t+i)*.05});
     for(const h of W.waesche){h.w+=(-h.v*16-h.w*1.9)*dt;h.v+=h.w*dt;h.o.rotation.x=h.v;h.o.position.y=h.y0+(1-Math.cos(h.v))*h.h/2;h.o.position.z=W.waesche.z?.0:(h.z0??(h.z0=h.o.position.z))+Math.sin(-h.v)*h.h/2}
-    W.nazar.rotation.z=Math.sin(t*1.2)*.12;W.disko.rotation.y+=dt*.8;for(const l of W.lampen)l.g.rotation.z=Math.sin(t*1.1+l.ph*1.7)*.05;W.blitz=Math.max(0,W.blitz-dt*3.2);if(W.stimmung==='gewitter'&&Math.random()<dt*.16){W.blitz=1;W.donner?.()}};
+    W.nazar.rotation.z=Math.sin(t*1.2)*.12;W.disko.rotation.y+=dt*.8;for(const l of W.lampen)l.g.rotation.z=Math.sin(t*1.1+l.ph*1.7)*.05;W.blitz=Math.max(0,W.blitz-dt*3.2);{const g=(u,z)=>u.value+=(z-u.value)*Math.min(1,dt*1.6);g(licht.nass,W.stimmung==='gewitter'?1:0);g(licht.schnee,W.stimmung==='schnee'?1:0)}if(W.stimmung==='gewitter'&&Math.random()<dt*.16){W.blitz=1;W.donner?.()}};
   W.sonnenRichtung=uni.sonne.value;W.sonnenFarbe=uni.sonneF.value;W.himmelLicht=him;W.himmel=himmel;W.lichtquellen=[son,him,lampe];W.sonne=son;W.material=MAT;
   W.dachPunkt=(d,u,v)=>{const B=d.b/2+.45,D=d.t/2+.45,x=u*B,z=v*D,y=d.dh*Math.min(1,Math.min(B-Math.abs(x),D-Math.abs(z))/(Math.min(B,D)*.95));return V(x,y,z).applyAxisAngle(V(0,1,0),d.ry).add(V(d.x,d.top+.06,d.z))};
   W.daecher=daecher;return W}

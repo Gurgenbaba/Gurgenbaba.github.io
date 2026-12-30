@@ -22,15 +22,15 @@ export const M=(x=0,y=0,z=0,rx=0,ry=0,rz=0,sx=1,sy=sx,sz=sx)=>new THREE.Matrix4(
 
 const HAUT='#eab086';
 const stoff=()=>einmal('stoff',()=>({
-  haut:mat({vertexColors:true,roughness:.55,rand:1.1}),
+  haut:mat({vertexColors:true,roughness:.52,rand:1.1,haut:70}),
   haut1:mat({color:HAUT,roughness:.55,rand:1.1}),
   lid:mat({color:'#3fa9ad',roughness:.5,rand:.6}),
-  lid2:mat({color:'#d99a74',roughness:.6,rand:.6}),
+  lid2:mat({color:'#f2b590',emissive:'#6a3420',roughness:.6,rand:.6}),
   matt:mat({vertexColors:true,roughness:.85,rand:.9}),
   glatt:mat({vertexColors:true,roughness:.35,rand:.6}),
   feder:mat({vertexColors:true,roughness:.8,rand:.8,side:THREE.DoubleSide}),
   gold:mat({color:'#f3b52f',metalness:.95,roughness:.22,rand:.6}),
-  weiss:mat({color:'#fffaf2',roughness:.18,rand:.2}),
+  weiss:mat({color:'#fffaf2',roughness:.06,rand:.2}),
   schwarz:mat({color:'#17110f',roughness:.4,rand:.4}),
   braue:mat({color:'#2b1a14',roughness:.8,rand:.4}),
   spitze:mat({vertexColors:true,roughness:.6,rand:.5}),
@@ -151,7 +151,7 @@ export function mama(fein=1,fa={}){
   const mz=(x,y)=>{const a=klemm((x+.42)/.84)*(nx-1.001),b=klemm((y+.95)/.8)*(ny-1.001),i=a|0,j=b|0,u=a-i,v=b-j;return misch(misch(ZT[j*nx+i],ZT[j*nx+i+1],u),misch(ZT[j*nx+nx+i],ZT[j*nx+nx+i+1],u),v)};
   const NL=44,lipG=new THREE.BufferGeometry(),lipP=new Float32Array(NL*7*3),lipI=[];for(let i=0;i<NL;i++)for(let k=0;k<7;k++){const a=i*7+k,b=i*7+(k+1)%7,c=((i+1)%NL)*7+k,d=((i+1)%NL)*7+(k+1)%7;lipI.push(a,b,c,b,d,c)}
   lipG.setAttribute('position',new THREE.BufferAttribute(lipP,3));lipG.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(NL*14),2));lipG.setIndex(lipI);
-  const lip=mesh(lipG,mat({color:'#c4283f',roughness:.32,rand:.5,side:THREE.DoubleSide}),false);
+  const lip=mesh(lipG,mat({color:'#c4283f',roughness:.16,rand:.5,side:THREE.DoubleSide}),false);
   const RI=13,inG=new THREE.BufferGeometry(),inP=new Float32Array((RI*NL+1)*3),inC=new Float32Array((RI*NL+1)*3),inI=[];
   for(let i=0;i<NL;i++){inI.push(0,1+i,1+(i+1)%NL);for(let r=0;r<RI-1;r++){const a=1+r*NL+i,b=1+r*NL+(i+1)%NL;inI.push(a,a+NL,b,b,a+NL,b+NL)}}
   inG.setAttribute('position',new THREE.BufferAttribute(inP,3));inG.setAttribute('color',new THREE.BufferAttribute(inC,3));inG.setIndex(inI);
