@@ -21,6 +21,7 @@ one-giant-doener/, 1000-wege/       Games, fertig gebaut (Quellcode liegt im PC-
 handtuchkrieg/                      Game, fertig gebaut (dist/pages.html aus dem Projekt handtuchkrieg)
 wg-der-abgesetzten/                 Game, direkt hier bearbeitbar (index.html ist der Quellcode)
 neun-spieler-online/                Game, direkt hier bearbeitbar (index.html ist der Quellcode)
+monster-imbiss/                     Lernspiel für Kinder (3 bis 7), direkt hier bearbeitbar, bewusst nicht in der Daddelbude
 kaff-ohne-ende/, pfleg-los/         Games, direkt hier bearbeitbar (index.html ist der Quellcode)
 404.html                            Spielbare Fehlerseite (eigenes Inline-Script)
 impressum.html, datenschutz.html    Rechtstexte (nur DE)
@@ -44,6 +45,7 @@ tools/                              Asset- und QA-Skripte (nicht Teil der Websit
 | `handtuchkrieg/` | Handtuchkrieg | `handtuchkrieg1` |
 | `neun-spieler-online/` | 9 Spieler online | `neun-admin-1` |
 | `wg-der-abgesetzten/` | WG der Abgesetzten | `wg-abgesetzt2` |
+| `monster-imbiss/` | Monster-Imbiss (Lernspiel, eigenständig) | `monster-imbiss-1` |
 
 Neues Game aufnehmen:
 

@@ -1,0 +1,13 @@
+Bilder und Scans im Monster-Imbiss
+
+Boden, Fels, Holz, Rinde, Stoff, Metall: ambientCG (ambientcg.com) und Poly Haven (polyhaven.com), CC0
+Himmel: Poly Haven, "The Sky Is On Fire", "Abandoned Tank Farm 02", "Winter Lake 01", CC0 (zugeschnitten)
+Fisch: "Barramundi Fish", Khronos glTF Sample Assets, CC0
+Io, Europa, Ganymed: USGS Astrogeology Science Center, NASA/JPL (Galileo, Voyager), gemeinfrei
+Erde, Mond: aus den Beispielen von three.js (nach NASA-Aufnahmen)
+Milchstrasse: Rendering von Kevinmloch (bsrender) aus Gaia EDR3, ESA/Gaia/DPAC, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Milky_Way_360_equirectangular_rendering_with_foreground_stars_removed.png
+  Verkleinert und aufgehellt. Die Share-Alike-Bedingung gilt nur fuer dieses Bild.
+
+Stimmen: Thorsten-Voice, CC0, mit Piper erzeugt und verfremdet
+Musik: Mucke-Kueche (ACE-Step), eigene Texte, mit KI erzeugt

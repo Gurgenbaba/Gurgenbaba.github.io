@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Monster-Imbiss</title>
+<meta name="claude:search" content="Lernspiel für Kinder von 3 bis 7 Jahren. Das Kind hilft frechen Monstern, eine Imbissrakete zu fliegen, mit fünf Minispielen: Schleimschleuder, Tortenschlacht, Monster füttern, Zungenfang und Raketenflug. Das Spiel passt sich dabei unbemerkt an Mathe, Lesen und Schreiben an. Pelzige 3D-Monster, echte Fototexturen und Planeten, mit Elternbereich.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b3f4c">
+<meta name="description" content="Kostenloses Lernspiel im Browser für Kinder von 3 bis 7 Jahren: Hilf den Monstern, ihre Imbissrakete zu fliegen. Ohne Werbung, ohne Anmeldung.">
+<meta property="og:type" content="website"><meta property="og:title" content="Monster-Imbiss"><meta property="og:description" content="Kostenloses Lernspiel im Browser für Kinder von 3 bis 7 Jahren: Hilf den Monstern, ihre Imbissrakete zu fliegen. Ohne Werbung, ohne Anmeldung.">
+<meta property="og:url" content="https://gurgenbaba.github.io/monster-imbiss/"><meta property="og:image" content="https://gurgenbaba.github.io/monster-imbiss/vorschau.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gurgenbaba.github.io/monster-imbiss/">
+<link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Monster-Imbiss">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Andika;src:url(andika.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Lilita;src:url(lilita.woff2) format("woff2");font-display:swap}
+:root{color-scheme:only light;--nacht:#0b3f4c;--tief:#072c36;--rot:#f2543d;--rotd:#b93325;--gelb:#ffd23f;--gelbd:#c98f0a;--creme:#fff6e0;--tinte:#17303a;--schleim:#7be08a;--schleimd:#35a35a;--rosa:#ff9fb8}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--nacht);color:var(--tinte);font:700 17px/1.4 Andika,"Arial Rounded MT Bold",Nunito,Verdana,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+svg{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#himmel{position:fixed;inset:0;width:100%;height:100%}
+#app{position:relative;height:100%;display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;flex:none;gap:10px;z-index:3}
+.rund{width:54px;height:54px;border-radius:50%;background:var(--creme);box-shadow:0 5px 0 #0005;display:grid;place-items:center;flex:none}
+.rund:active,.karte:active,.gross:active{transform:translateY(4px)}
+.rund svg{width:30px}
+#mit{color:var(--creme);text-align:center;font-size:17px;line-height:1.25;flex:1}
+.gross.klein{padding:8px 20px;background:var(--schleim);box-shadow:0 7px 0 var(--schleimd);margin-left:10px}.gross.klein.an{background:#ff7fb0;box-shadow:0 7px 0 #b8446f}
+.drei .unten #eltern{display:block;margin:6px auto 0}
+/* Startbild */
+#start{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 16px 14px}
+#start h1{margin:0;color:var(--creme);font-size:clamp(34px,8vmin,60px);line-height:1.05}
+#rampe{flex:1;min-height:0;width:100%;position:relative;display:flex;justify-content:center;align-items:flex-end}
+#rampe>svg{height:100%;max-width:100%}
+#crew{position:absolute;inset:auto 0 0;max-width:680px;margin:auto;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+#crew div{display:flex;width:37%;flex-wrap:wrap;align-content:flex-end}#crew div:last-child{justify-content:flex-end}
+#crew svg{width:clamp(44px,11vmin,88px)}
+.gross{background:var(--gelb);border-radius:28px;box-shadow:0 7px 0 var(--gelbd);min-height:72px;padding:8px 34px;font-size:28px;display:inline-flex;align-items:center;justify-content:center;gap:12px}
+.gross svg{width:38px}
+#wer{display:flex;gap:10px;margin:14px 0 10px;justify-content:center}
+#wer button{width:66px;height:66px;border-radius:20px;background:#ffffff26;display:grid;place-items:center;border:4px solid transparent}
+#wer button.an{background:var(--creme);border-color:var(--gelb)}
+#wer svg{width:46px}
+#eltern{color:var(--creme);font-size:15px;min-height:44px;padding:0 18px;border-radius:22px;background:linear-gradient(var(--rot),var(--rot)) 0 0/0% 100% no-repeat #ffffff1f}
+#eltern.halt{background-size:100% 100%;transition:background-size 1.6s linear}
+@media (orientation:landscape) and (max-height:520px){#start{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto 1fr;column-gap:16px}#rampe{grid-row:1/5;height:100%}#start h1{align-self:end}#wer{margin:8px 0}.gross{justify-self:center;min-height:60px}#eltern{justify-self:center;align-self:start}#wer button{width:54px;height:54px}#wer svg{width:36px}}
+/* Spielszene */
+#spiel{flex:1;min-height:0;display:flex;flex-direction:column}
+#szene{flex:1 1 55%;min-height:0;display:flex;align-items:flex-end;justify-content:center;gap:2vw;padding:0 14px;position:relative}
+#szene>.fig{flex:0 0 auto;width:min(34vw,32vh,230px);position:relative;z-index:2;margin-bottom:6px}
+#szene>.fig svg{width:100%}
+.ding{flex:0 1 auto;max-width:64%;align-self:center;display:flex;justify-content:center;flex-direction:column;align-items:center;gap:10px}
+#theke{flex:1 1 45%;min-height:0;background:var(--rot);border-top:12px solid var(--creme);display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,28px);padding:12px;position:relative;flex-wrap:wrap;align-content:center}
+#theke::before{content:"";position:absolute;inset:0 0 auto;height:14px;background:var(--rotd)}
+.karte{position:relative;transition:transform .1s}
+.karte[disabled]{opacity:.28}
+.tipp{animation:tipp .7s infinite alternate ease-in-out}
+@keyframes tipp{to{transform:scale(1.13) rotate(-3deg)}}
+.atmet{animation:atmet 2.6s infinite ease-in-out;transform-origin:50% 100%}
+@keyframes atmet{50%{transform:scale(1.03,.97)}}
+.huepf{animation:huepf .5s 3 ease-in-out}
+@keyframes huepf{50%{transform:translateY(-22%) rotate(5deg)}}
+.ruelps{animation:ruelps .9s;transform-origin:50% 100%}
+@keyframes ruelps{20%{transform:scale(1.2,.8)}45%{transform:scale(.82,1.25)}65%{transform:scale(1.12,.92)}}
+.lila{animation:lila 1.2s}
+@keyframes lila{15%,80%{filter:hue-rotate(150deg) saturate(1.6);transform:rotate(-6deg)}45%{filter:hue-rotate(150deg) saturate(1.6);transform:rotate(7deg)}}
+.pups{animation:pups 1.2s}
+@keyframes pups{15%{transform:scale(1.1,.88)}50%{transform:translate(12%,-55%) rotate(20deg)}70%{transform:translate(-8%,-38%) rotate(-14deg)}}
+.wolke{position:absolute;left:10%;bottom:0;width:80%;opacity:0;pointer-events:none}
+.zeigt{animation:wolke 1.2s}@keyframes wolke{20%{opacity:.95;transform:scale(.4)}100%{opacity:0;transform:scale(1.5) translateY(-10%)}}
+/* Tank */
+.tank{width:min(48vw,30vh,250px);aspect-ratio:1/1.12;background:#d9f3f2;border:8px solid var(--creme);border-radius:34px 34px 48px 48px;box-shadow:inset -14px 0 0 #0b3f4c1c,0 8px 0 #0004;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:min-content;align-content:end;gap:4%;padding:7%;transform:scaleY(-1);position:relative}
+.kugel{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 68%,#d3ffd6 0 14%,var(--schleim) 16% 62%,var(--schleimd));animation:plopp .25s}
+.kugel.alt{background:radial-gradient(circle at 35% 68%,#fff 0 14%,#ffc23a 16% 62%,#d98a00)}
+.zehn{grid-column:1/-1;height:26px;border-radius:12px;background:var(--schleimd);display:flex;gap:2px;padding:4px;align-items:center;animation:plopp .25s}
+.zehn i{flex:1;aspect-ratio:1;border-radius:50%;background:var(--schleim)}
+@keyframes plopp{from{transform:translateY(80%) scale(.4)}}
+.quelle{width:clamp(84px,21vmin,128px);text-align:center}
+.quelle .kugel{width:100%;animation:none;transform:scaleY(-1);box-shadow:0 -7px 0 #0004}
+.quelle .zehn{height:auto;min-height:64px;align-content:center;border-radius:22px;flex-wrap:wrap;padding:9px;box-shadow:0 7px 0 #0004;animation:none}
+.quelle .zehn i{flex:0 0 calc(20% - 2px)}
+.schild{background:var(--creme);border-radius:18px;padding:2px 20px;font-size:clamp(30px,8vmin,54px);line-height:1.25;box-shadow:0 5px 0 #0004}
+.fertig{width:clamp(84px,21vmin,122px);aspect-ratio:1;border-radius:50%;background:var(--gelb);box-shadow:0 8px 0 var(--gelbd);display:grid;place-items:center}
+.fertig svg{width:58%}
+/* Raketenbus */
+/* Schmale Bildschirme: Bild über der Figur */
+@media (orientation:portrait) and (max-width:700px){.schmal{flex-direction:column-reverse;align-items:center!important;justify-content:flex-start!important}.schmal .ding{max-width:100%;flex:1;justify-content:center}}
+.bus{margin-right:22px;background:var(--creme);border-radius:80px 34px 34px 80px;padding:16px 18px 16px 44px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;box-shadow:inset 0 -14px 0 #e8d4a6,0 8px 0 #0004;position:relative;max-width:100%}
+.bus::after{content:"";position:absolute;right:-20px;top:22%;width:22px;height:56%;background:var(--rot);border-radius:0 18px 18px 0}
+.platz{width:clamp(44px,9.5vmin,76px);aspect-ratio:1/1.1;border-radius:16px;background:#bfe6ea;border:4px solid var(--nacht);display:grid;place-items:end center;overflow:hidden}
+.platz svg{width:86%}
+.zu{background:repeating-linear-gradient(#ffb52e 0 9px,#e89a10 9px 12px)}
+.busnr{font-size:clamp(34px,8vmin,56px);line-height:1;align-self:center;padding:0 8px}
+.draussen{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+.draussen svg{width:clamp(30px,7vmin,54px)}
+.rein{animation:rein .9s infinite alternate ease-in-out}@keyframes rein{to{transform:translateY(-10px)}}
+.raus{animation:raus .9s infinite alternate ease-in-out}@keyframes raus{to{transform:translate(16px,4px)}}
+.zahl{width:clamp(70px,19vmin,116px);background:var(--creme);border-radius:24px;box-shadow:0 7px 0 #0004;padding:4px 8px 12px;font-size:clamp(36px,9vmin,58px);line-height:1.2}
+.punkte{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;min-height:14px}
+.punkte i{aspect-ratio:1;border-radius:50%;background:var(--rot)}
+/* Koffer, Dosen, Buchstaben */
+.koffer{width:clamp(92px,26vmin,170px);padding-top:16px}
+.koffer::before{content:"";position:absolute;top:0;left:32%;width:36%;height:26px;border:7px solid var(--tinte);border-bottom:0;border-radius:12px 12px 0 0}
+.koffer b{position:relative;display:grid;place-items:center;height:clamp(76px,20vmin,124px);border-radius:18px;background:var(--k);box-shadow:inset 0 -12px 0 #0002,0 7px 0 #0004}
+.koffer span{background:var(--creme);border-radius:10px;padding:0 12px;font-size:var(--g,clamp(38px,11vmin,66px));line-height:1.3}
+.dose{width:clamp(98px,27vmin,176px);height:clamp(96px,26vmin,158px);background:linear-gradient(90deg,#8fa6ac,#dfe9ea 25%,#c2d0d3 70%,#839aa0);border-radius:50%/14%;box-shadow:0 7px 0 #0004;display:grid;place-items:center}
+.dose span{width:100%;background:var(--k);color:var(--tinte);padding:12px 0;font-size:clamp(20px,5.4vmin,34px);line-height:1.2}
+.teller{width:clamp(96px,26vmin,160px);aspect-ratio:1;border-radius:50%;background:var(--creme);box-shadow:inset 0 0 0 9px #ecdcb4,0 7px 0 #0004;display:grid;place-items:center}
+.teller svg{width:66%}
+.zettel{background:#fffdf4;padding:16px 20px;border-radius:6px;font-size:clamp(22px,5.4vmin,36px);line-height:1.35;transform:rotate(-2deg);box-shadow:0 7px 0 #0004;max-width:440px}
+.wort{display:flex;gap:6px;background:#4a5f66;padding:14px 12px;border-radius:20px;box-shadow:0 8px 0 #0004}
+.wort span{flex:0 1 auto;width:clamp(34px,10.5vmin,72px);height:clamp(48px,14vmin,92px);background:var(--creme);border-radius:10px;display:grid;place-items:center;font-size:clamp(26px,8.6vmin,60px);line-height:1}
+.wort span.leer{background:var(--tief);box-shadow:inset 0 0 0 4px var(--gelb);color:var(--gelb)}
+.lang span{width:clamp(25px,8vmin,60px);font-size:clamp(20px,6.6vmin,48px)}.lang{gap:4px}
+.stein{width:clamp(56px,16vmin,96px);height:clamp(60px,17vmin,100px);background:var(--gelb);border-radius:18px;box-shadow:0 7px 0 var(--gelbd);font-size:clamp(32px,9vmin,58px);line-height:1}
+.stein[disabled]{opacity:.22}.falsch{animation:ruelps .5s}
+@media (orientation:landscape) and (max-height:520px){.bar{padding:6px 12px;position:absolute;inset:0 0 auto}.rund{width:46px;height:46px}#spiel{flex-direction:row}#szene{flex:1 1 55%;padding:50px 8px 8px}#szene>.fig{width:min(17vw,38vh)}#theke{flex:1 1 45%;border-top:0;border-left:12px solid var(--creme);padding:56px 10px 10px}#theke::before{display:none}.tank{width:min(26vw,46vh)}#mit{font-size:14px;margin-right:42%}.wort{padding:10px 8px}.wort span{width:auto;flex:1 1 34px;min-width:22px;padding:0 3px}}
+/* 3D-Spiele: Bild liegt hinten, HTML nur für Knöpfe und Schilder */
+#welt{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:none}
+.drei #welt{display:block}.drei #himmel{display:none}
+.drei #app{pointer-events:none}.drei #app button,.drei #ebene{pointer-events:auto}
+.drei #mit{text-shadow:-1px -1px 0 #0b2a34,1px -1px 0 #0b2a34,-1px 1px 0 #0b2a34,1px 2px 0 #0b2a34,0 0 10px #0b2a34}
+.drei #app a{pointer-events:auto}.drei #start{justify-content:space-between}.drei #start h1{text-shadow:-2px -2px 0 #0b2a34,2px -2px 0 #0b2a34,-2px 2px 0 #0b2a34,2px 2px 0 #0b2a34,0 5px 0 #0b2a34}
+.drei #wer button:not(.an){background:#0b2a3477}.drei #eltern:not(.halt){background-color:#0b2a3499}
+.gleich{padding:0 18px;font-size:clamp(26px,6.6vmin,44px);margin-top:2px}
+#rechen .bus{padding:6px 12px 10px 32px}#rechen .platz{width:36px;border-width:3px;border-radius:11px}#rechen .busnr{font-size:30px}#rechen .draussen svg{width:28px}#rechen .ding{gap:4px}
+#sternzahl{position:absolute;bottom:20px;left:14px}
+@media (orientation:landscape) and (max-height:520px){#rechen .ding{align-self:flex-start;max-width:33vw}.drei #rechen{padding-left:14px}}
+#hud{flex:1;position:relative;min-height:0}
+.ziel{display:flex;justify-content:center;padding:0 14px;animation:reinfall .4s}@keyframes reinfall{from{transform:translateY(-60px)}}
+.ziel[hidden]{display:none}.ziel .ding{max-width:100%;gap:6px}
+.sterne{gap:12px}.sterne i{width:44px;height:44px;border-radius:50%;background:#0b2a3499;border:5px solid var(--creme)}.sterne i.an{background:var(--gelb)}
+.ecke{position:absolute;right:16px;bottom:22px;display:flex;gap:14px;align-items:flex-end}
+.ecke .quelle{width:clamp(74px,18vmin,110px)}
+#sternzahl{display:flex;align-items:center;gap:6px;background:var(--creme);border-radius:27px;padding:0 14px 0 8px;height:46px;font-size:22px;flex:none}#sternzahl svg{width:28px}
+#finger{position:fixed;width:74px;margin:-8px 0 0 -26px;z-index:5;pointer-events:none;filter:drop-shadow(0 4px 0 #0005)}
+.zieh{animation:zieh 1.7s infinite}@keyframes zieh{0%{transform:none}55%,70%{transform:translateY(90px)}80%,100%{transform:translateY(90px);opacity:0}}
+.hoch{animation:hoch 1.7s infinite}@keyframes hoch{0%{transform:none}65%{transform:translateY(-190px)}80%,100%{transform:translateY(-190px);opacity:0}}
+.wisch{animation:wisch 2s infinite alternate ease-in-out}@keyframes wisch{from{transform:translateX(-90px)}to{transform:translateX(90px)}}
+.drei #flug{justify-content:space-between;padding:4px 16px 24px}.drei #flug h2{text-shadow:-2px -2px 0 #0b2a34,2px -2px 0 #0b2a34,-2px 2px 0 #0b2a34,2px 2px 0 #0b2a34,0 5px 0 #0b2a34}
+@media (orientation:landscape) and (max-height:520px){.drei #start{display:flex}.drei #start .unten{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}.drei #wer{margin:0}.drei .bar{position:static}.drei #mit{margin-right:0}.drei #flug{padding-bottom:12px}.drei .schild{font-size:30px}.drei .platz{width:38px}.drei .ziel{justify-content:flex-start;padding-left:84px}.drei .ziel .zettel{max-width:34vw}.drei .bus{padding:8px 14px 8px 34px}}
+/* ---------- Schmuck passend zur 3D-Welt ---------- */
+.drei .gross{font-family:Lilita,Andika,sans-serif;font-size:36px;letter-spacing:.5px;color:#5a2408;border-radius:26px;min-height:78px;padding:6px 38px 12px;background:radial-gradient(120% 60% at 50% 0,#fff6bf 0,#ffe066 38%,#ffc21f 70%,#f5a20c);box-shadow:inset 0 2px 0 #fffbe0,inset 0 -7px 0 #d97f06,0 6px 0 #8a4a05,0 14px 22px #0006;text-shadow:0 1px 0 #fff4b0;transition:transform .12s,filter .12s}
+.drei .gross:hover{filter:brightness(1.06)}.drei .gross:active{transform:translateY(5px);box-shadow:inset 0 2px 0 #fffbe0,inset 0 -3px 0 #d97f06,0 1px 0 #8a4a05,0 6px 12px #0006}
+.drei .gross svg path,.drei .gross svg ellipse{fill:#5a2408;stroke:#5a2408}.drei #tanz svg path{fill:none}
+.drei .gross.klein{padding:6px 22px 12px;background:radial-gradient(120% 60% at 50% 0,#eaffd8 0,#a6f08a 38%,#5fd05a 70%,#3cae48);box-shadow:inset 0 2px 0 #f4ffe8,inset 0 -7px 0 #2a8238,0 6px 0 #145022,0 14px 22px #0006}.drei .gross.klein svg path{stroke:#0f4a1e;fill:none}.drei .gross.klein svg ellipse{fill:#0f4a1e;stroke:none}
+.drei .gross.klein.an{background:radial-gradient(120% 60% at 50% 0,#ffe0f0 0,#ff9ccb 38%,#ff5fa6 70%,#e23a88);box-shadow:inset 0 2px 0 #fff0f8,inset 0 -7px 0 #a81f60,0 6px 0 #6a0f3a,0 0 26px #ff5fa6aa}
+.drei .rund{width:58px;height:58px;background:radial-gradient(120% 70% at 50% 0,#fff,#f7ead0 60%,#e2c99a);box-shadow:inset 0 2px 0 #fff,inset 0 -5px 0 #c7a56c,0 4px 0 #6b4a22,0 8px 14px #0005}
+.drei .fertig{background:radial-gradient(circle at 38% 28%,#fff3a8,#ffd23f 45%,#f0a010);box-shadow:inset 0 3px 0 #fff8cf,inset 0 -8px 0 #c97a06,0 7px 0 #7a4204,0 16px 24px #0006,0 0 0 7px #ffffff2e}
+.drei .schild,.drei .zettel{border:0;background:linear-gradient(#fffdf5,#f6e8c8);box-shadow:inset 0 0 0 4px #b98a4a,inset 0 0 0 6px #fff6dc,0 6px 0 #6b4a22,0 14px 22px #0005}
+.drei .zettel{border-radius:10px;padding:18px 24px}.drei #sternzahl{background:linear-gradient(#2a3a5c,#16213c);color:#ffe27a;font-family:Lilita,Andika;font-size:28px;box-shadow:inset 0 2px 0 #ffffff33,0 4px 0 #0b1226,0 10px 18px #0007}
+.drei #wer button{background:radial-gradient(circle at 50% 30%,#ffffff40,#0b2a3466);border:4px solid #ffffff55;border-radius:50%;box-shadow:0 5px 14px #0006}.drei #wer button.an{background:radial-gradient(circle at 50% 25%,#fff,#ffe6a8);border-color:#ffc21f;box-shadow:0 0 0 4px #7a4204,0 8px 18px #0007}.drei #wer svg{width:54px;border-radius:50%}
+.drei #eltern:not(.halt){background-color:#0b1f28b0;font-size:14px}
+.sterne i{box-shadow:inset 0 3px 8px #0007}.sterne i.an{background:radial-gradient(circle at 38% 28%,#fff3a8,#ffd23f 50%,#f0a010);box-shadow:0 0 18px #ffd23fcc}
+/* Startbild im Querformat: Schrift und Knöpfe links, Bande rechts */
+@media (min-aspect-ratio:11/10){.drei #start{display:flex;flex-direction:column;justify-content:center;gap:3vh;align-items:center;width:40vw;margin:0;padding:12px 0 14px 2vw;text-align:center}.drei #start::before{content:"";position:fixed;inset:0 52vw 0 0;background:linear-gradient(90deg,#0a1a24b0,#0a1a2466 60%,transparent);z-index:-1}.drei #logo{width:min(38vw,560px,95vh)}}
+/* Planetenname */
+.drei h1{font-family:Lilita,Andika,sans-serif;font-weight:400;letter-spacing:.5px}
+/* Altersfrage */
+.alter h2{font:400 clamp(34px,8vmin,62px)/1.05 Lilita,Andika,sans-serif;color:#ffe27a;-webkit-text-stroke:8px #7a2a06;paint-order:stroke fill;margin:10px 0 0;text-align:center}
+.torten{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:620px;margin:0 auto}
+.torte{width:108px;border-radius:24px;padding:10px 8px 8px;background:linear-gradient(#fffdf5,#f6e8c8);box-shadow:inset 0 0 0 4px #ffc21f,0 6px 0 #7a4204,0 12px 20px #0006;transition:transform .12s}.torte svg{width:100%;display:block}.torte b{display:block;font:400 34px/1 Lilita,Andika,sans-serif;color:#5a2408;margin-top:4px}
+.torte:active{transform:translateY(5px)}.torte.an{background:linear-gradient(#fff3a8,#ffd23f);transform:scale(1.1)}
+#wer button{position:relative}#wer button b{position:absolute;right:-6px;bottom:-6px;min-width:28px;height:28px;border-radius:14px;background:#ffd23f;color:#5a2408;font:400 18px/28px Lilita,Andika,sans-serif;box-shadow:0 2px 5px #0007}
+.zei svg,.stein svg,.wort svg{width:1em;height:1em;display:block}.ecke[hidden]{display:none}
+.schild .punkte{margin:2px auto 0;justify-content:center;justify-items:center}.schild:has(.punkte){display:flex;flex-direction:column;align-items:center}
+@media (max-height:520px){.torten{gap:8px}.torte{width:84px;padding:6px 6px 4px;border-radius:18px}.torte b{font-size:24px}.alter h2{font-size:30px}}
+/* Schriftzug */
+#logo{display:block;width:min(92vw,560px);margin:0 auto;filter:drop-shadow(0 8px 10px #0007);animation:logo 1s cubic-bezier(.2,1.6,.4,1)}@keyframes logo{from{transform:translateY(-120%) rotate(-5deg)}}
+#logo .t{font:400 92px Lilita,Andika,sans-serif;text-anchor:middle}
+/* Lob mitten im Bild */
+#lob{position:fixed;inset:18% 0 auto;text-align:center;pointer-events:none;z-index:6;font:400 clamp(54px,15vmin,120px)/1 Lilita,Andika,sans-serif;color:#ffd93b;-webkit-text-stroke:3px #7a2a06;paint-order:stroke fill;text-shadow:0 6px 0 #7a2a06,0 14px 26px #000a;animation:lob 1.35s both cubic-bezier(.2,1.7,.4,1)}@keyframes lob{0%{transform:scale(0) rotate(-14deg)}35%,70%{transform:scale(1) rotate(-4deg);opacity:1}100%{transform:scale(1.25) rotate(-4deg);opacity:0}}
+#zaehler{position:fixed;inset:16% 0 auto;text-align:center;pointer-events:none;z-index:6;font:400 min(46vmin,340px)/1 Lilita,Andika,sans-serif;color:#ffd93b;-webkit-text-stroke:min(2vmin,14px) #7a2a06;paint-order:stroke fill;text-shadow:0 10px 0 #7a2a06,0 20px 34px #000a;animation:zaehler .95s both cubic-bezier(.2,1.7,.4,1)}@keyframes zaehler{0%{transform:scale(2.2);opacity:0}30%,75%{transform:scale(1);opacity:1}100%{transform:scale(.7);opacity:0}}
+/* Blende zwischen den Szenen */
+#blende{position:fixed;left:50%;top:50%;width:0;height:0;border-radius:50%;box-shadow:0 0 0 200vmax #0a1a24;z-index:9;pointer-events:none;transform:translate(-50%,-50%);animation:auf .55s cubic-bezier(.4,0,.3,1) forwards}@keyframes auf{to{width:240vmax;height:240vmax;box-shadow:0 0 0 0 #0a1a24}}
+@media (orientation:landscape) and (max-height:520px){#logo{width:min(46vw,330px)}.drei .gross{min-height:62px;font-size:28px}.drei .rund{width:50px;height:50px}}
+/* Flug */
+#flug{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:16px;min-height:0}
+#flug h2{color:var(--creme);font-size:clamp(28px,7vmin,48px);line-height:1.1;margin:0}
+#flug .neu{width:min(52vw,40vh)}#flug .neu svg{width:100%}
+#flug .rakete{height:62vh}#flug .rakete svg{height:100%}
+.los{animation:los 4.2s forwards cubic-bezier(.6,0,.9,.4)}
+@keyframes los{0%,4%{transform:none}8%,16%,24%,32%{transform:translateX(-7px)}12%,20%,28%,36%{transform:translateX(7px)}42%{transform:none}100%{transform:translateY(-130vh)}}
+.reihe{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+/* Eltern */
+#ebene{flex:1;overflow:auto;background:var(--creme);padding:20px max(16px,4vw) 40px;user-select:text;-webkit-user-select:text}
+#ebene>*{max-width:820px;margin-inline:auto}
+#ebene h2{font-size:32px;line-height:1.1;margin:4px auto 14px}
+#ebene h3{font-size:20px;margin:0}
+.kind{display:grid;grid-template-columns:72px minmax(0,1fr);gap:6px 16px;padding:18px 0;border-top:3px solid var(--tinte)}
+.kind>svg{width:72px}.kind dl{margin:0;grid-column:1/-1;display:grid;gap:12px}
+.kind dt{display:flex;justify-content:space-between}.kind dd{margin:0;line-height:1.4}
+.skala{height:12px;border-radius:6px;background:#e4d6b0;margin:3px 0 5px}.skala i{display:block;height:100%;border-radius:6px;background:var(--rot)}
+.wahl{min-height:46px;padding:4px 18px;border-radius:14px;background:var(--tinte);color:var(--creme);font-size:16px}
+.wahl.rot{background:none;color:#a32a1b;box-shadow:inset 0 0 0 2px #a32a1b}
+.opt{display:flex;align-items:center;gap:12px;min-height:48px}.opt input{width:24px;height:24px;accent-color:var(--rot)}
+#liste{overflow-x:auto;font-size:15px;line-height:1.5}#liste td{padding:3px 14px 3px 0;vertical-align:top}#liste td:first-child{white-space:nowrap;color:#a32a1b}
+</style>
+<canvas id="welt" aria-hidden="true"></canvas>
+<svg id="himmel" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+<main id="app"><p style="margin:auto;color:#ffe08a;font:400 34px Lilita,Andika,sans-serif;text-align:center">Die Rakete wird betankt …</p></main>
+<script src="three.js"></script>
+<script src="bilder.js"></script>
+<script src="stimmen.js"></script>
+<script src="koerper.js"></script>
+<script src="welt.js"></script>
+<script src="spiele.js"></script>
+<script>
+{
+/* ============================================================
+   EIGENE STIMMEN
+   Aufnahme als stimmen/<Kennung>.mp3 ablegen und die Kennung hier
+   eintragen, z. B. ['tank-3','tank-4']. Alles andere spricht das Gerät.
+   Alle Kennungen mit Text: Elternbereich > Sprechliste.
+   ============================================================ */
+const STIMMEN = [];
+
+const $ = s => document.querySelector(s), app = $('#app');
+const zufall = a => a[Math.floor(Math.random() * a.length)];
+const mische = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const warte = ms => new Promise(r => setTimeout(r, ms));
+const mal = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+
+/* ---------- Speicher ---------- */
+const KEY = 'monster-imbiss-1';
+let S = { kinder: [], wer: 0, text: false, ton: true, musik: true };
+try { const g = JSON.parse(localStorage.getItem(KEY)); if (g && Array.isArray(g.kinder)) S = { ...S, ...g }; } catch (e) {}
+const sichern = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const STATIONEN = ['tank', 'koffer', 'dose', 'schild', 'sitz'];
+const neuesKind = fig => ({ fig, start: 0, fertig: false, crew: [fig], fluege: 0, sterne: 0, hut: 0, v: 3, k: Object.fromEntries(STATIONEN.map(s => [s, { stufe: 1, log: [], serie: 0 }])) });
+const kind = () => S.kinder[S.wer];
+/* Spielstände der ersten Fassung: Reihenfolge der Stationen war anders */
+S.kinder.forEach(K => { if (K.v >= 2) return; K.v = 2; K.sterne = 0; K.hut = 0; if (!K.fertig) { const da = ['tank', 'sitz', 'koffer', 'dose', 'schild'].slice(0, K.start); K.start = STATIONEN.findIndex(s => !da.includes(s)); } });
+
+/* ---------- Bilder ---------- */
+const M = [
+  ['#ff8a3d', '#d65f14', 0, 1, 1], ['#b58cff', '#7c50d6', 1, 2, 0], ['#5fd0e6', '#2496b0', 2, 3, 2], ['#ff7fa5', '#d14672', 0, 2, 3],
+  ['#a5d94c', '#6c9f1c', 1, 1, 2], ['#ffcf3f', '#d19a08', 2, 2, 1], ['#ff6b57', '#c43a28', 1, 3, 3], ['#6fa8ff', '#3a6fd0', 0, 3, 0],
+  ['#5fdcae', '#1f9f73', 2, 1, 3], ['#e88be8', '#ad4bb0', 0, 2, 2], ['#f4a56a', '#bd6b2e', 1, 2, 1], ['#8fe0d0', '#3fa392', 2, 3, 0]];
+const FORM = ['M14 104C6 60 14 22 50 22s44 38 36 82q-9 8-18 0-9 8-18 0-9 8-18 0-9 8-18 0Z', 'M12 70C12 38 28 24 50 24s38 14 38 46-10 38-38 38-38-6-38-38Z', 'M22 106C14 84 24 74 20 52 18 32 32 22 50 22s32 10 30 30c-4 22 6 32-2 54Z'];
+const KOPF = ['', '<path d="M28 34 20 8l20 18ZM72 34 80 8 60 26Z" fill="#fff6e0"/>', '<path d="M50 26C48 14 54 12 52 6" fill="none" stroke="D" stroke-width="5" stroke-linecap="round"/><circle cx="52" cy="6" r="6" fill="#ffd23f"/>', '<path d="M34 28 30 10l10 10 8-14 6 14 12-10-2 18Z" fill="D"/>'];
+function monster(i, extra = '') {
+  if (W.ok) try { return `<svg viewBox="0 0 100 100" aria-hidden="true"><image href="${W.portrait(i)}" width="100" height="100"/></svg>`; } catch (e) {}
+  const [c, d, f, a, k] = M[i % M.length], n = 'm' + i + '-' + Math.random().toString(36).slice(2, 7);
+  const auge = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x + 1}" cy="${y + 1}" r="${r * .52}" fill="#17303a"/><circle cx="${x - 1}" cy="${y - 2}" r="${r * .2}" fill="#fff"/>`;
+  const augen = a === 1 ? auge(50, 50, 16) : a === 2 ? auge(36, 50, 11) + auge(63, 48, 12) : auge(28, 52, 8) + auge(50, 45, 11) + auge(72, 52, 8);
+  return `<svg viewBox="0 0 100 114" aria-hidden="true"><clipPath id="${n}"><path d="${FORM[f]}"/></clipPath>${KOPF[k].replace(/D/g, d)}<path d="${FORM[f]}" fill="${c}"/><g clip-path="url(#${n})"><path d="M74 10C92 60 80 100 40 116h70V10Z" fill="${d}" opacity=".55"/><circle cx="24" cy="86" r="5" fill="${d}" opacity=".5"/><circle cx="34" cy="95" r="3" fill="${d}" opacity=".5"/></g>${augen}<path d="M30 71q20 9 40 0-3 22-20 22T30 71Z" fill="#5b1a2a"/><path d="M36 73.500l5 7 5-6ZM56 75l5 5.500 5-7Z" fill="#fff"/><path d="M41 88q9-8 18 0-9 8-18 0" fill="#ff7f8f"/>${extra}</svg>`;
+}
+const HUT = '<path d="M27 32c-14-2-14-20 0-20C30-1 46-1 50 5c5-7 21-5 23 7 14 0 13 18 0 20Z" fill="#fff"/><path d="M27 26h46v11q-23 6-46 0Z" fill="#e6eef0"/>';
+const chef = () => monster(4, HUT);
+const WOLKE = '<svg class="wolke" viewBox="0 0 100 60"><path d="M20 50a14 14 0 0 1 2-28 18 18 0 0 1 32-8 16 16 0 0 1 26 12 13 13 0 0 1 0 24Z" fill="#c9e265"/></svg>';
+const ICON = {
+  note: '<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="#17303a" stroke-width="2.600" stroke-linejoin="round"/><ellipse cx="6.500" cy="18" rx="3.300" ry="2.700" fill="#17303a"/><ellipse cx="17.500" cy="16" rx="3.300" ry="2.700" fill="#17303a"/></svg>',
+  haus: '<svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3Z" fill="#17303a"/></svg>',
+  laut: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9Z" fill="#17303a"/><path d="M16 8q3 4 0 8M19 5q5 7 0 14" fill="none" stroke="#17303a" stroke-width="2.200" stroke-linecap="round"/></svg>',
+  play: '<svg viewBox="0 0 24 24"><path d="M6 3.500v17L21 12Z" fill="#17303a" stroke="#17303a" stroke-width="2" stroke-linejoin="round"/></svg>',
+  plus: '<svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff6e0" stroke-width="5" stroke-linecap="round"/></svg>',
+  hak: '<svg viewBox="0 0 24 24"><path d="m4 13 5.500 5.500L20 6" fill="none" stroke="#17303a" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const ESSEN = {
+  eis: '<path d="M30 48 50 96 70 48Z" fill="#e0a052"/><path d="m36 62 24 12M64 62 40 74" stroke="#b67628" stroke-width="3"/><circle cx="38" cy="38" r="17" fill="#ff9fb8"/><circle cx="62" cy="38" r="17" fill="#fff3c4"/><circle cx="50" cy="22" r="17" fill="#9b6a4a"/>',
+  brot: '<path d="M10 50c-8-28 88-28 80 0-1 6-4 6-4 10v22H14V60c0-4-3-4-4-10Z" fill="#c67a34"/><path d="M19 50c-4-17 66-17 62 0-1 5-4 5-4 10v14H23V60c0-5-3-5-4-10Z" fill="#f5d6a0"/>',
+  fisch: '<path d="M8 50q30-36 60-4l24-20v48L68 54Q38 86 8 50Z" fill="#4fa9d6"/><path d="M8 50q30 36 60 4L50 52Z" fill="#2f7ba6"/><circle cx="26" cy="46" r="5" fill="#fff"/><circle cx="25" cy="46" r="2.500" fill="#17303a"/>',
+  kaese: '<path d="M8 52 74 20q18 8 18 32Z" fill="#ffe27a"/><path d="M8 52h84v30H8Z" fill="#ffc62e"/><circle cx="30" cy="66" r="7" fill="#d99a0c"/><circle cx="58" cy="72" r="6" fill="#d99a0c"/><circle cx="76" cy="62" r="5" fill="#d99a0c"/>',
+  apfel: '<path d="M50 30C20 14 6 44 20 72c10 20 20 18 30 14 10 4 20 6 30-14C94 44 80 14 50 30Z" fill="#e8392c"/><path d="M50 30q-2-14 6-20" fill="none" stroke="#6b3f1d" stroke-width="5" stroke-linecap="round"/><path d="M56 18q14-14 24-4-10 12-24 4" fill="#57ad3c"/>',
+  banane: '<path d="M22 14q-10 52 34 70 20 6 34-4-4-6-10-6-40-6-46-58Z" fill="#ffd633"/><path d="M22 14q-10 52 34 70 20 6 34-4-40 6-60-26-8-18-8-40Z" fill="#dfae10"/><path d="m21 8 12-1 2 12-13 1Z" fill="#5f4a1c"/>',
+  ei: '<path d="M50 10c20 0 32 28 32 46a32 32 0 0 1-64 0c0-18 12-46 32-46Z" fill="#fff" stroke="#d9c9a0" stroke-width="4"/><path d="M70 30q14 40-20 52 30-2 28-30Z" fill="#ead9b0"/>',
+  moehre: '<path d="M28 30q18-18 40 2L22 94q-8-2-6-10Z" fill="#ff8a2b" transform="rotate(-8 50 50)"/><path d="M50 26 44 6M56 26l8-20M62 30l20-12" stroke="#4fa53a" stroke-width="7" stroke-linecap="round"/>'
+};
+const essen = n => `<svg viewBox="0 0 100 100" aria-hidden="true">${ESSEN[n]}</svg>`;
+const NAMEN_ESSEN = { eis: 'Eis', brot: 'Brot', fisch: 'Fisch', kaese: 'Käse', apfel: 'Apfel', banane: 'Banane', ei: 'Ei', moehre: 'Möhre' };
+const rakete = feuer => `<svg viewBox="0 0 300 420" aria-hidden="true">${feuer ? '<path d="M116 352h68q10 34-34 68-44-34-34-68Z" fill="#ffd23f"/><path d="M132 352h36q4 22-18 44-22-22-18-44Z" fill="#fff6e0"/>' : ''}
+<path d="M86 250 30 330v52l66-34ZM214 250l56 80v52l-66-34Z" fill="#f2543d"/><path d="m214 250 56 80v52l-66-34Z" fill="#b93325"/>
+<path d="M150 14c54 44 76 116 76 196 0 56-12 104-28 144h-96C86 314 74 266 74 210c0-80 22-152 76-196Z" fill="#fff6e0"/><path d="M150 14c54 44 76 116 76 196 0 56-12 104-28 144h-40c30-90 34-240-8-340Z" fill="#ecd9ab"/>
+<path d="M150 14c24 20 42 46 54 76H96c12-30 30-56 54-76Z" fill="#f2543d"/><path d="M150 14c24 20 42 46 54 76h-32c-4-30-12-56-22-76Z" fill="#b93325"/>
+<circle cx="150" cy="150" r="38" fill="#ffd23f"/><circle cx="150" cy="150" r="29" fill="#bfe6ea"/><path d="M128 168a29 29 0 0 0 44 0q-22-18-44 0Z" fill="#7cc4cf"/>
+<path d="M92 226h116v62H92Z" fill="#0b3f4c"/><path d="M84 214h132l10 24q-12 14-24 0-12 14-26 0-13 14-26 0-13 14-26 0-12 14-26 0-12 14-24 0Z" fill="#f2543d"/><path d="M100 214h22l-6 24q-10 12-20 2ZM139 214h22l3 24q-14 14-28 0ZM178 214h22l6 25q-12 12-20-1Z" fill="#fff"/>
+<rect x="84" y="286" width="132" height="12" rx="6" fill="#c98f0a"/><path d="M110 354h80l6 14h-92Z" fill="#4a5f66"/></svg>`;
+
+/* Himmel */
+{ let r = 7; const z = () => (r = (r * 16807) % 2147483647) / 2147483647; z();
+  $('#himmel').innerHTML = `<rect width="1000" height="1000" fill="#0b3f4c"/><path d="M0 330q240-150 520-60t480-90v820H0Z" fill="#0d4a58"/>${mal(90, () => `<circle cx="${z() * 1000 | 0}" cy="${z() * 900 | 0}" r="${(1 + z() * 2.6).toFixed(1)}" fill="#fff6e0" opacity="${(.35 + z() * .6).toFixed(2)}"/>`)}<circle cx="790" cy="230" r="92" fill="#ff9fb8"/><path d="M790 138a92 92 0 0 1 0 184 120 120 0 0 0 0-184Z" fill="#d9708d"/><ellipse cx="790" cy="236" rx="150" ry="26" fill="none" stroke="#ffd23f" stroke-width="12" transform="rotate(-14 790 236)"/><path d="M698 232a92 92 0 0 1 184-8q-90 34-184 8Z" fill="#ff9fb8"/><circle cx="200" cy="170" r="42" fill="#7be08a"/><circle cx="186" cy="160" r="9" fill="#35a35a"/><circle cx="212" cy="184" r="6" fill="#35a35a"/><path d="M0 860q260-90 520-30t480-20v190H0Z" fill="#ffb52e"/><path d="M0 910q300-60 560-10t440-10v110H0Z" fill="#e8920f"/><ellipse cx="180" cy="892" rx="60" ry="14" fill="#e8920f"/><ellipse cx="820" cy="868" rx="74" ry="15" fill="#e8920f"/>`; }
+
+/* ---------- Ton ---------- */
+let ac;
+const tonAn = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {} };
+function ton(f1, f2, dauer, art = 'sine', laut = .18, ab = 0, zittern = 0) {
+  if (!S.ton || !ac) return;
+  const t = ac.currentTime + ab, o = ac.createOscillator(), g = ac.createGain();
+  o.type = art; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dauer);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(laut, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + dauer);
+  if (zittern) { const l = ac.createOscillator(), lg = ac.createGain(); l.frequency.value = zittern; lg.gain.value = f1 * .45; l.connect(lg).connect(o.frequency); l.start(t); l.stop(t + dauer); }
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dauer + .02);
+}
+/* Explosionsgeräusch: gefiltertes Rauschen */
+let rauschPuffer = null;
+function rauschen(dauer, f1, f2, laut) {
+  if (!S.ton || !ac) return; const t = ac.currentTime;
+  if (!rauschPuffer) { rauschPuffer = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = rauschPuffer.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const q = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); q.buffer = rauschPuffer; f.type = 'lowpass'; f.frequency.setValueAtTime(f1, t); f.frequency.exponentialRampToValueAtTime(f2, t + dauer);
+  g.gain.setValueAtTime(laut, t); g.gain.exponentialRampToValueAtTime(.0001, t + dauer); q.connect(f).connect(g).connect(ac.destination); q.start(t); q.stop(t + dauer);
+}
+const geraeusch = (n, z) => { const id = n + (1 + Math.floor(Math.random() * z)); if (!ac || !daten(id)) return false; abspielen(id, .9 + Math.random() * .25, .8).then(k => { if (k) { k.g.connect(ac.destination); k.q.start(); } }); return true; };
+const FX = {
+  plopp: () => ton(260, 620, .12), weg: () => ton(500, 200, .12),
+  super: () => [523, 659, 784, 1047].forEach((f, i) => ton(f, f, .2, 'triangle', .16, i * .09)),
+  ruelps: () => geraeusch('x-ruelps', 3) || ton(120, 62, .75, 'sawtooth', .2, 0, 27), pups: () => geraeusch('x-pups', 4) || (ton(95, 170, .22, 'square', .1, 0, 42), ton(150, 60, .5, 'square', .1, .2, 34)), lila: () => ton(300, 900, .5, 'triangle', .14, 0, 9),
+  start: () => { ton(50, 260, 3.6, 'sawtooth', .16, .3, 31); },
+  schuss: () => ton(180, 720, .22, 'triangle', .16), platsch: () => { ton(420, 90, .2, 'square', .08); ton(180, 60, .25, 'sine', .2, .03); }, mampf: () => [0, .2, .4, .6].forEach(t => ton(170, 90, .11, 'square', .08, t)),
+  schnalz: () => ton(900, 220, .13, 'triangle', .16), treffer: () => { ton(660, 660, .1, 'triangle', .15); ton(990, 990, .16, 'triangle', .15, .1); }, stern: () => { ton(988, 988, .07, 'triangle', .1); ton(1319, 1319, .14, 'triangle', .1, .07); }, bums: () => ton(130, 45, .3, 'sawtooth', .18), prall: () => { ton(1400, 500, .25, 'triangle', .13); ton(1900, 900, .18, 'sine', .08, .04); }, tick: () => ton(700, 300, .05, 'square', .05),
+  laser: () => { ton(1500, 190, .16, 'sawtooth', .055); ton(900, 120, .14, 'square', .03); }, wumm: () => { rauschen(.9, 900, 60, .38); ton(110, 34, .7, 'sine', .3); }
+};
+/* ---------- Stimme ---------- */
+let stimme = null, letzte = null, spricht = null, audio = null, sprichNr = 0;
+const sucheStimme = () => { try { const v = speechSynthesis.getVoices().filter(v => /^de/i.test(v.lang)); stimme = v.find(x => /^de.DE/i.test(x.lang) && x.localService) || v[0] || null; } catch (e) {} };
+if ('speechSynthesis' in window) { sucheStimme(); speechSynthesis.addEventListener?.('voiceschanged', () => { sucheStimme(); zeigeText(); }); }
+/* eingebaute Heliumstimmen (stimmen.js), Mitlesen der Lautstärke für die Lippen */
+const RATE = [.97, 1.03, 1.05, .98, 1, 1.04, .95, 1.01, 1.06, .96, 1.04, 1.02]; /* nur leicht, sonst lispeln die Zischlaute */
+let quelle = null, stimmG = null, hoerer = null, pegelD = null, musikG = null; const klang = new Map();
+const kanal = () => { if (stimmG || !ac) return; stimmG = ac.createGain(); stimmG.gain.value = 1.15; hoerer = ac.createAnalyser(); hoerer.fftSize = 512; pegelD = new Float32Array(512); stimmG.connect(hoerer).connect(ac.destination); };
+W.pegel = () => { if (!quelle || !hoerer) return null; hoerer.getFloatTimeDomainData(pegelD); let q = 0; for (const v of pegelD) q += v * v; return Math.sqrt(q / 512); };
+const daten = id => window.STIMMEN_DATEN?.[id];
+const puffer = async id => { if (!klang.has(id)) { const b = Uint8Array.from(atob(daten(id)), c => c.charCodeAt(0)); klang.set(id, ac.decodeAudioData(b.buffer)); } return klang.get(id); };
+/* Geräusch oder Spruch abspielen */
+const abspielen = async (id, rate = 1, laut = 1) => { if (!S.ton || !ac || !daten(id)) return null; kanal(); const p = await puffer(id), q = ac.createBufferSource(), g = ac.createGain(); q.buffer = p; q.playbackRate.value = rate; g.gain.value = laut; q.connect(g); return { q, g, d: p.duration / rate }; };
+/* ---------- Musik aus der Mucke-Küche ---------- */
+const MUSIK = { titel: ['musik/titelsong.mp3', .34], imbiss: ['musik/imbissmusik.mp3', .2], flug: ['musik/flugmusik.mp3', .26], tanz: ['musik/wackeltanz.mp3', .5] };
+let laeuft = null, wunsch = null; const stuecke = new Map();
+const holMusik = n => { if (!stuecke.has(n)) stuecke.set(n, fetch(MUSIK[n][0]).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => ac.decodeAudioData(b)).catch(() => null)); return stuecke.get(n); };
+let platte = null;
+/* Ersatz über ein Audio-Element, wenn die Datei nicht als Puffer geladen werden kann */
+const platteAus = () => { if (platte) { clearInterval(platte.t); platte.pause(); platte = null; } };
+const platteAn = n => { platteAus(); const a = new Audio(MUSIK[n][0]); a.n = n; a.loop = true; a.volume = MUSIK[n][1]; a.play().catch(() => {}); a.t = setInterval(() => { const z = MUSIK[n][1] * (quelle ? .3 : 1); a.volume += (z - a.volume) * .4; }, 120); platte = a; };
+async function musik(n) {
+  wunsch = n; if (platte && (platte.n !== n || !S.musik || !S.ton)) platteAus(); if (!ac || !S.musik || !S.ton) { if (laeuft) { try { laeuft.q.stop(); } catch (e) {} laeuft = null; } return; }
+  if (laeuft?.n === n) return; const p = n && await holMusik(n); if (wunsch !== n || laeuft?.n === n) return;
+  const t = ac.currentTime; if (laeuft) { const a = laeuft; a.g.gain.cancelScheduledValues(t); a.g.gain.setValueAtTime(a.g.gain.value, t); a.g.gain.linearRampToValueAtTime(0, t + .7); a.q.stop(t + .75); laeuft = null; }
+  if (!p) { if (n && !platte) platteAn(n); return; } if (!musikG) { musikG = ac.createGain(); musikG.connect(ac.destination); }
+  const q = ac.createBufferSource(), g = ac.createGain(); q.buffer = p; q.loop = true; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(MUSIK[n][1], t + 1); q.connect(g).connect(musikG); q.start(); laeuft = { n, q, g };
+  for (const k of [...stuecke.keys()]) if (k !== n && stuecke.size > 2) { stuecke.delete(k); break; }
+}
+/* Musik leiser, solange jemand spricht */
+const ducken = an => { if (musikG) musikG.gain.setTargetAtTime(an ? .3 : 1, ac.currentTime, an ? .06 : .35); };
+const still = () => { sprichNr++; if (quelle) { try { quelle.stop(); } catch (e) {} quelle = null; } ducken(false); try { speechSynthesis.cancel(); } catch (e) {} if (audio) { audio.pause(); audio = null; } };
+const zeigeText = () => { const m = $('#mit'); if (m) m.textContent = (S.text || !stimme && !daten((spricht || letzte)?.id)) && (spricht || letzte) ? (spricht || letzte).t : ''; };
+/* z = {id, t, w}: Kennung, Text, wer spricht (-1 = Koch, sonst Monsternummer) */
+function sag(z, merken = true) {
+  still(); const nr = sprichNr;
+  if (merken) letzte = z;
+  spricht = z; zeigeText();
+  const max = 900 + z.t.length * 85;
+  return new Promise(ok => {
+    let aus = false; const ende = () => { if (!aus) { aus = true; if (nr === sprichNr && letzte) { spricht = null; zeigeText(); } ok(nr === sprichNr); } };
+    setTimeout(ende, S.ton && (stimme || daten(z.id) || STIMMEN.includes(z.id)) ? max + 1500 : Math.min(max, 1600));
+    if (!S.ton) return;
+    if (STIMMEN.includes(z.id)) { audio = new Audio(`stimmen/${z.id}.mp3`); audio.onended = ende; audio.play().catch(ende); return; }
+    if (daten(z.id) && ac) { abspielen(z.id, z.w < 0 ? 1 : RATE[z.w % 12] || 1).then(k => { if (!k || nr !== sprichNr) return ende(); quelle = k.q; k.g.connect(stimmG); ducken(true); k.q.onended = () => { if (quelle === k.q) { quelle = null; ducken(false); } ende(); }; k.q.start(); }).catch(ende); return; }
+    if (!stimme) return;
+    const u = new SpeechSynthesisUtterance(z.t); u.voice = stimme; u.lang = stimme.lang;
+    u.pitch = z.w < 0 ? .75 : [1.7, 1.25, 1.95, 1.45][z.w % 4]; u.rate = z.w < 0 ? .95 : .9;
+    u.onend = ende; u.onerror = ende; window.__u = u; speechSynthesis.speak(u);
+  });
+}
+
+/* ---------- Aufgaben: feste Vorräte je Station und Stufe ---------- */
+const POOL = {
+  tank: [[1, 2, 3], [2, 3, 4, 5], [2, 3], [4, 5, 6], [7, 8, 9, 10], [[3, 7], [4, 9], [2, 6], [5, 8]], [12, 13, 16, 24]],
+  sitz: [['gross', 'klein'], [1, 2, 3, 4], [[5, 3], [4, 1], [5, 1], [4, 2]], [[2, 1], [3, 2], [2, 2], [4, 1]], [[5, 3], [4, 3], [6, 2], [5, 4]], [[7, 2], [9, 4], [8, 3], [6, 5]], [[8, 5], [9, 4], [7, 6], [6, 8]]],
+  koffer: [
+    [['rot', 'blau', 'gelb'], ['blau', 'rot', 'gruen'], ['gelb', 'gruen', 'blau'], ['gruen', 'gelb', 'rot']],
+    [['stern', 'kreis', 'viereck'], ['herz', 'dreieck', 'mond'], ['mond', 'stern', 'viereck'], ['kreis', 'dreieck', 'stern'], ['viereck', 'herz', 'kreis'], ['dreieck', 'mond', 'herz']],
+    [['Mia', 'M', 'S', 'O'], ['Otto', 'O', 'A', 'L'], ['Susi', 'S', 'M', 'I'], ['Anna', 'A', 'O', 'M'], ['Lulu', 'L', 'A', 'S']],
+    [['Rudi', 'R', 'T', 'E'], ['Tina', 'T', 'F', 'K'], ['Fips', 'F', 'R', 'I'], ['Karlo', 'K', 'E', 'L'], ['Emil', 'E', 'T', 'R']],
+    [['Bobo', 'B', 'P', 'D'], ['Nina', 'N', 'M', 'W'], ['Dodo', 'D', 'B', 'T'], ['Wuschel', 'W', 'F', 'M'], ['Gigi', 'G', 'K', 'D']],
+    [['Momo', 'MO', 'MA', 'MI'], ['Lisa', 'LI', 'LA', 'LO'], ['Ruben', 'RU', 'RO', 'RA'], ['Toni', 'TO', 'TU', 'TA'], ['Kasimir', 'KA', 'KO', 'KI']],
+    [['Mona', 'MONA', 'MINA', 'MARA'], ['Tim', 'TIM', 'TOM', 'TAM'], ['Lara', 'LARA', 'LORA', 'LENA'], ['Rolf', 'ROLF', 'RALF', 'ROLL']]],
+  dose: [
+    [['den Apfel', 'APFEL', 'NUDELN'], ['die Banane', 'BANANE', 'FISCH'], ['das Eis', 'EIS', 'MÖHRE'], ['das Ei', 'EI', 'BROT'], ['den Fisch', 'FISCH', 'TOMATE'], ['das Brot', 'BROT', 'MELONE']],
+    [['das große Eis', 'EIS+', 'EIS-'], ['die kleine Möhre', 'MÖHRE-', 'MÖHRE+'], ['den großen Fisch', 'FISCH+', 'FISCH-'], ['den kleinen Keks', 'KEKS-', 'KEKS+'], ['die Tomate', 'TOMATE', 'BANANE', 'MILCH'], ['die Möhre', 'MÖHRE', 'BIRNE', 'KÄSE']],
+    [['das Eis', 'EIS', 'BROT', 'SALAT'], ['den Käse', 'KÄSE', 'MILCH', 'WURST'], ['die Nudeln', 'NUDELN', 'EI', 'SAFT'], ['den Fisch', 'FISCH', 'APFEL', 'MÖHRE']],
+    [['den Saft', 'SAFT', 'SALAT', 'SUPPE'], ['die Birne', 'BIRNE', 'BROT', 'BANANE'], ['den Kuchen', 'KUCHEN', 'KÄSE', 'KEKS'], ['die Melone', 'MELONE', 'MILCH', 'MÖHRE']],
+    [['den Reis', 'REIS', 'EIS', 'EI'], ['die Torte', 'TORTE', 'TOMATE', 'BROT'], ['den Keks', 'KEKS', 'KÄSE', 'KUCHEN'], ['die Milch', 'MILCH', 'FISCH', 'MELONE']],
+    [['Gib mir ein Ei.', 'ei', 'brot', 'fisch'], ['Ich will den Käse.', 'kaese', 'eis', 'apfel'], ['Ich mag Fisch.', 'fisch', 'banane', 'ei'], ['Hol mir ein Brot.', 'brot', 'moehre', 'eis']],
+    [['Ich mag kein Eis. Gib mir Brot.', 'brot', 'eis', 'ei'], ['Der Fisch stinkt! Ich nehme lieber Käse.', 'kaese', 'fisch', 'apfel'], ['Es ist gelb und krumm.', 'banane', 'kaese', 'moehre'], ['Es ist rot und rund und wächst am Baum.', 'apfel', 'moehre', 'eis']]],
+  /* Wort, fehlende Stellen (null = alle), zusätzliche falsche Buchstaben */
+  schild: [
+    [['#stern', '#herz', '#kreis'], ['#herz', '#mond', '#viereck'], ['#mond', '#dreieck', '#stern'], ['#kreis', '#stern', '#dreieck'], ['#viereck', '#kreis', '#herz'], ['#dreieck', '#viereck', '#mond']],
+    [['A', 'O', 'M'], ['O', 'A', 'I'], ['E', 'U', 'S'], ['I', 'O', 'M'], ['U', 'A', 'L']],
+    [['Fisch', [0], 'SM'], ['Salat', [0], 'LT'], ['Milch', [0], 'NO'], ['Apfel', [0], 'EU']],
+    [['Torte', [1], 'AI'], ['Wurst', [1], 'AE'], ['Birne', [1], 'UO'], ['Tomate', [1], 'IE']],
+    [['Eis', null, ''], ['Hut', null, ''], ['Rot', null, ''], ['Tor', null, '']],
+    [['Keks', null, 'A'], ['Saft', null, 'OE'], ['Brot', null, 'UD'], ['Reis', null, 'A']],
+    [['Rakete', null, 'IL'], ['Tomate', null, 'U'], ['Banane', null, 'O'], ['Monster', null, 'A']]]
+};
+const ZWORT = ['null', 'eine', 'zwei', 'drei', 'vier', 'fünf'], FARBE = { rot: 'Rot', blau: 'Blau', gelb: 'Gelb', gruen: 'Grün' };
+/* [vierter Fall, erster Fall] */
+const FORMEN = { stern: ['den Stern', 'der Stern'], herz: ['das Herz', 'das Herz'], mond: ['den Mond', 'der Mond'], kreis: ['den Kreis', 'der Kreis'], viereck: ['das Viereck', 'das Viereck'], dreieck: ['das Dreieck', 'das Dreieck'] };
+const zeichen = o => W.ZEICHEN?.[o] ? `<svg viewBox="-6 -6 112 112" aria-hidden="true"><path d="${W.ZEICHEN[o][0]}" fill="${W.ZEICHEN[o][1]}" stroke="#17303a" stroke-width="6" stroke-linejoin="round"/></svg>` : o;
+const KF = ['#ff9fb8', '#7bcfe0', '#a5d94c', '#ffc23a'];
+const punkte = n => n <= 10 ? `<div class="punkte">${mal(n, () => '<i></i>')}</div>` : '';
+const wahl = (typ, richtig, falsch, bild) => ({ art: 'wahl', opt: mische([richtig, ...falsch]).map((o, i) => ({ ok: o === richtig, wert: o, h: `<button class="karte ${typ}" style="--k:${String(o)[0] === '#' ? '#d9ccb0' : KF[i % 4]}${typ === 'koffer' && String(o).length > 2 ? ';--g:clamp(22px,6vmin,38px)' : ''}">${bild(o)}</button>` })) });
+
+/* Vorstufen ab 3 Jahren: alles gesprochen, nichts zu lesen. frueh = 1 oder 2 */
+function baueKlein(st, frueh, x) {
+  const A = { st, stufe: frueh - 2, frueh, key: st + frueh + 'k' + JSON.stringify(x), w: -1, szene: '' }, z = (id, t) => ({ id, t, w: A.w });
+  if (st === 'tank') {
+    A.art = 'tank'; A.da = 0; A.ziel = x; A.z = frueh === 1 ? z('klein-tank-' + x, `Wirf ${ZWORT[x]} ${x === 1 ? 'Kugel' : 'Kugeln'} in den Tank!`) : z('mittel-tank-' + x, `Der Tank will ${ZWORT[x]} Kugeln! Zähl mit! Dann drück den gelben Knopf.`);
+    A.echo = z('ja-kugeln-' + x, x === 1 ? 'Ja! Das ist eine Kugel!' : `Ja! Das sind ${ZWORT[x]} Kugeln!`);
+    A.szene = `<div class="ding"><div class="schild">${x}${punkte(x)}</div><button class="tank" id="tank" aria-label="Eine Kugel wieder rausnehmen"></button></div>`; return A;
+  }
+  if (st === 'sitz') {
+    if (frueh === 1) { A.groesse = true; A.z = z('klein-sitz-' + x, `Schieß auf den ${x === 'gross' ? 'großen' : 'kleinen'} Brocken!`); A.echo = z('ja-' + x, `Ja! Der ist ${x === 'gross' ? 'groß' : 'klein'}!`); Object.assign(A, wahl('zahl', x, [x === 'gross' ? 'klein' : 'gross'], o => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${o === 'gross' ? 46 : 18}" fill="#8a7a6a" stroke="#17303a" stroke-width="5"/></svg>`)); }
+    else { const n = ['', 'Eins', 'Zwei', 'Drei', 'Vier'][x]; A.z = z('klein-zahl-' + x, `Wo ist die ${n}? Schieß auf die ${n}!`); A.echo = z('ja-zahl-' + x, `Ja! Das ist die ${n}!`); Object.assign(A, wahl('zahl', x, mische([1, 2, 3, 4].filter(q => q !== x)).slice(0, 2), o => o + punkte(o))); A.opt.sort((p, q) => p.wert - q.wert); }
+    A.szene = ''; return A;
+  }
+  if (st === 'koffer') {
+    A.w = [3, 1, 2, 5, 7, 0][x[0].length % 6]; const f = FARBE[x[0]], g = FORMEN[x[0]];
+    A.z = f ? z('klein-' + x[0], `Wo ist ${f}? Wirf die Torte auf ${f}!`) : z('klein-' + x[0], `Wo ist ${g[1]}? Wirf die Torte auf ${g[0]}!`); A.echo = z('ja-' + x[0], `Ja! Das ist ${f || g[1]}!`);
+    Object.assign(A, wahl('koffer', '#' + x[0], x.slice(1).map(o => '#' + o), o => `<b><span class="zei">${zeichen(o)}</span></b>`)); return A;
+  }
+  if (st === 'dose') {
+    A.w = (x[1].length * 3 + x[2].length) % 12; if (A.w === 4) A.w = 6; const m = /[+-]$/.test(x[1]), k = W.schluessel ? W.schluessel(x[1]).replace('+', '-gross').replace(/-$/, '-klein') : x[1].toLowerCase();
+    A.z = z(m ? 'klein-dose-' + k : 'dose-' + x[1].toLowerCase(), m ? `Hunger! Ich will ${x[0]}!` : `Hunger! Gib mir ${x[0]}!`); if (m) A.echo = z(/\+$/.test(x[1]) ? 'ja-gross-essen' : 'ja-klein-essen', /\+$/.test(x[1]) ? 'Mampf! Das war groß!' : 'Mampf! Das war klein!');
+    Object.assign(A, wahl('teller', x[1], x.slice(2), o => { const n = W.schluessel(o.replace(/[+-]$/, '')); return `<span style="display:block;transform:scale(${/-$/.test(o) ? .5 : 1})">${ESSEN[n] ? essen(n) : o.replace(/[+-]$/, '')}</span>`; })); return A;
+  }
+  A.art = 'schild'; A.wort = [x[0]]; A.leer = [0]; A.steine = mische(x); const f = FORMEN[x[0].slice(1)], n = f ? x[0].slice(1) : x[0].toLowerCase();
+  A.z = f ? z('fang-' + n, `Tipp auf ${f[0]}! Ich fang ihn mit der Zunge!`.replace('fang ihn', f[0].startsWith('das') ? 'fang es' : 'fang ihn')) : z('fang-' + n, `Da fehlt das ${x[0]}! Tipp auf das ${x[0]}!`);
+  A.echo = f ? z('ja-' + n, `Ja! Das ist ${f[1]}!`) : z('ja-buchstabe-' + n, `Ja! Das ist das ${x[0]}!`);
+  A.szene = '<div class="ding"><div class="wort" id="wort"></div></div>'; return A;
+}
+/* Baut aus einem Vorrats-Eintrag eine spielbare Aufgabe */
+function baue(st, stufe, x) {
+  if (stufe < 3) return baueKlein(st, stufe, x);
+  stufe -= 2; /* ab hier zählt 1 als erste Lese- und Rechenstufe */
+  const A = { st, stufe, key: st + stufe + JSON.stringify(x), w: -1 };
+  const z = (id, t) => ({ id, t, w: A.w });
+  if (st === 'tank') {
+    A.art = 'tank'; A.da = Array.isArray(x) ? x[0] : 0; A.ziel = Array.isArray(x) ? x[1] : x; A.zehner = stufe === 5;
+    A.z = stufe === 4 ? z(`tank-${A.da}-${A.ziel}`, `Es sind schon ${A.da} drin. Mach, dass es ${A.ziel} sind!`) : stufe === 5 ? z('tank-' + x, `Die Rakete hat Riesendurst! Sie will ${x} Kugeln!`) : z('tank-' + x, `Wirf ${x} Schleimkugeln in den Tank! Dann drück den gelben Knopf.`);
+    A.szene = `<div class="ding"><div class="schild">${A.ziel}</div><button class="tank" id="tank" aria-label="Eine Kugel wieder rausnehmen"></button></div>`;
+    return A;
+  }
+  if (st === 'sitz') {
+    const [a, b] = x, sitz = (i, voll) => `<div class="platz">${voll ? monster(i + 5) : ''}</div>`;
+    let r, bus, drau = '';
+    if (stufe === 1) { r = a - b; bus = mal(a, i => sitz(i, i < b)); A.z = z(`sitz-frei-${a}-${b}`, 'Alle anschnallen! Wie viele Monster passen noch rein?'); }
+    else {
+      const minus = stufe === 4; r = minus ? a - b : a + b;
+      bus = stufe === 2 ? mal(a, i => sitz(i, true)) : `<div class="platz zu"></div><div class="busnr">${a}</div><div class="platz zu"></div>`;
+      drau = `<div class="draussen ${minus ? 'raus' : 'rein'}">${mal(b, i => monster(i + 1))}</div>`;
+      A.z = z(`sitz-${a}-${minus ? 'minus' : 'plus'}-${b}`, minus ? `${a} Monster waren drin. ${b} müssen Pipi. Wie viele bleiben? Lass dir Zeit!` : `${a} Monster sitzen drin. ${b === 1 ? 'Eins will' : b + ' wollen'} noch mit. Wie viele sind es dann?`);
+    }
+    const f = mische([r - 2, r - 1, r + 1, r + 2, r + 3].filter(n => n > 0)).slice(0, 2);
+    Object.assign(A, wahl('zahl', r, f, o => o + punkte(o)));
+    A.opt.sort((p, q) => p.wert - q.wert);
+    A.szene = `<div class="ding"><div class="bus">${bus}</div>${drau}${stufe > 1 ? `<div class="schild gleich">${a} ${stufe === 4 ? '−' : '+'} ${b} = ?</div>` : ''}</div>`;
+    return A;
+  }
+  if (st === 'koffer') {
+    A.w = x[0].charCodeAt(0) % 12; if (A.w === 4) A.w = 5;
+    A.z = z('koffer-' + x[0].toLowerCase(), `Ich heiße ${x[0]}! ${x[0]}! ${stufe < 4 ? 'Mit welchem Buchstaben fange ich an?' : stufe === 4 ? 'Wie fängt mein Name an?' : 'Wo steht mein Name?'} Wirf die Torte drauf!`);
+    Object.assign(A, wahl('koffer', x[1], x.slice(2), o => `<b><span>${o}</span></b>`));
+    A.name = x[0].toUpperCase(); A.szene = ''; A.zeig = `<div class="ding"><div class="schild">${x[0].toUpperCase()}</div></div>`;
+    return A;
+  }
+  if (st === 'dose') {
+    A.w = (x[1].length * 3 + x[2].length) % 12; if (A.w === 4) A.w = 6;
+    if (stufe < 4) {
+      A.z = stufe === 1 || !W.ok ? z('dose-' + x[1].toLowerCase(), `Hunger! Gib mir ${x[0]}!`) : z('dose-schild', 'Hunger! Lies mein Schild! Das will ich haben!');
+      if (stufe > 1) A.wortschild = x[1];
+      Object.assign(A, wahl('dose', x[1], x.slice(2), o => `<span>${o}</span>`)); A.szene = '';
+    } else {
+      A.z = z('dose-zettel', 'Mmpf! Ich hab den Mund voll. Lies meinen Zettel!');
+      Object.assign(A, wahl('teller', x[1], x.slice(2), essen)); A.zettel = x[0]; A.szene = `<div class="ding"><div class="zettel">${x[0]}</div></div>`;
+    }
+    return A;
+  }
+  const wort = x[0].toUpperCase();
+  A.art = 'schild'; A.name = x[0]; A.wort = [...wort]; A.leer = x[1] || A.wort.map((_, i) => i);
+  A.steine = mische([...A.leer.map(i => A.wort[i]), ...x[2]]);
+  if (A.leer.length > 2 && A.steine.join('').startsWith(wort)) A.steine.reverse();
+  A.z = z(`schild-${x[0].toLowerCase()}${x[1] ? '-luecke' : ''}`, x[1] ? `Oh nein, ein Buchstabe ist abgefallen! Da soll ${x[0]} stehen.` : `Alle Buchstaben sind abgefallen! Bau das Wort: ${x[0]}.`);
+  A.szene = `<div class="ding"><div class="wort ${wort.length > 5 ? 'lang' : ''}" id="wort"></div></div>`;
+  return A;
+}
+let zuletzt = [];
+function hol(st, stufe) {
+  const alle = POOL[st][stufe - 1], p = !W.ok && st === 'dose' && stufe < 3 ? alle.filter(x => x.slice(1).every(o => ESSEN[W.schluessel(o.replace(/[+-]$/, ''))])) : alle, frei = p.filter(x => !zuletzt.some(z => z.startsWith(st) && z.endsWith(JSON.stringify(x))));
+  const A = baue(st, stufe, zufall(frei.length ? frei : p.filter(x => !((zuletzt.at(-1) || '').endsWith(JSON.stringify(x)))))); zuletzt = [...zuletzt, A.key].slice(-9); return A;
+}
+
+/* ---------- Sprüche ---------- */
+/* s = Stimmung beim Einsprechen: amused, angry, disgusted, drunk, neutral, sleepy, surprised, whisper */
+const liste = (n, st, a) => a.map((t, i) => ({ id: n + '-' + (i + 1), t, s: st }));
+const SPRUCH = {
+  gut: liste('gut', 'amused', ['Jawoll! Du bist der Knaller!', 'Hihi, genau richtig!', 'Boah, bist du gut!', 'Zack! Das sitzt!', 'Mega! Weiter geht’s!', 'Schleimtastisch!', 'Potzblitz und Pommes! Richtig!', 'Ich krieg Gänsehaut! Dabei hab ich Fell!', 'Du bist ja schlauer als mein linker Fuß!', 'Hurra! Ich tanz gleich los!', 'Oberaffengeil! Äh, monstergeil!', 'Richtig! Gib mir fünf! Oder drei, mehr Finger hab ich nicht!']),
+  ruelps: liste('ruelps', 'drunk', ['Bööörps! Tschuldigung! Nochmal!', 'Uuups, das war mein Bauch! Probier nochmal!', 'Bööörps! Da war noch Suppe drin! Nochmal!', 'Hicks! Jetzt hab ich Schluckauf! Nochmal!']),
+  lila: liste('lila', 'surprised', ['Huch! Jetzt bin ich lila! Mach nochmal!', 'Das kitzelt! Versuch’s nochmal!', 'Hilfe, ich seh aus wie eine Pflaume! Nochmal!', 'Oh nein, ich werd zur Aubergine! Nochmal!']),
+  pups: liste('pups', 'amused', ['Oh oh! Der Pups war stärker als ich! Nochmal!', 'Pffft! Hihi! Das war ich nicht! Nochmal!', 'Achtung, Raketenantrieb! Nochmal!', 'Das war der Stuhl! Welcher Stuhl? Nochmal!']),
+  hilf: liste('hilf', 'neutral', ['Komm, wir machen das zusammen!', 'Ich helf dir! Guck mal hier!', 'Psst, ich verrat dir was! Guck da!'])
+};
+const RUF = {
+  daneben: liste('daneben', 'surprised', ['Aua! Mein Zeh!', 'Daneben! Das war der Kaktus!', 'Hui, die fliegt bis zum Mond!', 'Hey! Ich bin doch nicht der Tank!']),
+  torte: liste('torte', 'amused', ['Mmmh! Sahne!', 'Platsch! Lecker!', 'Direkt auf die Nase!', 'Mehr davon!', 'Ich seh nix mehr! Schmeckt aber!']),
+  volltreffer: liste('volltreffer', 'amused', ['Bumm! Volltreffer!', 'Zack, weg ist er!', 'Kabumm! Nochmal!']),
+  kitzel: liste('kitzel', 'amused', ['Hihihi! Das kitzelt!', 'Hey! Nicht am Bauch!', 'Hahaha! Hör auf! Nein, mach weiter!', 'Finger weg von meinem Fell!', 'Wer war das? Du? Hihi!', 'Vorsicht, ich bin frisch gekämmt!', 'Noch einmal, dann pups ich!', 'Hoppla! Ich bin kein Knopf!']),
+  witz: liste('witz', 'amused', ['Was ist orange und läuft durch den Wald? Eine Wanderine!', 'Was ist gelb und kann schießen? Eine Banone!', 'Was liegt am Strand und spricht undeutlich? Eine Nuschel!', 'Was ist weiß und steht hinter dem Baum? Scheue Milch!', 'Was sitzt auf dem Baum und winkt? Ein Huhu!', 'Was ist grün und klopft an die Tür? Ein Klopfsalat!', 'Was macht ein Clown im Büro? Faxen!', 'Was ist rot und sitzt auf dem Klo? Eine Klomate!', 'Wie heißt ein Bumerang, der nicht zurückkommt? Stock!', 'Was ist braun und fährt den Berg runter? Ein Snowbrot!']),
+  quatsch: liste('quatsch', 'neutral', ['Ich hab heute schon geduscht! In Ketchup!', 'Meine linke Socke ist weg. Ich glaub, ich hab sie gegessen.', 'Psst! Hast du auch gerade die Nudel zwinkern sehen?', 'Mein Po ist eingeschlafen. Hört ihr ihn schnarchen?', 'Ich kann mit den Ohren wackeln! Ach nee, ich hab ja gar keine!', 'Wenn ich groß bin, werd ich Kühlschrank!', 'Eins, zwei, fünf, Käse! Ich kann zählen!', 'Wer hat in meine Gummistiefel Pudding gefüllt? Ach ja, ich!', 'Mir ist langweilig. Ich ess jetzt den Tisch.', 'Guckt mal, ich bin ein Baum! Raschel, raschel!', 'Mein Bauch hat gesprochen. Er sagt: Pommes!', 'Hat jemand mein Auge gesehen? Ach, da ist es ja!']),
+  muede: liste('muede', 'sleepy', ['Uaaah! Ich mach nur kurz die Augen zu!', 'Gääähn! Weckt mich, wenn es Pizza gibt!'])
+};
+const PARTY = { id: 'party', t: 'Paaarty! Alle Monster auf die Tanzfläche!', s: 'amused' };
+/* Nach einem Fehlgriff sagt das Monster, was es war: so lernt das Kind das Wort dazu */
+const IST = { EIS: 'Eis', BROT: 'Brot', SALAT: 'Salat', KÄSE: 'Käse', MILCH: 'Milch', WURST: 'eine Wurst', NUDELN: 'Nudeln', EI: 'ein Ei', SAFT: 'Saft', FISCH: 'ein Fisch', APFEL: 'ein Apfel', MÖHRE: 'eine Möhre', SUPPE: 'Suppe', BIRNE: 'eine Birne', BANANE: 'eine Banane', KUCHEN: 'Kuchen', KEKS: 'ein Keks', MELONE: 'eine Melone', REIS: 'Reis', TORTE: 'Torte', TOMATE: 'eine Tomate' };
+const istZ = w => { if (w[0] === '#') { const n = w.slice(1); return { id: 'war-' + n, t: `Das war ${FARBE[n] || FORMEN[n][1]}! Nochmal!` }; } if (/[+-]$/.test(w)) { const g = w.endsWith('+'); return { id: g ? 'war-gross' : 'war-klein', t: g ? 'Uff! Das war das Große! Nochmal!' : 'Das war das Kleine! Nochmal!' }; } const k = { kaese: 'KÄSE', moehre: 'MÖHRE' }[w] || String(w).toUpperCase(); return { id: 'ist-' + k.toLowerCase(), s: 'disgusted', t: `Bäh! Das ${k === 'NUDELN' ? 'waren' : 'war'} ${IST[k]}! Nochmal!` }; };
+const ANSAGE = {
+  tank: { id: 'start-tank', t: 'Aaah, verschlafen! Der Tank ist leer! Zieh die Schleuder nach unten und lass los!' },
+  sitz: { id: 'start-sitz', t: 'Juhu, wir fliegen! Halt den Finger drauf, dann schießt die Rakete! Hol dir die Sterne!' },
+  koffer: { id: 'start-koffer', t: 'Tortenschlacht! Zieh den Kopf ein und hör gut zu!' },
+  dose: { id: 'start-dose', t: 'Die Monster haben Hunger! Wirf ihnen das Richtige in den Mund!' },
+  schild: { id: 'start-zunge', t: 'Guck mal, was da alles schwebt! Tipp drauf, ich schnapp es mit der Zunge!' },
+  los: { id: 'start-fest', t: 'Alle festhalten! Wir zählen runter!' }, ab: { id: 'start-ab', t: 'Und Abflug!' }
+};
+const PLANETEN = ['Schlotz', 'Pupsilon', 'Krümelo', 'Blubber', 'Wabbel', 'Sockomir', 'Nudelix', 'Schnarch', 'Kicher', 'Matschu', 'Popelino'];
+const landung = p => ({ id: 'planet-' + p.toLowerCase(), t: `Gelandet auf Planet ${p}! Guck mal, da will jemand mitfliegen!` });
+
+/* ---------- Können einschätzen ----------
+   c = gleich geschafft, r = im zweiten Versuch, h = mit Hilfe.
+   "Sicher" ist eine Stufe erst, wenn auf ihr oder darüber zweimal gleich geschafft wurde. */
+const sicher = k => { for (let s = 7; s; s--) if (k.log.filter(l => l[0] >= s && l[1] === 'c').length >= 2) return s; return 0; };
+const merke = (k, stufe, wie) => { k.log.push([stufe, wie]); if (k.log.length > 14) k.log.shift(); };
+
+let lauf = 0; // ungültig machen, wenn ein anderer Bildschirm kommt
+
+/* Alter bestimmt nur, wo es losgeht. Danach passt sich jedes Spiel einzeln an, nach oben und unten. */
+const STARTSTUFE = { 3: 1, 4: 2, 5: 3, 6: 3, 7: 4 }, ALTER = [3, 4, 5, 6, 7];
+function setzeAlter(K, a) {
+  const s = STARTSTUFE[a]; K.alter = a;
+  STATIONEN.forEach(n => { const k = K.k[n]; if (!k.log.length || k.stufe < s || a < 5 && k.stufe > s + 1) K.k[n] = { stufe: s, log: [], serie: 0 }; });
+  sichern();
+}
+/* Spielstände von früher: zwei neue Stufen kamen unten dazu */
+S.kinder.forEach(K => { if (K.v === 3) return; K.v = 3; STATIONEN.forEach(n => { const k = K.k[n]; k.stufe += 2; k.log.forEach(l => l[0] += 2); }); });
+
+/* Eine Aufgabe zeigen; liefert 'c', 'r' oder 'h' (null = abgebrochen) */
+function spiele(A, vorher) {
+  if (W.ok) return spiele3d(A, vorher);
+  const nr = ++lauf, lebt = () => nr === lauf;
+  app.innerHTML = `<div class="bar"><button class="rund" id="heim" aria-label="Zum Start">${ICON.haus}</button><div id="mit"></div><button class="rund" id="nochmal" aria-label="Nochmal hören">${ICON.laut}</button></div>
+  <div id="spiel"><div id="szene" class="${A.st === 'schild' || A.st === 'sitz' ? 'schmal' : ''}"><div class="fig"><div id="fig" class="atmet">${A.w < 0 ? chef() : monster(A.w)}</div>${WOLKE}</div>${A.szene}</div><div id="theke"></div></div>`;
+  $('#heim').onclick = () => { still(); startbild(); };
+  $('#nochmal').onclick = () => sag(A.z);
+  const theke = $('#theke'), fig = $('#fig');
+  let fehl = 0, zu = false, hilfe = false;
+  const bewege = c => { fig.className = c; setTimeout(() => { if (fig.isConnected) fig.className = 'atmet'; }, c === 'huepf' ? 1500 : 1200); };
+  (async () => { if (vorher) { letzte = A.z; if (!await sag({ ...vorher, w: -1 }, false) || !lebt() || zu) return; } sag(A.z); })();
+
+  return new Promise(fertig => {
+    const gut = async () => {
+      if (zu) return; zu = true;
+      FX.super(); bewege('huepf');
+      if (A.zeig) $('#szene').insertAdjacentHTML('beforeend', A.zeig);
+      await Promise.race([Promise.all([sag(A.echo ? { ...A.echo, w: A.w } : { ...zufall(SPRUCH.gut), w: A.w }, false), warte(1300)]), warte(3200)]);
+      if (lebt()) fertig(hilfe ? 'h' : fehl ? 'r' : 'c');
+    };
+    /* Quatsch statt Fehlermeldung; true = jetzt helfen */
+    const daneben = () => {
+      if (++fehl >= 2) { hilfe = true; FX.lila(); bewege('lila'); sag({ ...zufall(SPRUCH.hilf), w: A.w }, false); return true; }
+      const q = zufall(['ruelps', 'lila', 'pups']); FX[q](); bewege(q);
+      if (q === 'pups') { const w = $('.wolke'); w.classList.add('zeigt'); setTimeout(() => w.classList.remove('zeigt'), 1200); }
+      sag({ ...zufall(SPRUCH[q]), w: A.w }, false); return false;
+    };
+
+    if (A.art === 'wahl') {
+      theke.innerHTML = A.opt.map(o => o.h).join('');
+      const b = [...theke.children];
+      b.forEach((e, i) => {
+        e.setAttribute('aria-label', NAMEN_ESSEN[A.opt[i].wert] || A.opt[i].wert);
+        e.onclick = () => {
+          if (zu) return; tonAn();
+          if (A.opt[i].ok) { b.forEach(x => { x.classList.remove('tipp'); if (x !== e) x.disabled = true; }); gut(); return; }
+          e.disabled = true;
+          if (daneben()) b.forEach((x, j) => { if (A.opt[j].ok) x.classList.add('tipp'); else x.disabled = true; });
+        };
+      });
+    }
+
+    if (A.art === 'tank') {
+      let k = Array(A.da).fill(1), sperre = false; const tank = $('#tank');
+      const mal10 = '<div class="zehn">' + mal(10, () => '<i></i>') + '</div>';
+      const summe = () => k.reduce((a, b) => a + b, 0);
+      const zeichne = () => { tank.innerHTML = [...k].map((v, i) => v === 10 ? mal10 : `<div class="kugel ${i < A.da ? 'alt' : ''}"></div>`).join(''); };
+      theke.innerHTML = `${A.zehner ? `<button class="karte quelle" id="q10" aria-label="Zehn Kugeln">${mal10}</button>` : ''}<button class="karte quelle" id="q1" aria-label="Eine Kugel"><div class="kugel"></div></button><button class="karte fertig" id="ok" aria-label="Fertig">${ICON.hak}</button>`;
+      const rein = v => { if (zu || sperre || A.frueh === 1 && summe() >= A.ziel || summe() + v > 30 || k.length > 24) return; tonAn(); k.push(v); k.sort((a, b) => b - a); FX.plopp(); zeichne(); if (A.frueh) sag({ id: 'zahl-' + summe(), t: String(summe()), w: -1 }, false).then(() => { if (A.frueh === 1 && summe() === A.ziel && !zu && lebt()) gut(); }); };
+      $('#q1').onclick = () => rein(1); if (A.zehner) $('#q10').onclick = () => rein(10);
+      tank.onclick = () => { if (zu || sperre || k.length <= A.da) return; k.pop(); FX.weg(); zeichne(); };
+      $('#ok').onclick = async () => {
+        if (zu || sperre) return; tonAn();
+        if (summe() === A.ziel) return gut();
+        if (!daneben()) return;
+        sperre = true; await warte(1900); if (!lebt()) return;
+        k = Array(A.da).fill(1); zeichne();
+        while (summe() < A.ziel) { const v = A.zehner && A.ziel - summe() >= 10 ? 10 : 1; k.push(v); zeichne(); FX.plopp(); sag({ id: 'zahl-' + summe(), t: String(summe()), w: -1 }, false); await warte(750); if (!lebt()) return; }
+        gut();
+      };
+      zeichne();
+    }
+
+    if (A.art === 'schild') {
+      const drin = A.wort.map((c, i) => A.leer.includes(i) ? null : { c }); let sperre = false;
+      theke.innerHTML = A.steine.map(c => `<button class="karte stein" data-c="${c}">${zeichen(c)}</button>`).join('');
+      const b = [...theke.children];
+      const zeichne = () => { $('#wort').innerHTML = A.wort.map((c, i) => A.leer.includes(i) ? `<span class="leer" data-i="${i}">${drin[i] ? zeichen(drin[i].c) : A.frueh ? `<i style="opacity:.35;font-style:normal">${zeichen(c)}</i>` : ''}</span>` : `<span>${c}</span>`).join(''); };
+      const naechste = () => A.leer.find(i => !drin[i]);
+      const zeige = () => { const c = A.wort[naechste()]; b.forEach(x => x.classList.remove('tipp')); b.find(x => !x.disabled && x.dataset.c === c)?.classList.add('tipp'); };
+      b.forEach(e => e.onclick = async () => {
+        if (zu || sperre) return; tonAn();
+        const i = naechste(); if (i === undefined) return;
+        if (hilfe && e.dataset.c !== A.wort[i]) return;
+        drin[i] = { c: e.dataset.c, e }; e.disabled = true; e.classList.remove('tipp'); FX.plopp(); zeichne();
+        if (naechste() !== undefined) { if (hilfe) zeige(); return; }
+        if (A.wort.every((c, j) => drin[j].c === c)) return gut();
+        sperre = true; const h = daneben(); await warte(650); if (!lebt()) return;
+        A.leer.forEach(j => { if (drin[j].c !== A.wort[j]) { drin[j].e.disabled = false; drin[j] = null; } });
+        sperre = false; zeichne(); if (h) zeige();
+      });
+      $('#wort').onclick = ev => { const i = ev.target.dataset?.i; if (i === undefined || zu || sperre || hilfe || !drin[i]) return; drin[i].e.disabled = false; drin[i] = null; FX.weg(); zeichne(); };
+      zeichne();
+    }
+    window.__A = A;
+  });
+}
+
+const FINGER = '<svg viewBox="0 0 60 80"><path d="M22 6c5 0 8 3 8 8v22l18 4c6 2 8 6 7 12l-4 22H20L6 52c-3-6 3-10 8-7V14c0-5 3-8 8-8Z" fill="#fff6e0" stroke="#17303a" stroke-width="4" stroke-linejoin="round"/></svg>';
+const STERN = '<svg viewBox="0 0 24 24"><path d="m12 2 3 6.500 7 .8-5.200 4.800 1.400 7L12 17.600 5.800 21.100l1.400-7L2 9.300l7-.8Z" fill="#ffc92e" stroke="#c98f0a" stroke-width="1.500" stroke-linejoin="round"/></svg>';
+let gezeigt = new Set(), planet = 0;
+/* Rahmen um ein 3D-Minispiel: Stimme, Patzer, Hilfe, Wertung wie in der 2D-Fassung */
+const LOB = ['Super!', 'Toll!', 'Spitze!', 'Klasse!', 'Wow!', 'Prima!', 'Bravo!'];
+function lob() { $('#lob')?.remove(); const e = document.createElement('div'); e.id = 'lob'; e.textContent = zufall(LOB); document.body.append(e); warte(1400).then(() => e.remove()); }
+let blendeAlt = '';
+/* Kreisblende, wenn ein neuer Ort beginnt */
+function blende(ort) { if (blendeAlt === ort) return; blendeAlt = ort; $('#blende')?.remove(); const e = document.createElement('div'); e.id = 'blende'; document.body.append(e); warte(650).then(() => e.remove()); }
+function spiele3d(A, vorher) {
+  blende(A.st + planet);
+  const nr = ++lauf, lebt = () => nr === lauf, K = kind();
+  app.innerHTML = `<div class="bar"><button class="rund" id="heim" aria-label="Zum Start">${ICON.haus}</button><div id="mit"></div>${A.st === 'sitz' ? `<div id="sternzahl">${STERN}<span>${K.sterne}</span></div>` : ''}<button class="rund" id="nochmal" aria-label="Nochmal hören">${ICON.laut}</button></div><div id="hud"></div>`;
+  $('#heim').onclick = () => { still(); startbild(); };
+  let fig = null; const rede = async (z, m) => { const f = fig; if (f) f.redet = true; const r = await sag(z, m); if (f) f.redet = false; return r; };
+  $('#nochmal').onclick = () => rede(A.z);
+  let fehl = 0, zu = false, hilfe = false, begruesst = false;
+  return new Promise(fertig => {
+    const h = {
+      hud: $('#hud'), fx: FX, planet: planet % 4, erste: !!vorher, lebt, zu: () => zu, warte: ms => warte(ms), sag: z => sag(z, false),
+      ruf: (n, m) => { if (spricht || zu) return; const f = m ?? null; if (f) f.redet = true; sag({ ...zufall(RUF[n]), w: f ? f.nr : 9 }, false).then(() => { if (f) f.redet = false; }); },
+      figur: f => fig = f, beruehrt: () => { tonAn(); $('#finger')?.remove(); gezeigt.add(A.st); },
+      nochmal: () => { begruesst = true; letzte = A.z; rede(A.z); },
+      stern: () => { K.sterne++; if (Math.random() < .06 && !spricht) h.ruf('volltreffer', null); FX.stern(); const e = $('#sternzahl span'); if (e) e.textContent = K.sterne; if (K.sterne % 40 === 0 && K.sterne <= 160) { K.hut = K.sterne / 40; FX.super(); } sichern(); },
+      finger: (art, p) => { if (gezeigt.has(A.st)) return; const q = W.schirm(p), f = document.createElement('div'); f.id = 'finger'; f.className = art; f.innerHTML = FINGER; f.style.left = q.x + 'px'; f.style.top = q.y + 'px'; app.append(f); },
+      gut: async (f, name, leise) => {
+        if (zu) return; zu = true; if (!name) lob(); if (!leise) FX.super(); f?.tu('huepf'); if (f) { f.redet = true; warte(1600).then(() => f.redet = false); } if (name) h.hud.innerHTML = `<div class="ziel"><div class="schild">${name}</div></div>`;
+        await Promise.race([Promise.all([sag(A.echo ? { ...A.echo, w: A.w } : { ...zufall(SPRUCH.gut), w: A.w }, false), warte(1300)]), warte(3200)]);
+        if (lebt()) fertig(hilfe ? 'h' : fehl ? 'r' : 'c');
+      },
+      daneben: (f, was) => {
+        if (++fehl >= 2) { hilfe = true; FX.lila(); f?.tu('lila'); if (f) f.redet = true; sag({ ...zufall(SPRUCH.hilf), w: A.w }, false).then(() => { if (f) f.redet = false; }); return true; }
+        const q = f ? zufall(['ruelps', 'lila', 'pups']) : 'pups'; FX[q](); f?.tu(q); if (f) f.redet = true; sag(was ? { ...istZ(was), w: A.w } : { ...zufall(SPRUCH[q]), w: A.w }, false).then(() => { if (f) f.redet = false; }); return false;
+      }
+    };
+    W.taste = null; musik(A.st === 'sitz' ? 'flug' : 'imbiss');
+    if (A.st !== 'sitz') (async () => { let ruhe = 0, witze = 0; const wach = () => ruhe = 0; $('#welt').addEventListener('pointerdown', wach); while (lebt()) { await warte(1000); if (spricht) ruhe = Math.min(ruhe, 3); else ruhe++; if (!lebt() || zu) break; if (A.frueh && ruhe > 8) { ruhe = 0; rede(A.z); } else if (ruhe > 15 && witze < 2 && fig && !hilfe) { witze++; ruhe = 0; const n = zufall(['witz', 'quatsch', 'muede']); fig.mach(n === 'muede' ? 'gaehn' : zufall(['bauch', 'winken', 'kratz'])); if (await rede({ ...zufall(RUF[n]), w: A.w }, false) && lebt() && !zu) rede(A.z); } } $('#welt').removeEventListener('pointerdown', wach); })();
+    const spiel = MINI[A.st](A, h); window.__A = A; window.__T = spiel.test;
+    (async () => { letzte = A.st === 'sitz' ? null : A.z; if (vorher && (!await rede({ ...vorher, w: -1 }, false) || !lebt() || zu)) return; if (A.st !== 'sitz' && !begruesst) rede(A.z); })();
+  });
+}
+['keydown', 'keyup'].forEach(n => addEventListener(n, e => { const d = { ArrowLeft: -1, ArrowRight: 1, ' ': 0 }[e.key]; if (d !== undefined && W.taste && !(d === 0 && e.target.closest?.('button'))) W.taste(d, n === 'keydown'); }));
+
+/* ---------- Einstieg: fünf Stationen, unbemerkte Einstufung ---------- */
+async function einstieg() {
+  const K = kind();
+  planet = 0;
+  while (K.start < STATIONEN.length) {
+    const st = STATIONEN[K.start], k = K.k[st]; if (st === 'sitz' && !await hebeAb()) return; let hilfen = k.log.filter(l => l[1] === 'h').length;
+    let erste = k.log.length === 0;
+    while (k.log.length < 4 && hilfen < 2) {
+      const stufe = k.stufe, wie = await spiele(hol(st, stufe), erste ? ANSAGE[st] : null); erste = false;
+      if (!wie) return;
+      merke(k, stufe, wie);
+      if (wie === 'c') { k.serie++; k.stufe = Math.min(7, stufe + (k.serie >= 2 && K.alter > 4 ? 2 : 1)); }
+      else { k.serie = 0; if (wie === 'h') { hilfen++; k.stufe = Math.max(1, stufe - 1); } }
+      sichern();
+    }
+    k.stufe = Math.max(1, sicher(k)); k.serie = 0; K.start++; sichern();
+  }
+  K.fertig = true; sichern(); ankunft(true);
+}
+/* Start der Rakete; false = abgebrochen */
+async function hebeAb() {
+  const nr = ++lauf, lebt = () => nr === lauf; tonAn(); musik('flug');
+  app.innerHTML = `<div class="bar"><div id="mit"></div></div><div id="flug">${W.ok ? '' : `<div class="rakete los">${rakete(true)}</div>`}</div>`; zeigeText();
+  /* Jede Zahl wartet, bis die vorige ausgesprochen ist. Erst nach der Eins geht es los. */
+  const zaehlen = async ruck => {
+    await sag({ ...ANSAGE.los, w: -1 }, false);
+    for (const n of [3, 2, 1]) { if (!lebt()) return; $('#zaehler')?.remove(); const e = document.createElement('div'); e.id = 'zaehler'; e.textContent = n; $('#flug')?.append(e); ruck?.(n); FX.plopp(); await Promise.all([sag({ id: 'zahl-' + n, t: ['', 'Eins!', 'Zwei!', 'Drei!'][n], w: -1 }, false), warte(1000)]); }
+    if (!lebt()) return; $('#zaehler')?.remove(); FX.start(); sag({ ...ANSAGE.ab, w: -1 }, false);
+  };
+  if (W.ok) await MINI.start(planet % 4, lebt, zaehlen); else { await zaehlen(); await warte(2000); }
+  return lebt();
+}
+/* ---------- Danach: Flug mit zwei Rechentoren, Landung, drei Minispiele. Alles wächst mit. ---------- */
+function waehle(K) {
+  const l = ['koffer'], q = K.k.koffer.stufe; if (K.k.dose.stufe <= 3 || q >= 5) l.push('dose'); if (K.k.schild.stufe <= 2 || q >= 4) l.push('schild');
+  return mische(['tank', ...mische(l.length > 2 ? l : [...l, ...l]).slice(0, 2)]);
+}
+async function aufgabe(st) {
+  const K = kind(), k = K.k[st], stufe = k.stufe, wie = await spiele(hol(st, stufe)); if (!wie) return false;
+  merke(k, stufe, wie);
+  if (wie === 'c') { if (++k.serie >= 3) { k.stufe = Math.min(7, stufe + 1); k.serie = 0; } }
+  else { if (wie === 'h' || k.serie < 0) { k.stufe = Math.max(1, stufe - 1); k.serie = 0; } else k.serie = -1; }
+  sichern(); return true;
+}
+async function runde() {
+  if (!await hebeAb()) return;
+  for (let i = 0; i < 2; i++) if (!await aufgabe('sitz')) return;
+  await ankunft(false);
+}
+async function ankunft(nurGast) {
+  const K = kind(), p = PLANETEN[K.fluege % PLANETEN.length], nr = ++lauf, lebt = () => nr === lauf; planet = K.fluege + 1;
+  app.innerHTML = `<div class="bar"><div id="mit"></div></div><div id="flug"><h2>Planet ${p}</h2></div>`;
+  if (W.ok) { await MINI.landung(planet % 4, lebt); if (!lebt()) return; FX.bums(); await warte(700); if (!lebt()) return; }
+  if (!nurGast) for (const st of waehle(K)) if (!await aufgabe(st)) return;
+  const neu = M.map((_, i) => i).filter(i => i !== 4 && !K.crew.includes(i)), f = neu.length ? zufall(neu) : zufall(K.crew); if (neu.length) K.crew.push(f);
+  K.fluege++; sichern(); ++lauf;
+  app.innerHTML = `<div class="bar"><div id="mit"></div></div><div id="flug"><h2>Planet ${p}</h2>${W.ok ? '' : `<div class="neu huepf">${monster(f)}</div>`}<div class="reihe"><button class="gross" id="weiter">${ICON.play}Weiterfliegen</button><button class="gross" id="pause">${ICON.haus}Pause</button></div></div>`;
+  FX.super(); const nr2 = lauf, lebt2 = () => nr2 === lauf;
+  if (W.ok) { const b = MINI.gruppe(planet % 4, [{ i: f }, ...K.crew.filter(i => i !== f).map((i, j) => ({ i, hut: j ? null : W.HUTFOLGE[K.hut || 0] }))], true); b.tipp = m => kitzeln(m, lebt2); (async () => { const m = b.alle[0]; await warte(700); if (!lebt2()) return; m.redet = true; await sag({ ...landung(p), w: f }); m.redet = false; if (!lebt2()) return; musik('tanz'); W.bpm = 122; b.feiern(true); m.redet = true; await sag({ ...PARTY, w: f }, false); m.redet = false; })(); } else sag({ ...landung(p), w: f });
+  $('#weiter').onclick = () => { still(); runde(); }; $('#pause').onclick = () => { still(); startbild(); };
+}
+
+const LOGO = `<h1 aria-label="Monster-Imbiss" style="margin:0"><svg id="logo" viewBox="0 0 600 190"><defs><linearGradient id="lg1" x2="0" y2="1"><stop stop-color="#fff7b8"/><stop offset=".45" stop-color="#ffd23f"/><stop offset=".55" stop-color="#ffb01c"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient><linearGradient id="lg2" x2="0" y2="1"><stop stop-color="#e8ffc8"/><stop offset=".5" stop-color="#8fe85a"/><stop offset="1" stop-color="#2fa53a"/></linearGradient></defs>
+  <g transform="rotate(-3 300 95)"><g fill="#5a1a06" stroke="#5a1a06" stroke-width="22" stroke-linejoin="round"><text class="t" x="300" y="86">MONSTER</text><text class="t" x="300" y="172">IMBISS</text></g><g fill="#a8320c" stroke="#a8320c" stroke-width="9" stroke-linejoin="round" transform="translate(0 6)"><text class="t" x="300" y="86">MONSTER</text><text class="t" x="300" y="172">IMBISS</text></g>
+  <text class="t" x="300" y="84" fill="url(#lg2)">MONSTER</text><text class="t" x="300" y="170" fill="url(#lg1)">IMBISS</text>
+  <g fill="#46b53e"><path d="M120 80h15v24a7.5 7.5 0 0 1-15 0ZM440 80h14v32a7 7 0 0 1-14 0Z"/></g><g id="auge" fill="#fff"><circle cx="0" cy="0" r="19"/><circle cx="2" cy="1" r="10" fill="#1a1208"/><circle cx="6" cy="-4" r="4"/></g></g></svg></h1>`;
+/* Antippen kitzelt */
+function kitzeln(m, lebt) { const w = zufall(['huepf', 'ruelps', 'pups', 'lila', 'po', 'guckguck', 'pirouette', 'zunge', 'schreck', 'stolper', 'hampel']); FX.plopp(); if (FX[w] && w !== 'huepf') FX[w](); m.stopp(); m.tu(w); m.redet = true; sag({ ...zufall(RUF.kitzel), w: m.nr }, false).then(() => m.redet = false); }
+/* ---------- Wie alt bist du? ---------- */
+const FRAGE = { id: 'alter-frage', t: 'Hallo! Wie alt bist du? Zähl die Kerzen und tipp auf deine Torte!' }, ALTERJA = a => ({ id: 'alter-' + a, t: `Du bist ${ZWORT[a] || { 6: 'sechs', 7: 'sieben' }[a]}? Super! Los geht’s!` });
+const torte = n => `<svg viewBox="0 0 100 78" aria-hidden="true">${mal(n, i => { const x = 50 + (i - (n - 1) / 2) * 11; return `<rect x="${x - 3}" y="16" width="6" height="18" rx="2" fill="${KF[i % 4]}" stroke="#17303a" stroke-width="1.500"/><path d="M${x} 2q6 8 0 13q-6-5 0-13Z" fill="#ffb01c" stroke="#c4500a" stroke-width="1.200"/>`; })}<path d="M12 40q0-8 8-8h60q8 0 8 8v30H12Z" fill="#ff9fb8"/><path d="M12 40q0-8 8-8h60q8 0 8 8v8q-6 8-12 0-7 9-13 0-6 8-13 0-6 8-13 0-6 9-13 0-6 8-12 0Z" fill="#fff6e0"/><path d="M12 58h76" stroke="#d14672" stroke-width="3"/><rect x="6" y="69" width="88" height="7" rx="3.500" fill="#7bcfe0"/></svg>`;
+function alterFrage(danach) {
+  const nr = ++lauf, lebt = () => nr === lauf, K = kind(); let m = null; planet = K.fluege; tonAn(); musik('titel');
+  app.innerHTML = `<div id="start" class="alter"><h2>Wie alt bist du?</h2><div class="unten"><div class="torten">${ALTER.map(a => `<button class="torte" data-alter="${a}" aria-label="${a} Jahre">${torte(a)}<b>${a}</b></button>`).join('')}</div></div></div>`;
+  if (W.ok) { const b = MINI.gruppe(planet % 4, [{ i: K.fig }], false); m = b.alle[0]; b.tipp = q => kitzeln(q, lebt); m.mach('winken'); }
+  const rede = async z => { if (m) m.redet = true; const r = await sag({ ...z, w: K.fig }); if (m) m.redet = false; return r; };
+  (async () => { while (lebt()) { await rede(FRAGE); await warte(9000); } })();
+  document.querySelectorAll('.torte').forEach(b => b.onclick = async () => {
+    if (!lebt()) return; const nr2 = ++lauf, a = +b.dataset.alter; setzeAlter(K, a); FX.super(); m?.tu('huepf'); b.classList.add('an'); await rede(ALTERJA(a)); if (nr2 === lauf) danach();
+  });
+}
+/* ---------- Startbild mit Profilen ---------- */
+function startbild() {
+  const nr = ++lauf, lebt = () => nr === lauf; letzte = spricht = null; musik('titel'); if (W.ok) blende('start');
+  if (!S.kinder.length) { S.kinder.push(neuesKind(3)); S.wer = 0; }
+  if (!kind()) S.wer = 0;
+  const crew = kind().crew, h = Math.ceil(crew.length / 2);
+  app.innerHTML = `<div id="start">${W.ok ? LOGO : '<h1>Monster-Imbiss</h1>'}${W.ok ? '' : `<div id="rampe">${rakete(false)}<div id="crew"><div>${crew.slice(0, h).map(i => monster(i)).join('')}</div><div>${crew.slice(h).map(i => monster(i)).join('')}</div></div></div>`}
+  <div class="unten"><div id="wer">${S.kinder.map((k, i) => `<button class="${i === S.wer ? 'an' : ''}" aria-label="Spieler ${i + 1}">${monster(k.fig)}${k.alter ? `<b>${k.alter}</b>` : ''}</button>`).join('')}${S.kinder.length < 4 ? `<button id="dazu" aria-label="Neuer Spieler">${ICON.plus}</button>` : ''}</div>
+  <button class="gross" id="los">${ICON.play}Los!</button>${W.ok ? `<button class="gross klein" id="tanz" aria-label="Tanzparty">${ICON.note}</button>` : ''}<button id="eltern">Eltern: gedrückt halten</button></div></div>`;
+  { const t = document.querySelector('#logo .t:not(g g text)') || $('#logo text'); try { const e = t.getExtentOfChar(1); $('#auge').setAttribute('transform', `translate(${e.x + e.width / 2} 52)`); } catch (e) { $('#auge')?.remove(); } }
+  if (W.ok) { const K = kind(); planet = K.fluege; const b = MINI.gruppe(planet % 4, crew.map((i, j) => ({ i, hut: j ? null : W.HUTFOLGE[K.hut || 0] })), false); b.tipp = m => { tonAn(); musik(party ? 'tanz' : 'titel'); kitzeln(m, lebt); }; let party = false;
+    $('#tanz').onclick = () => { tonAn(); party = !party; W.bpm = 122; b.feiern(party); musik(party ? 'tanz' : 'titel'); $('#tanz').classList.toggle('an', party); if (party) sag({ ...PARTY, w: K.crew[0] }, false); };
+    /* Geplapper auf dem Startbild */
+    (async () => { await warte(2500); while (lebt()) { if (ac && !spricht && !party) { const m = zufall(b.alle), n = zufall(['witz', 'quatsch', 'quatsch', 'muede']); if (n === 'muede') m.mach('gaehn'); m.redet = true; await sag({ ...zufall(RUF[n]), w: m.nr }, false); m.redet = false; if (lebt() && n === 'witz') b.alle.filter(q => q !== m).slice(0, 3).forEach(q => q.mach(zufall(['bauch', 'hampel', 'stolper']))); } await warte(5000 + Math.random() * 6000); } })(); }
+  [...document.querySelectorAll('#wer button:not(#dazu)')].forEach((b, i) => b.onclick = () => { if (i === S.wer) return alterFrage(startbild); S.wer = i; sichern(); startbild(); });
+  if ($('#dazu')) $('#dazu').onclick = () => { const f = [3, 1, 2, 5, 7].find(i => !S.kinder.some(k => k.fig === i)); S.kinder.push(neuesKind(f)); S.wer = S.kinder.length - 1; sichern(); alterFrage(startbild); };
+  $('#los').onclick = () => { tonAn(); still(); FX.plopp(); const los = () => kind().fertig ? runde() : einstieg(); kind().alter ? los() : alterFrage(los); };
+  const e = $('#eltern'); let t; const ab = () => { clearTimeout(t); e.classList.remove('halt'); };
+  e.onpointerdown = () => { e.classList.add('halt'); t = setTimeout(elternbereich, 1600); };
+  e.onpointerup = e.onpointerleave = e.onpointercancel = ab; e.oncontextmenu = ev => ev.preventDefault();
+  e.onkeydown = ev => { if (ev.key === 'Enter' && !ev.repeat) elternbereich(); };
+}
+
+/* ---------- Elternbereich ---------- */
+const KANN = {
+  tank: ['zählt laut bis 3 mit', 'nimmt genau 2 bis 5 Dinge', 'zählt bis 3', 'zählt bis 6', 'zählt bis 10', 'füllt Mengen auf', 'versteht Zehner und Einer'],
+  sitz: ['unterscheidet groß und klein', 'erkennt die Zahlen 1 bis 4', 'zählt freie Plätze', 'rechnet Plus bis 5 mit Bildern', 'rechnet Plus bis 10', 'rechnet Minus bis 10', 'rechnet Plus über 10'],
+  koffer: ['kennt die Grundfarben', 'kennt Formen beim Namen', 'hört und kennt erste Anfangsbuchstaben', 'kennt weitere Anfangsbuchstaben', 'unterscheidet ähnliche Laute wie B und P', 'liest Silben', 'liest kurze Namen'],
+  dose: ['kennt Lebensmittel beim Namen', 'versteht groß und klein im Satz', 'ordnet Wörter und Bilder zu', 'liest Wörter mit gleichem Anfang', 'liest ähnliche Wörter genau', 'versteht kurze Sätze', 'versteht knifflige Sätze'],
+  schild: ['findet gleiche Formen', 'erkennt einzelne Buchstaben', 'ergänzt den Anfangsbuchstaben', 'ergänzt Selbstlaute im Wort', 'schreibt Wörter mit 3 Buchstaben', 'schreibt Wörter mit 4 bis 5 Buchstaben', 'schreibt längere Wörter']
+};
+const BEREICH = [['Mathe', ['tank', 'sitz']], ['Lesen', ['koffer', 'dose']], ['Schreiben', ['schild']]];
+const gross = t => t[0].toUpperCase() + t.slice(1);
+function satz(K, sts) {
+  const da = sts.filter(s => K.k[s].log.length); if (!da.length) return 'Noch nicht gespielt.';
+  const kann = da.filter(s => sicher(K.k[s])).map(s => KANN[s][sicher(K.k[s]) - 1]);
+  const uebt = da.filter(s => sicher(K.k[s]) < 7).map(s => '„' + KANN[s][sicher(K.k[s])] + '“');
+  return (kann.length ? gross(kann.join(' und ')) + '. ' : 'Steht noch ganz am Anfang. ') + (uebt.length ? 'Als Nächstes dran: ' + uebt.join(' und ') + '.' : 'Hat alle Stufen geschafft.');
+}
+function sprechliste() {
+  const L = new Map(), rein = (z, w) => L.set(z.id, [z.t, w, z.s || '']);
+  Object.values(ANSAGE).forEach(z => rein(z, 'Koch'));
+  for (const st of STATIONEN) POOL[st].forEach((p, s) => p.forEach(x => { const A = baue(st, s + 1, x); rein(A.z, A.w < 0 ? 'Koch' : 'Monster'); if (A.echo) rein(A.echo, 'Monster'); }));
+  [...Object.keys(FARBE), ...Object.keys(FORMEN)].forEach(n => rein(istZ('#' + n), 'Monster')); rein(istZ('X+'), 'Monster'); rein(istZ('X-'), 'Monster'); rein(FRAGE, 'Monster'); ALTER.forEach(a => rein(ALTERJA(a), 'Monster'));
+  Object.keys(IST).forEach(k => rein(istZ(k), 'Monster'));
+  rein({ id: 'ufo-weg', t: 'Aaah! Ich komm wieder!' }, 'Monster');
+  Object.values(RUF).flat().forEach(z => rein(z, 'Monster')); rein(PARTY, 'Monster');
+  Object.values(SPRUCH).flat().forEach(z => rein(z, 'Monster')); PLANETEN.forEach(p => rein(landung(p), 'Monster'));
+  for (let i = 1; i <= 24; i++) rein({ id: 'zahl-' + i, t: String(i) }, 'Koch');
+  return [...L];
+}
+function elternbereich() {
+  ++lauf; still(); musik(null);
+  app.innerHTML = `<div id="ebene"><h2>Für Eltern</h2><p>Das Alter legt fest, wo das Spiel anfängt: mit 3 und 4 Jahren bei Farben, Formen und Zählen, alles gesprochen, danach bei Buchstaben und Rechnen. Der Einstieg ist dann die Einstufung, Ihr Kind merkt davon nichts. Eine Stufe gilt erst als sicher, wenn sie zweimal sofort geklappt hat. Das ist eine grobe Einschätzung und kein Schultest. Alles bleibt auf diesem Gerät.</p>
+  ${S.kinder.map((K, i) => `<section class="kind">${monster(K.fig)}<div><h3>Spieler ${i + 1}</h3><p style="margin:4px 0">${K.fertig ? `Einstieg geschafft, ${K.fluege} ${K.fluege === 1 ? 'Planet' : 'Planeten'} besucht, ${K.sterne} Sterne gesammelt` : `Einstieg: Station ${Math.min(5, K.start + 1)} von 5`}</p></div><dl>${BEREICH.map(([n, sts]) => { const v = sts.reduce((a, s) => a + sicher(K.k[s]), 0) / sts.length; return `<div><dt>${n}</dt><dd><div class="skala"><i style="width:${v / 7 * 100}%"></i></div>${satz(K, sts)}</dd></div>`; }).join('')}</dl><div class="reihe" style="grid-column:1/-1;justify-content:flex-start;align-items:center;margin-top:8px"><span>Alter:</span>${ALTER.map(a => `<button class="wahl" data-jahre="${i},${a}" aria-pressed="${K.alter === a}" style="min-width:52px${K.alter === a ? ';background:#ffd23f;color:#17303a' : ''}">${a === 7 ? '7+' : a}</button>`).join('')}</div><div class="reihe" style="grid-column:1/-1;justify-content:flex-start;margin-top:8px"><button class="wahl" data-neu="${i}">Einstieg neu spielen</button><button class="wahl rot" data-weg="${i}">Spieler löschen</button></div></section>`).join('')}
+  <section style="border-top:3px solid;padding:14px 0"><label class="opt"><input type="checkbox" id="oText" ${S.text ? 'checked' : ''}>Gesprochenes als Text zeigen</label><label class="opt"><input type="checkbox" id="oTon" ${S.ton ? 'checked' : ''}>Ton und Stimmen</label><label class="opt"><input type="checkbox" id="oMus" ${S.musik ? 'checked' : ''}>Musik</label>${stimme || window.STIMMEN_DATEN ? '' : '<p>Dieses Gerät hat keine deutsche Stimme. Der Text wird deshalb immer gezeigt, bitte vorlesen.</p>'}</section>
+  <p style="font-size:14px">Stimmen: Thorsten-Voice (CC0), verfremdet. Musik: aus unserer Mucke-Küche, mit KI gekocht. Bilder: Poly Haven und ambientCG (CC0), NASA/JPL/USGS, Milchstraße von Kevinmloch aus Daten von ESA/Gaia/DPAC (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>, bearbeitet).</p>
+  <p style="font-size:14px"><a href="https://gurgenbaba.github.io/impressum.html" target="_blank" rel="noopener">Impressum</a> · <a href="https://gurgenbaba.github.io/datenschutz.html" target="_blank" rel="noopener">Datenschutz</a></p>
+  <div class="reihe" style="justify-content:flex-start"><button class="wahl" id="zurueck">Zurück zum Spiel</button><button class="wahl" id="sl">Sprechliste zeigen</button></div><div id="liste"></div></div>`;
+  $('#zurueck').onclick = startbild;
+  $('#oText').onchange = e => { S.text = e.target.checked; sichern(); }; $('#oTon').onchange = e => { S.ton = e.target.checked; sichern(); musik(null); }; $('#oMus').onchange = e => { S.musik = e.target.checked; sichern(); musik(null); };
+  $('#sl').onclick = () => { const l = sprechliste(); $('#liste').innerHTML = `<p>${l.length} Sätze zum Einsprechen. Dateiname ist die Kennung plus .mp3.</p><table>${l.map(([id, [t, w]]) => `<tr><td>${id}</td><td>${w}</td><td>${t}</td></tr>`).join('')}</table>`; };
+  const zweimal = (b, f) => { b.onclick = () => { if (b.dataset.sicher) return f(); b.dataset.sicher = 1; b.textContent = 'Wirklich? Nochmal tippen'; }; };
+  document.querySelectorAll('[data-neu]').forEach(b => zweimal(b, () => { const o = S.kinder[b.dataset.neu], n = neuesKind(o.fig); n.crew = o.crew; n.fluege = o.fluege; if (o.alter) setzeAlter(n, o.alter); S.kinder[b.dataset.neu] = n; sichern(); elternbereich(); }));
+  document.querySelectorAll('[data-jahre]').forEach(b => b.onclick = () => { const [i, a] = b.dataset.jahre.split(',').map(Number); setzeAlter(S.kinder[i], a); elternbereich(); });
+  document.querySelectorAll('[data-weg]').forEach(b => zweimal(b, () => { S.kinder.splice(+b.dataset.weg, 1); S.wer = 0; if (!S.kinder.length) S.kinder.push(neuesKind(3)); sichern(); elternbereich(); }));
+}
+
+window.__liste = sprechliste;
+document.addEventListener('visibilitychange', () => { if (document.hidden) { still(); platte?.pause(); ac?.suspend(); } else { ac?.resume(); platte?.play().catch(() => {}); } });
+/* 3D einschalten; klappt das auf einem Gerät nicht, läuft die einfache 2D-Fassung */
+(async () => {
+  try { await Promise.race([Promise.all([document.fonts.load('700 40px Andika'), document.fonts.load('40px Lilita')]), warte(2500)]); } catch (e) {}
+  if (!/2d/.test(location.search) && await W.init($('#welt'))) document.body.classList.add('drei');
+  startbild();
+})();
+/* Offline spielen: nur auf der eigenen Webseite, nicht in Vorschauen */
+if ('serviceWorker' in navigator && window === top && /github\.io$|^localhost$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
