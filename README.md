@@ -20,7 +20,7 @@ daddelbude/                         Hauptseite für alle Browsergames (Fiebertra
 one-giant-doener/, 1000-wege/       Games, fertig gebaut (Quellcode liegt im PC-Ordner Projects)
 handtuchkrieg/                      Game, fertig gebaut (dist/pages.html aus dem Projekt handtuchkrieg)
 wg-der-abgesetzten/                 Game, direkt hier bearbeitbar (index.html ist der Quellcode)
-terlik/                             Game, direkt hier bearbeitbar (kein Build, three.js und Schriften liegen im Ordner)
+terlik/, kemer/                     Games, direkt hier bearbeitbar (kein Build, three.js und Schriften liegen im Ordner)
 neun-spieler-online/                Game, direkt hier bearbeitbar (index.html ist der Quellcode)
 monster-imbiss/                     Lernspiel für Kinder (3 bis 7), direkt hier bearbeitbar, bewusst nicht in der Daddelbude
 kaff-ohne-ende/, pfleg-los/         Games, direkt hier bearbeitbar (index.html ist der Quellcode)
@@ -47,6 +47,7 @@ tools/                              Asset- und QA-Skripte (nicht Teil der Websit
 | `neun-spieler-online/` | 9 Spieler online | `neun-admin-1` |
 | `wg-der-abgesetzten/` | WG der Abgesetzten | `wg-abgesetzt2` |
 | `terlik/` | Terlik! | `terlik-mama` |
+| `kemer/` | Kemer! | `kemer-baba` |
 | `monster-imbiss/` | Monster-Imbiss (Lernspiel, eigenständig) | `monster-imbiss-1` |
 
 Neues Game aufnehmen:
