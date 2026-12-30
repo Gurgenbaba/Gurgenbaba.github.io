@@ -53,7 +53,7 @@ export function schlaufe(a){const g=new THREE.Group(),n=30,b=band(n,a),C=[],S=[]
 export function riese(a){const g=new THREE.Group(),n=40,b=band(n,a),C=[],S=[];for(let i=0;i<=n;i++){const t=i/n;C.push(V(0,Math.sin(t*9)*.22*(1-t),t*8.6));S.push(V(1,0,0))}b.setz(C,S,.95,0,2);const s=schnalle(a);s.scale.setScalar(1.25);s.position.z=9.6;g.add(b.m,s);return g}
 /* Peitsche: Gürtel von der Hand zum Ziel. setze(von, spitze, a, k, ...) zeichnet das Stück a..1 */
 const N=34,_s=V(),_t=V(),_q=V(),_m=new THREE.Matrix4();
-export function peitsche(a){const g=new THREE.Group(),b=band(N,a),s=schnalle(a),C=[],S=[];for(let i=0;i<=N;i++){C.push(V());S.push(V())}g.add(b.m,s);g.traverse(o=>o.frustumCulled=false);
+export function peitsche(a){const g=new THREE.Group(),b=band(N,a),s=schnalle(a),C=[],S=[];for(let i=0;i<=N;i++){C.push(V());S.push(V())}g.add(b.m,s);g.traverse(o=>{o.frustumCulled=false;o.castShadow=false});
   return{g,art:a,setze(kam,von,spitze,ab,welle,bogen,phase,dick){const d=von.distanceTo(spitze);_q.copy(spitze).sub(von).normalize();
     // Welle steht quer zur Flugbahn
     const hx=-_q.z,hz=_q.x,hl=Math.hypot(hx,hz)||1;
