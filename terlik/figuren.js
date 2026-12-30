@@ -241,10 +241,10 @@ export function mama(fein=1,fa={}){
     const an_=1-Math.exp(-ra*dt);for(let i=0;i<4;i++)pose[i]+=(zi[i]-pose[i])*an_;
     let[sx,sz,ex,dr]=pose;
     W.griff.visible=!z.leer&&(w>.34||w<W.HOLT+.02);handZu.visible=W.griff.visible;handAuf.visible=!handZu.visible;
-    if(z.jubel>0){const h=Math.sin(t*15);sx=-2.9+h*.2;ex=-.35;sz=-.42;L.sch.rotation.set(-2.9-h*.2,0,.45);L.ell.rotation.set(-.35,0,0)}
+    if(z.jubel>0){const h=Math.sin(t*15);sx=-2.9+h*.2;ex=-.35;sz=-.42;L.sch.rotation.set(-2.9-h*.2,0,.45);L.ell.rotation.set(-.35,0,0);L.ha.rotation.set(.12,Math.PI,0)}
     else{L.sch.rotation.set(.248,.587,.95);L.ell.rotation.set(1.309,0,-2.312);L.ha.rotation.set(.004,2.458,.059)}
     // Abstandswächter: kommt Arm, Hand oder Schlappen zu nah an Körper oder Kopf, spreizt sich der Arm, bis Luft ist
-    A.ell.rotation.set(ex,0,0);A.ha.rotation.set(-.15,0,0);let sp=Math.max(0,spreiz-dt*2.2);for(let i=0;i<16;i++){A.sch.rotation.set(sx+at*.03,0,sz-sp);if(frei(A,W.griff.visible))break;sp+=.05}spreiz=sp;
+    A.ell.rotation.set(ex,0,0);A.ha.rotation.set(z.jubel>0?.12:-.15,z.jubel>0?Math.PI:0,0);let sp=Math.max(0,spreiz-dt*2.2);for(let i=0;i<16;i++){A.sch.rotation.set(sx+at*.03,0,sz-sp);if(frei(A,W.griff.visible))break;sp+=.05}spreiz=sp;
     G.rotation.y=(G.userData.dreh||0)+dr*.55;G.position.y=(G.userData.y||0)+(z.jubel>0?Math.abs(Math.sin(t*9))*.07:0);
     leib.scale.set(1+at*.006,1,1+at*.012);hals.rotation.set(.05*z.auf+(w<.24?.12:0)+at*.012,-dr*.45+z.bx*.18,Math.sin(t*1.3)*.025-dr*.06);
     kopf.position.y=.27+Math.sin(t*2.1+.6)*.004+(z.rede>0?Math.sin(t*17)*.006:0)};
