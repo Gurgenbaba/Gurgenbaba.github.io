@@ -1,6 +1,6 @@
 // Endloser Fortschritt: Preise, Wirkungen, Bosse. Reine Rechnung, ohne Bild und Ton
 const MAX=1e300,hoch=(b,n)=>Math.min(MAX,Math.pow(b,n));
-export const LEER={best:0,gesamt:0,wahl:0,runden:0,paschas:0,treffer:0,ton:true,musik:50,lira:0,tag:1,tagMax:1,k:{},perlen:0,bayram:0,zuletzt:0,zettel:0,serie:0,z:{},v:2};
+export const LEER={best:0,gesamt:0,wahl:0,runden:0,paschas:0,treffer:0,ton:true,fluch:true,musik:50,lira:0,tag:1,tagMax:1,k:{},perlen:0,bayram:0,zuletzt:0,zettel:0,serie:0,z:{},v:2};
 // Neue Ausbauten nur hinten anfügen, die id bleibt im Spielstand
 export const UP=[
  {id:'wumms',n:'Harter Hieb',k:35e3,f:1.22,w:s=>`Schaden ×${kurz(hoch(1.12,s))}`},

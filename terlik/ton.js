@@ -54,6 +54,7 @@ const wenn=f=>(...a)=>{if(A&&an&&A.state==='running')f(jetzt()+.001,...a)};
 export const g={
   wurf:wenn(t=>rausch(t,.2,500,1.4,.3,fx,'bandpass',2600)),
   klatsch:wenn((t,h=1)=>{rausch(t,.045,2600*h,.7,1.1);rausch(t+.004,.13,950*h,.9,.8);klang(t,.13,230*h,85,.75);const q=A.createGain();q.gain.value=.5;q.connect(hall);rausch(t,.05,1800,.8,.8,q)}),
+  trommel:wenn(t=>{for(const[d,f]of[[0,150],[.16,130]]){klang(t+d,.12,f,f*.5,.6);rausch(t+d,.05,1800,1,.4)}rausch(t+.36,.5,6200,.6,.5);klang(t+.36,.16,90,50,.7)}),
   daneben:wenn(t=>{rausch(t,.12,380,1,.28);klang(t,.1,140,80,.2)}),
   holz:wenn(t=>{klang(t,.09,820,610,.5,'triangle');rausch(t,.03,1500,2,.5)}),
   blech:wenn(t=>{for(const f of[523,787,1319,2011])klang(t,.7,f,f*.995,.13,'triangle')}),
@@ -81,9 +82,11 @@ export const g={
 };
 /* Stimme: türkische Gerätestimme, sonst gemurmelte Silben */
 let stimme,letzte=0;const such=()=>{try{const v=speechSynthesis.getVoices().filter(v=>/^tr/i.test(v.lang));stimme=v.find(x=>/female|filiz|yelda|emel|seda|kadın/i.test(x.name))||v[0]}catch(e){}};such();try{speechSynthesis.addEventListener('voiceschanged',such)}catch(e){}
-export function rede(txt,wut){if(!an||!A)return 1;
-  if(stimme){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.voice=stimme;u.lang='tr-TR';u.rate=1.18;u.pitch=wut?1.25:1.1;u.volume=1;speechSynthesis.speak(u);return Math.max(.8,txt.length*.075)}catch(e){}}
-  const VO={a:[800,1250],e:[500,1900],ı:[380,1450],i:[300,2300],o:[480,850],ö:[430,1550],u:[330,720],ü:[300,1750]},sil=[...txt.toLocaleLowerCase('tr')].filter(c=>VO[c]);let t=jetzt()+.02;
-  sil.forEach((c,i)=>{const l=.105+(i===sil.length-1?.13:0),f=(wut?330:285)*(1+.22*Math.sin(i*1.9)+(i===sil.length-1&&wut?.28:0));const o=A.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f*1.08,t);o.frequency.linearRampToValueAtTime(f*.93,t+l);const G=A.createGain();G.gain.setValueAtTime(.0005,t);G.gain.linearRampToValueAtTime(.5,t+.02);G.gain.linearRampToValueAtTime(.0005,t+l);
-    VO[c].forEach((ff,k)=>{const b=A.createBiquadFilter();b.type='bandpass';b.frequency.value=ff*1.12;b.Q.value=9;const q=A.createGain();q.gain.value=k?.6:1;o.connect(b).connect(q).connect(G)});G.connect(fx);rausch(t,.025,3200,1.5,.1);o.start(t);o.stop(t+l+.02);t+=l+.018});
-  return sil.length*.123+.2}
+const piep=t=>{klang(t,.36,1000,0,.2,'sine',fx,.008);klang(t,.36,1000,0,.05,'square',fx,.008)};let redeNr=0;
+// PİİP wird zum Piepton. fern = der Partner ruft aus der Wohnung, andere Stimme
+export function rede(txt,wut,fern){if(!an||!A)return Math.max(1,txt.length*.07);const nr=++redeNr,teile=txt.split('PİİP');
+  if(stimme){try{speechSynthesis.cancel();const los=i=>{if(nr!==redeNr||!an)return;const q=teile[i].replace(/^[-\s!]+|[-\s]+$/g,''),rest=()=>{if(nr===redeNr&&an&&i<teile.length-1){piep(jetzt()+.01);setTimeout(()=>los(i+1),400)}};if(!/\p{L}/u.test(q))return rest();const u=new SpeechSynthesisUtterance(q);u.voice=stimme;u.lang='tr-TR';u.rate=fern?1.02:1.18;u.pitch=fern?.55:wut?1.25:1.1;u.volume=fern?.75:1;u.onend=rest;speechSynthesis.speak(u)};los(0);return Math.max(.8,txt.length*.075+(teile.length-1)*.3)}catch(e){}}
+  const VO={a:[800,1250],e:[500,1900],ı:[380,1450],i:[300,2300],o:[480,850],ö:[430,1550],u:[330,720],ü:[300,1750]},t0=jetzt()+.02;let t=t0;
+  teile.forEach((tx,n)=>{const sil=[...tx.toLocaleLowerCase('tr')].filter(c=>VO[c]);sil.forEach((c,i)=>{const l=.105+(i===sil.length-1?.13:0),f=(fern?128:(wut?330:285))*(1+.22*Math.sin(i*1.9)+(i===sil.length-1&&wut?.28:0));const o=A.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f*1.08,t);o.frequency.linearRampToValueAtTime(f*.93,t+l);const G=A.createGain();G.gain.setValueAtTime(.0005,t);G.gain.linearRampToValueAtTime(fern?.32:.5,t+.02);G.gain.linearRampToValueAtTime(.0005,t+l);
+    VO[c].forEach((ff,k)=>{const b=A.createBiquadFilter();b.type='bandpass';b.frequency.value=ff*(fern?.9:1.12);b.Q.value=fern?7:9;const q=A.createGain();q.gain.value=k?.6:1;o.connect(b).connect(q).connect(G)});G.connect(fx);rausch(t,.025,3200,1.5,.1);o.start(t);o.stop(t+l+.02);t+=l+.018});if(n<teile.length-1){piep(t);t+=.42}});
+  return t-t0+.2}
