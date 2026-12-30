@@ -19,6 +19,7 @@ demo/fitness/                       Demo-Web-App für Training & Ernährung (eig
 daddelbude/                         Hauptseite für alle Browsergames (Fiebertraum, absichtlich niveaulos)
 one-giant-doener/, 1000-wege/       Games, fertig gebaut (Quellcode liegt im PC-Ordner Projects)
 handtuchkrieg/                      Game, fertig gebaut (dist/pages.html aus dem Projekt handtuchkrieg)
+wg-der-abgesetzten/                 Game, direkt hier bearbeitbar (index.html ist der Quellcode)
 neun-spieler-online/                Game, direkt hier bearbeitbar (index.html ist der Quellcode)
 kaff-ohne-ende/, pfleg-los/         Games, direkt hier bearbeitbar (index.html ist der Quellcode)
 404.html                            Spielbare Fehlerseite (eigenes Inline-Script)
@@ -42,6 +43,7 @@ tools/                              Asset- und QA-Skripte (nicht Teil der Websit
 | `pfleg-los/` | Pfleg los! | `pfleglos1` |
 | `handtuchkrieg/` | Handtuchkrieg | `handtuchkrieg1` |
 | `neun-spieler-online/` | 9 Spieler online | `neun-admin-1` |
+| `wg-der-abgesetzten/` | WG der Abgesetzten | `wg-abgesetzt2` |
 
 Neues Game aufnehmen:
 
@@ -78,7 +80,7 @@ Aufrufe an den stabilen API-Origin `genesis-colonies.com` (Live-Zahlen, Arcade-B
 python tools/qa-viewports.py
 ```
 
-Prüft alle 17 Seiten samt Games bei 1920, 1366, 375 und 320 px. Der Lauf schlägt fehl bei seitlichem Scrollen, kaputten Bildern, Script-Fehlern oder fehlgeschlagenen Anfragen. Screenshots landen in `artifacts/qa/` (ignoriert). Voraussetzung: `pip install playwright` und `playwright install chromium`.
+Prüft alle 18 Seiten samt Games bei 1920, 1366, 375 und 320 px. Der Lauf schlägt fehl bei seitlichem Scrollen, kaputten Bildern, Script-Fehlern oder fehlgeschlagenen Anfragen. Screenshots landen in `artifacts/qa/` (ignoriert). Voraussetzung: `pip install playwright` und `playwright install chromium`.
 
 ## Genesis Network URLs
 

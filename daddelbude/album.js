@@ -5,7 +5,7 @@
   const roh = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const lies = k => { try { return JSON.parse(roh(k)) || {}; } catch { return {}; } };
   const an = o => Object.values(o || {}).filter(Boolean).length;
-  const SPIELE = [['doener', 'One Giant Döner', 'one-giant-doener'], ['mauer', '1000 Wege', '1000-wege'], ['kaff', 'Kaff ohne Ende', 'kaff-ohne-ende'], ['pfleg', 'Pfleg los!', 'pfleglos1'], ['furz', 'Furz-Clicker', 'db-furz'], ['handtuch', 'Handtuchkrieg', 'handtuchkrieg1'], ['neun', '9 Spieler online', 'neun-admin-1']];
+  const SPIELE = [['doener', 'One Giant Döner', 'one-giant-doener'], ['mauer', '1000 Wege', '1000-wege'], ['kaff', 'Kaff ohne Ende', 'kaff-ohne-ende'], ['pfleg', 'Pfleg los!', 'pfleglos1'], ['furz', 'Furz-Clicker', 'db-furz'], ['handtuch', 'Handtuchkrieg', 'handtuchkrieg1'], ['neun', '9 Spieler online', 'neun-admin-1'], ['wg', 'WG der Abgesetzten', 'wg-abgesetzt2']];
   // [Kennung, Spiel, Text, Ziel, Zähler]. Kennungen nie ändern, nur hinten anfügen.
   const ZIELE = [
     ['d1', 0, '50 Kunden bedient', 50, s => s.served], ['d2', 0, '25 Volltreffer geschnitten', 25, s => s.crits], ['d3', 0, '10 Erfolge geholt', 10, s => an(s.ach)], ['d4', 0, '1.000 Kunden bedient', 1000, s => s.served],
@@ -20,7 +20,9 @@
     ['h1', 5, '50 Liegen belegt', 50, s => s.st?.beds], ['h2', 5, '10 Rivalen in den Pool geklatscht', 10, s => s.st?.slaps], ['h3', 5, 'Brite Barry versenkt', 11, s => s.max], ['h4', 5, '5 Cocktails geschnappt', 5, s => s.st?.drinks],
     ['h5', 5, 'Einmal den nächsten Sommer gebucht', 1, s => s.runs], ['h6', 5, '10 Sammelhandtücher', 10, s => s.tw?.length], ['h7', 5, 'Tag 50 erreicht', 50, s => s.max], ['h8', 5, 'DAS SCHILD zugedeckt', 1, s => s.won],
     ['n1', 6, '5 Tickets bearbeitet', 5, s => s.tickets], ['n2', 6, 'Eine RP-Szene gespielt', 1, s => s.szenen], ['n3', 6, '10 Leute gebannt', 10, s => s.bann], ['n4', 6, '8 Leute eingestellt', 8, s => s.crew?.length],
-    ['n5', 6, 'Jean-Pascal besiegt', 1, s => s.boss], ['n6', 6, '12 Protz-Plakate umgedreht', 12, s => s.fakt?.length], ['n7', 6, '3 Ragequits überlebt', 3, s => s.rage], ['n8', 6, 'Alle drei Bosse besiegt', 3, s => s.boss]
+    ['n5', 6, 'Jean-Pascal besiegt', 1, s => s.boss], ['n6', 6, '12 Protz-Plakate umgedreht', 12, s => s.fakt?.length], ['n7', 6, '3 Ragequits überlebt', 3, s => s.rage], ['n8', 6, 'Alle drei Bosse besiegt', 3, s => s.boss],
+    ['w1', 7, 'Eine Folge geschafft', 1, s => s.folgen], ['w2', 7, '200 Wände eingerissen', 200, s => s.z?.waende], ['w3', 7, '3 Kombis entdeckt', 3, s => an(s.kombis)], ['w4', 7, '5 Memes gepostet', 5, s => s.z?.memes],
+    ['w5', 7, 'Renate geplättet', 1, s => s.z?.renate], ['w6', 7, '10 Folgen geschafft', 10, s => s.folgen], ['w7', 7, '5 Chaostage ausgelöst', 5, s => s.z?.tage], ['w8', 7, 'Alle 14 Kombis entdeckt', 14, s => an(s.kombis)]
   ];
   const stand = () => { const a = lies('db-album'); const nur = x => Array.isArray(x) ? [...new Set(x)] : []; return { s: nur(a.s).filter(i => Number.isInteger(i) && i >= 0 && i < ZIELE.length), m: nur(a.m).filter(i => ZIELE.some(z => z[0] === i)), t: +a.t || 0 }; };
   const merk = a => { try { localStorage.setItem('db-album', JSON.stringify(a)); } catch { } };
@@ -37,9 +39,10 @@
     [2, '200 Sachen zerdeppern', 200, s => s.rek?.kaputt], [2, '3 Wunderkisten knacken', 3, s => s.rek?.kisten], [2, '3 Aufträge erledigen', 3, s => s.rek?.auftrag], [2, '10 Leute anpöbeln', 10, s => s.rek?.poebel],
     [3, '40 Handgriffe erledigen', 40, s => s.done], [3, '3-mal ans Klingeln gehen', 3, s => s.bells], [3, '5-mal plaudern', 5, s => s.talk],
     [5, '80 Liegen belegen', 80, s => s.st?.beds], [5, '15 Rivalen klatschen', 15, s => s.st?.slaps], [5, '2 Cocktails schnappen', 2, s => s.st?.drinks], [5, '300 Handtücher werfen', 300, s => s.st?.throws],
-    [6, '5 Tickets bearbeiten', 5, s => s.tickets], [6, '2 RP-Szenen spielen', 2, s => s.szenen], [6, '3 Leute bannen', 3, s => s.bann], [6, '4-mal /me benutzen', 4, s => s.me]
+    [6, '5 Tickets bearbeiten', 5, s => s.tickets], [6, '2 RP-Szenen spielen', 2, s => s.szenen], [6, '3 Leute bannen', 3, s => s.bann], [6, '4-mal /me benutzen', 4, s => s.me],
+    [7, '2 Folgen schaffen', 2, s => s.folgen], [7, '60 Möbel zerlegen', 60, s => s.z?.moebel], [7, '2 Memes posten', 2, s => s.z?.memes], [7, '60 Knöpfe drücken', 60, s => s.z?.spezial]
   ];
-  const PFAD = { doener: 'one-giant-doener', mauer: '1000-wege', kaff: 'kaff-ohne-ende', pfleg: 'pfleg-los', handtuch: 'handtuchkrieg', neun: 'neun-spieler-online' };
+  const PFAD = { doener: 'one-giant-doener', mauer: '1000-wege', kaff: 'kaff-ohne-ende', pfleg: 'pfleg-los', handtuch: 'handtuchkrieg', neun: 'neun-spieler-online', wg: 'wg-der-abgesetzten' };
   const tagNr = t => { const d = new Date(t); return d.getFullYear() * 1e4 + (d.getMonth() + 1) * 100 + d.getDate(); };
   const zahl = (g, f) => { try { return +f(lies(SPIELE[g][2])) || 0; } catch { return 0; } };
   const tag = () => {
@@ -47,7 +50,7 @@
     a.s = Math.max(0, Math.floor(+a.s || 0)); a.r = Math.max(0, Math.floor(+a.r || 0));
     if (a.d !== h || ![a.z, a.b, a.k].every(x => Array.isArray(x) && x.length === 3) || a.z.some(i => !TAGE[i])) {
       let x = h; const w = n => { x = (Math.imul(x ^ x >>> 15, 2246822519) + 1013904223) >>> 0; return ((x ^ x >>> 13) >>> 0) % n; };
-      const sp = [0, 1, 2, 3, 5, 6]; a.z = [0, 1, 2].map(() => { const g = sp.splice(w(sp.length), 1)[0], l = TAGE.map((_, i) => i).filter(i => TAGE[i][0] === g); return l[w(l.length)]; });
+      const sp = [0, 1, 2, 3, 5, 6, 7]; a.z = [0, 1, 2].map(() => { const g = sp.splice(w(sp.length), 1)[0], l = TAGE.map((_, i) => i).filter(i => TAGE[i][0] === g); return l[w(l.length)]; });
       a.d = h; a.b = a.z.map(i => zahl(TAGE[i][0], TAGE[i][3])); a.k = [0, 0, 0]; um = 1;
     }
     const auf = a.z.map((i, n) => { const [g, text, ziel, f] = TAGE[i], v = zahl(g, f); if (v < a.b[n]) { a.b[n] = v; um = 1; } if (!a.k[n] && v - a.b[n] >= ziel) { a.k[n] = 1; a.s++; neu++; } return { spiel: SPIELE[g][1], pfad: PFAD[SPIELE[g][0]], text, ziel, ist: a.k[n] ? ziel : Math.floor(v - a.b[n]), fertig: !!a.k[n] }; });
