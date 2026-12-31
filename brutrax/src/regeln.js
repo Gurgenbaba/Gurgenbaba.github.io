@@ -1,17 +1,17 @@
 // BRUTRAX – alle Werte, Namen und Texte
 export const FAHR = {
-  kiebitz: { name: 'Kiebitz', art: 'leicht', flink: 1.22, hp: 135, tempo: 19, acc: 30, wend: 2.7, m: 1, g: .88, kraft: 'Rückenwind', kraftText: 'Schub nach vorn, auch in der Luft', cd: 6, text: 'Schnell, lädt 22 % flotter nach, hält nichts aus.' },
-  dachs: { name: 'Dachs', art: 'mittel', hp: 121, tempo: 15, acc: 24, wend: 2.2, m: 1.6, g: 1, kraft: 'Einigeln', kraftText: 'Drei Sekunden Schild, das Geschosse zurückwirft', cd: 11, text: 'Kann alles. Beschwert sich dabei.' },
-  walross: { name: 'Walross', art: 'schwer', hp: 193, tempo: 11.5, acc: 18, wend: 1.7, m: 2.6, g: 1.16, kraft: 'Arschbombe', kraftText: 'Hochspringen, plattmachen', cd: 9, text: 'Bremsweg: ja.' },
-  flunder: { name: 'Flunder', art: 'Luftkissen', schwebt: 1, hp: 134, tempo: 17.5, acc: 21, wend: 2.5, m: 1.1, g: .96, kraft: 'Nebelbank', kraftText: 'Viereinhalb Sekunden unsichtbar für alles, was weiter weg ist', cd: 12, text: 'Schwebt, auch über Wasser. Kurven sind Verhandlungssache.' },
+  kiebitz: { name: 'Kiebitz', art: 'leicht', flink: 1.22, hp: 146, tempo: 18, acc: 16, wend: 2.05, m: 1, g: .88, kraft: 'Rückenwind', kraftText: 'Schub nach vorn, auch in der Luft', cd: 6, text: 'Schnell, lädt 22 % flotter nach, hält nichts aus.' },
+  dachs: { name: 'Dachs', art: 'mittel', hp: 121, tempo: 14.5, acc: 12.5, wend: 1.65, m: 1.6, g: 1, kraft: 'Einigeln', kraftText: 'Drei Sekunden Schild, das Geschosse zurückwirft', cd: 11, text: 'Kann alles. Beschwert sich dabei.' },
+  walross: { name: 'Walross', art: 'schwer', hp: 193, tempo: 11.5, acc: 10, wend: 1.3, m: 2.6, g: 1.16, kraft: 'Arschbombe', kraftText: 'Hochspringen, plattmachen', cd: 9, text: 'Bremsweg: ja.' },
+  flunder: { name: 'Flunder', art: 'Luftkissen', schwebt: 1, hp: 134, tempo: 17, acc: 11, wend: 1.95, m: 1.1, g: .96, kraft: 'Nebelbank', kraftText: 'Viereinhalb Sekunden unsichtbar für alles, was weiter weg ist', cd: 12, text: 'Schwebt, auch über Wasser. Kurven sind Verhandlungssache.' },
 };
 export const WAFFE = {
-  donner: { name: 'Donnerbüchse', text: 'Dicke Granate mit Explosion', dmg: 31, rad: 5, v: 74, g: 16, lade: 1.45, stoss: 7, weit: 48, reich: 'mittel' },
-  hagel: { name: 'Hagelwerfer', text: 'Eiskörner im Dauerfeuer, prallen einmal ab', dmg: 4.05, rad: 0, v: 88, g: 6, lade: .105, stoss: .35, weit: 34, reich: 'mittel', hitze: .036 },
-  haken: { name: 'Enterhaken', text: 'Zieht Gegner zu dir oder dich zur Wand', dmg: 38, rad: 0, v: 105, g: 0, lade: 1.7, stoss: 2, weit: 30, reich: '58 m' },
-  boe: { name: 'Böenkanone', text: 'Luftstoß, wirft Gegner und Geschosse weg', dmg: 47, rad: 0, v: 0, g: 0, lade: 1, stoss: 5, weit: 13, reich: 'kurz' },
-  blitz: { name: 'Blitzmarker', text: 'Klebt fest, eine Sekunde später schlägt der Blitz ein', dmg: 52, rad: 6, v: 82, g: 9, lade: 2.3, stoss: 3, weit: 50, reich: 'weit' },
-  kugel: { name: 'Kugelblitz', text: 'Langsame Blitzkugel, die alles in der Nähe zappt und am Ende platzt', dmg: 14.5, platz: 28, rad: 5, v: 30, g: 0, lade: 2.2, stoss: 2.5, weit: 24, dps: 26, reich: 'mittel' },
+  donner: { name: 'Donnerbüchse', text: 'Dicke Granate mit Explosion', dmg: 30, rad: 5, v: 74, g: 16, lade: 1.45, stoss: 7, dreh: 2, streu: .03, weit: 48, reich: 'mittel' },
+  hagel: { name: 'Hagelwerfer', text: 'Eiskörner im Dauerfeuer, prallen einmal ab', dmg: 3.85, rad: 0, v: 88, g: 6, lade: .105, stoss: .35, dreh: 2.7, streu: .016, weit: 34, reich: 'mittel', hitze: .036 },
+  haken: { name: 'Enterhaken', text: 'Zieht Gegner zu dir oder dich zur Wand', dmg: 41, rad: 0, v: 105, g: 0, lade: 1.7, stoss: 2, dreh: 2.6, streu: .016, weit: 30, reich: '58 m' },
+  boe: { name: 'Böenkanone', text: 'Luftstoß, wirft Gegner und Geschosse weg', dmg: 54, rad: 0, v: 0, g: 0, lade: 1, stoss: 5, dreh: 2.6, streu: 0, weit: 13, reich: 'kurz' },
+  blitz: { name: 'Blitzmarker', text: 'Klebt fest, eine Sekunde später schlägt der Blitz ein', dmg: 52, rad: 6, v: 82, g: 9, lade: 2.3, stoss: 3, dreh: 2.1, streu: .024, weit: 50, reich: 'weit' },
+  kugel: { name: 'Kugelblitz', text: 'Langsame Blitzkugel, die alles in der Nähe zappt und am Ende platzt', dmg: 16, platz: 30, rad: 5, v: 30, g: 0, lade: 2.2, stoss: 2.5, dreh: 2.3, streu: .012, weit: 24, dps: 26, reich: 'mittel' },
 };
 // Anbauteile. w: Gewicht, hp: hält aus, sch: Anteil vom Treffer, den das Teil schluckt, einmal: frisst einen Treffer, r: Reichweite, max: so viele wirken
 export const TRAG = { r: 10, t: 6 }, STUECK = 12;
@@ -43,7 +43,11 @@ export const SCHWER = [
   { name: 'Voller Orkan', fehler: .8, reakt: .22, dmg: 1, feuer: 1 },
 ];
 export const NAMEN = ['Orkan-Olaf', 'Böen-Berta', 'Hagel-Holger', 'Nieselregine', 'Tief Detlef', 'Graupel-Günther', 'Windhosen-Willi', 'Schauer-Sabine', 'Föhn-Friedel', 'Donner-Doris', 'Pfützen-Paul', 'Kaltfront-Karin', 'Sturm-Uwe', 'Isobaren-Ingo', 'Nebel-Norbert', 'Platzregen-Petra'];
+// Innenleben: hp hält aus, t Sekunden kaputt
+export const MODUL = { motor: { hp: 36, t: 6, aus: 'Motor brennt', tipp: 'Ab ins Wasser, das löscht' }, turm: { hp: 58, t: 4, aus: 'Turm klemmt', tipp: 'Mit dem ganzen Panzer zielen' }, lade: { hp: 38, t: 6, aus: 'Ladewerk kaputt', tipp: 'Nachladen dauert gerade doppelt so lang' } };
+export const PANZERUNG = { bug: .9, seite: 1.1, heck: 1.4, dach: 1.15 };
 export const TOD = {
+  feuer: ['{a} hat {b} den Motor angezündet', '{b} ist durchgebraten ({a})'],
   donner: ['{a} hat {b} zum Donnerwetter geschickt', '{b} wurde von {a} verteilt'],
   hagel: ['{a} hat {b} schockgefrostet', '{b} hatte keine Hagelversicherung ({a})'],
   haken: ['{a} hat {b} an Land gezogen', '{b} hing an {a}'],

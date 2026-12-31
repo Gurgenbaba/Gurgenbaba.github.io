@@ -32,7 +32,7 @@ export class Wiederholung {
   constructor(K, B) { Object.assign(this, { K, B, i: 0, l: -1, w: Math.random() * 6, aus: false }); K.schuss = []; K.tornado = null; $('wdh').hidden = false; $('wN_').textContent = B.von.name; $('wO').textContent = B.p.name; }
   takt(dt, g, ton) {
     const B = this.B, K = this.K, nah = Math.abs(this.i - B.k); this.i += dt * 60 * (nah < 16 ? .24 : .7); if (this.i >= B.F.length - 1) { this.fertig(); return; } const j = this.i | 0, f = B.F[j], h = B.F[Math.min(B.F.length - 1, j + 1)], u = this.i - j;
-    K.pz.forEach((p, i) => { const o = i * 15, d = f.d, e = h.d, m = k => d[o + k] + (e[o + k] - d[o + k]) * u; p.pp = null; p.p.set(m(0), m(1), m(2)); p.q.set(m(3), m(4), m(5), m(6)).normalize(); p.v.set(m(7), m(8), m(9)); p.turm = d[o + 10]; p.nick = m(11); p.hp = d[o + 12]; p.tot = d[o + 13]; p.kontakt = d[o + 14]; p.schutz = p.schild = p.nebel = 0; p.zug = null; }); K.schuss = f.s;
+    K.pz.forEach((p, i) => { const o = i * 15, d = f.d, e = h.d, m = k => d[o + k] + (e[o + k] - d[o + k]) * u; p.pp = null; p.p.set(m(0), m(1), m(2)); p.q.set(m(3), m(4), m(5), m(6)).normalize(); p.v.set(m(7), m(8), m(9)); p.turm = d[o + 10]; p.nick = m(11); p.hp = d[o + 12]; p.tot = d[o + 13]; p.kontakt = d[o + 14]; p.schutz = p.schild = p.nebel = 0; p.zug = null; p.ks = null; if (p.mo) for (const k in p.mo) p.mo[k].t = 0; }); K.schuss = f.s;
     for (let q = this.l + 1; q <= j; q++) for (const e of B.F[q].ev) if (!['rein', 'lage', 'ende', 'bonus', 'auge', 'zone'].includes(e.a)) { g.ereignis(e); ton.ereignis(e, g.c, null); } this.l = j;
   }
   kamera(dt, c, K) {

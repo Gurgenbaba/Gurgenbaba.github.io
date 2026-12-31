@@ -25,10 +25,10 @@ export function denke(K, p, dt) {
     p.wegL = k.weg(p.p.x, p.p.z, gx, gz, v => (k.nh[v] < K.wasser + .2 && !p.F.schwebt ? 9 : 0) + (T && Math.hypot(-94 + v % 48 * 4 - T.x, -94 + (v / 48 | 0) * 4 - T.z) < 18 ? 9 : 0));
   }
   // Fahren
-  const E = p.ein; let q = p.wegL && p.wegL[0]; while (q && Math.hypot(q[0] - p.p.x, q[1] - p.p.z) < 4) { p.wegL.shift(); q = p.wegL[0]; }
+  const E = p.ein; let q = p.wegL && p.wegL[0]; while (q && Math.hypot(q[0] - p.p.x, q[1] - p.p.z) < 5.5) { p.wegL.shift(); q = p.wegL[0]; }
   f.set(0, 0, 1).applyQuaternion(p.q); const y = Math.atan2(f.x, f.z);
-  if (q) { const e = p.wegL[1] || q, a = wi(Math.atan2((q[0] + e[0]) / 2 - p.p.x, (q[1] + e[1]) / 2 - p.p.z) - y), rw = b.sieht && Math.abs(a) > 2.3 && p.wegL.length < 5; if (rw) { E.gas = -1; const u = wi(a + Math.PI); E.lenk = Math.max(-1, Math.min(1, u * 2)); } else { E.gas = Math.abs(a) > 1.5 ? .15 : Math.cos(a) * .9 + .1; E.lenk = Math.max(-1, Math.min(1, -a * 2.2)); } }
-  else { E.gas = Math.sin(b.r * 1.3) > 0 ? .7 : -.7; E.lenk = Math.sin(b.r * .7) * .6; }
+  if (q) { const e = p.wegL[1] || q, a = wi(Math.atan2((q[0] + e[0]) / 2 - p.p.x, (q[1] + e[1]) / 2 - p.p.z) - y), rw = b.sieht && Math.abs(a) > 2.3 && p.wegL.length < 5; if (rw) { E.gas = -1; const u = wi(a + Math.PI); E.lenk = Math.max(-1, Math.min(1, -u * 2)); } else { E.gas = Math.abs(a) > 1.9 ? 0 : Math.abs(a) > 1.1 ? .6 : 1; E.lenk = Math.max(-1, Math.min(1, -a * 1.8)); } }
+  else { E.gas = Math.sin(b.r * .8) > 0 ? 1 : -1; E.lenk = Math.sin(b.r * .5) * .5; }
   if (Math.abs(E.gas) > .4 && p.v.lengthSq() < 1.2 && p.kontakt > .3) b.fest = (b.fest || 0) + dt; else b.fest = Math.max(0, (b.fest || 0) - dt * 2);
   if (b.fest > .8) { b.los = .9; b.fest = 0; b.ld = K.w() < .5 ? 1 : -1; b.wt = .9; } if (b.los > 0) { b.los -= dt; E.gas = -1; E.lenk = b.ld; }
   // Zielen
