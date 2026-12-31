@@ -48,9 +48,13 @@ export class Masse{
     // Zwei Achsen quer zur Bissrichtung für den Zahnabdruck
     let ux=az,uy=0,uz=-ax;let l=Math.hypot(ux,uz);if(l<.01){ux=1;uz=0;l=1}ux/=l;uz/=l;const wx=ay*uz,wy=az*ux-ax*uz,wz=-ay*ux;
     for(let c=k0;c<=k1;c++)for(let b=j0;b<=j1;b++){let a=i0+b*SY+c*SZ;const y=oy+b*S-cy,z=oz+c*S-cz;for(let i=i0;i<=i1;i++,a++){const x=ox+i*S-cx,o=D[a];const e=Math.sqrt(x*x+y*y+z*z);if(e>Rm)continue;let r=R;if(o<0&&rF)r*=rF[M[a]];if(zaehne){const t=Math.atan2(x*wx+y*wy+z*wz,x*ux+z*uz);r*=1+.085*Math.abs(Math.sin(t*zaehne*.5))-.03}const n=r-e;if(n>o){const alt=o<0?Math.min(1,.5-o/S):Math.max(0,.5-o/S),ne=n<0?Math.min(1,.5-n/S):Math.max(0,.5-n/S);if(alt>ne){V+=alt-ne;je[M[a]]+=alt-ne}D[a]=Math.min(KL,n)}}}
-    this.schmutz(i0,i1,j0,j1,k0,k1);const v=S*S*S;for(let i=0;i<64;i++)je[i]*=v;V*=v;if(V>.001)this.wackel=.12;return V}
+    if(j0<3)this.ufer=true;this.schmutz(i0,i1,j0,j1,k0,k1);const v=S*S*S;for(let i=0;i<64;i++)je[i]*=v;V*=v;if(V>.001)this.wackel=.12;return V}
   schmutz(i0,i1,j0,j1,k0,k1){const D=this.D;for(let c=Math.max(0,(k0-2)/CZ|0);c<=Math.min(NZ/CZ-1,(k1+2)/CZ|0);c++)for(let b=Math.max(0,(j0-2)/CY|0);b<=Math.min(NY/CY-1,(j1+2)/CY|0);b++)for(let a=Math.max(0,(i0-2)/CX|0);a<=Math.min(NX/CX-1,(i1+2)/CX|0);a++)this.dreck.add(a+b*NX/CX+c*NX/CX*NY/CY);
     for(let c=k0>>1;c<=k1>>1;c++)for(let b=j0>>1;b<=j1>>1;b++)for(let a=i0>>1;a<=i1>>1;a++){const q=a*2+b*2*SY+c*2*SZ;this.G[a+b*GX+c*GX*GY]=D[q]<0||D[q+1]<0||D[q+SY]<0||D[q+SY+1]<0||D[q+SZ]<0||D[q+SZ+1]<0||D[q+SZ+SY]<0||D[q+SZ+SY+1]<0?1:0}}
+  // Zutaten für die Grafikkarte: 0 ist Luft, sonst Zutat + 1. Bleibt beim Beißen gleich
+  zutatBild(t){const q=t.image.data;for(let i=0;i<q.length;i++)q[i]=this.D[i]<.02?this.M[i]+1:0;t.needsUpdate=true}
+  // Schnitt auf Meereshöhe für den Schaum
+  uferBild(t){const q=t.image.data;for(let k=0,o=0;k<NZ;k++)for(let i=0;i<NX;i++,o++)q[o]=clamp((this.D[i+SY+k*SZ]/KL*.5+.5)*255,0,255);t.needsUpdate=true;this.ufer=false}
   // Alles suchen, was nicht mehr am Boden hängt
   lose(){const G=this.G,F=this.F,st=this.st;F.fill(0);let n=0;const p=GX*GY;for(let c=0;c<GZ;c++)for(let a=0;a<GX;a++){const q=a+c*p;if(G[q]){F[q]=1;st[n++]=q}}for(const k of this.anker)for(const q of k)if(G[q]&&!F[q]){F[q]=1;st[n++]=q}
     const flut=(liste)=>{while(n){const q=st[--n];if(liste)liste.push(q);const a=q%GX,b=(q/GX|0)%GY,c=q/p|0;let r;if(a>0&&G[r=q-1]&&!F[r]){F[r]=1;st[n++]=r}if(a<GX-1&&G[r=q+1]&&!F[r]){F[r]=1;st[n++]=r}if(b>0&&G[r=q-GX]&&!F[r]){F[r]=1;st[n++]=r}if(b<GY-1&&G[r=q+GX]&&!F[r]){F[r]=1;st[n++]=r}if(c>0&&G[r=q-p]&&!F[r]){F[r]=1;st[n++]=r}if(c<GZ-1&&G[r=q+p]&&!F[r]){F[r]=1;st[n++]=r}}};flut(null);
