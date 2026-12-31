@@ -1,6 +1,6 @@
 // Funken, Rauch, Feuerball, Splitter, Regen
 import * as THREE from 'three';
-import {uhr,RAUSCH,rU} from './bild.js?v=5';
+import {uhr,RAUSCH,rU} from './bild.js?v=6';
 const V=THREE.Vector3,z=(a,b)=>a+Math.random()*(b-a);
 export class Effekte{
   constructor(s,cam){this.s=s;const N=this.N=900;const g=new THREE.BufferGeometry();this.fp=new Float32Array(N*6);this.fc=new Float32Array(N*6);g.setAttribute('position',new THREE.BufferAttribute(this.fp,3));g.setAttribute('color',new THREE.BufferAttribute(this.fc,3));this.fl=new THREE.LineSegments(g,new THREE.LineBasicMaterial({vertexColors:true,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));this.fl.frustumCulled=false;s.add(this.fl);this.f=[];for(let i=0;i<N;i++)this.f.push({p:new V,v:new V,l:0,m:1,c:new THREE.Color});this.fi=0;

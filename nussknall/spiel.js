@@ -1,13 +1,13 @@
 // Nussknall: Ablauf, Kamera, Oberfläche
 import * as THREE from 'three';
-import {Bild,uhr,boden} from './bild.js?v=5';
-import {Kalle,horst,stoff,glut,fellGuete,zieh} from './kalle.js?v=5';
-import {Nuss,ARTEN,nussGuete} from './nuesse.js?v=5';
-import {Effekte} from './effekte.js?v=5';
-import {Welt,WELTEN} from './welt.js?v=5';
-import * as F from './fortschritt.js?v=5';
-import * as ton from './ton.js?v=5';
-import {NAMEN,BOSS,KALLE,SIEG,FLUCHT,VORFALL,ZUSTAND,WUT,FINALE,KRANK,HOCHREIN,GEREDE,GOLD,PANZER,AUFTRAG,DANK,STECK,STREICHEL} from './texte.js?v=5';
+import {Bild,uhr,boden} from './bild.js?v=6';
+import {Kalle,horst,stoff,glut,fellGuete,zieh} from './kalle.js?v=6';
+import {Nuss,ARTEN,nussGuete} from './nuesse.js?v=6';
+import {Effekte} from './effekte.js?v=6';
+import {Welt,WELTEN} from './welt.js?v=6';
+import * as F from './fortschritt.js?v=6';
+import * as ton from './ton.js?v=6';
+import {NAMEN,BOSS,KALLE,SIEG,FLUCHT,VORFALL,ZUSTAND,WUT,FINALE,KRANK,HOCHREIN,GEREDE,GOLD,PANZER,AUFTRAG,DANK,STECK,STREICHEL} from './texte.js?v=6';
 const $=i=>document.getElementById(i),V=(x,y,z)=>new THREE.Vector3(x,y,z),{lerp,clamp,smoothstep}=THREE.MathUtils,wahl=a=>a[Math.random()*a.length|0],B=document.body;
 const KEY='nussknall-1',ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,TEST=location.hash==='#test';
 let S;try{S=F.lade(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=F.lade()}

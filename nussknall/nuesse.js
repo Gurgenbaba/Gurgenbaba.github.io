@@ -1,8 +1,8 @@
 // Nüsse: Formen, Schalen, Risse mit Glut, Splitter
 import * as THREE from 'three';
-import {uhr,RAUSCH,rU} from './bild.js?v=5';
-import {stoff,glut,pelz,fellWeg} from './kalle.js?v=5';
-import {Gesicht,relief,rahmen,mass} from './gesicht.js?v=5';
+import {uhr,RAUSCH,rU} from './bild.js?v=6';
+import {stoff,glut,pelz,fellWeg} from './kalle.js?v=6';
+import {Gesicht,relief,rahmen,mass} from './gesicht.js?v=6';
 const {smoothstep:ss,clamp,lerp}=THREE.MathUtils,C=c=>new THREE.Color(c),mix=(a,b,t)=>a.clone().lerp(b,clamp(t,0,1));
 const h=(x,y,z)=>{const s=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return s-Math.floor(s)};
 export function n3(x,y,z){const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z);let a=x-X,b=y-Y,c=z-Z;a=a*a*(3-2*a);b=b*b*(3-2*b);c=c*c*(3-2*c);const L=lerp;return L(L(L(h(X,Y,Z),h(X+1,Y,Z),a),L(h(X,Y+1,Z),h(X+1,Y+1,Z),a),b),L(L(h(X,Y,Z+1),h(X+1,Y,Z+1),a),L(h(X,Y+1,Z+1),h(X+1,Y+1,Z+1),a),b),c)}

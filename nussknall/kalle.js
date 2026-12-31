@@ -1,7 +1,7 @@
 // Kalle Knack: Körper aus weichen Formen, Schalenfell, Tuningteile
 import * as THREE from 'three';
-import {uhr,RAUSCH,rU} from './bild.js?v=5';
-import {auge} from './gesicht.js?v=5';
+import {uhr,RAUSCH,rU} from './bild.js?v=6';
+import {auge} from './gesicht.js?v=6';
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),{lerp,smoothstep,clamp}=THREE.MathUtils;
 const ell=(p,x,y,z,a,b,c)=>{const X=(p.x-x)/a,Y=(p.y-y)/b,Z=(p.z-z)/c,k=Math.hypot(X,Y,Z);return(k-1)*Math.min(a,b,c)};
 const sm=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25};
