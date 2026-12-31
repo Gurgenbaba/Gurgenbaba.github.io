@@ -1,13 +1,13 @@
 // Nussknall: Ablauf, Kamera, Oberfläche
 import * as THREE from 'three';
-import {Bild,uhr,boden} from './bild.js?v=4';
-import {Kalle,horst,stoff,glut,fellGuete,zieh} from './kalle.js?v=4';
-import {Nuss,ARTEN,vorbau} from './nuesse.js?v=4';
-import {Effekte} from './effekte.js?v=4';
-import {Welt,WELTEN} from './welt.js?v=4';
-import * as F from './fortschritt.js?v=4';
-import * as ton from './ton.js?v=4';
-import {NAMEN,BOSS,KALLE,SIEG,FLUCHT,VORFALL,ZUSTAND,WUT,FINALE,KRANK,HOCHREIN,GEREDE,GOLD,PANZER,AUFTRAG,DANK,STECK,STREICHEL} from './texte.js?v=4';
+import {Bild,uhr,boden} from './bild.js?v=5';
+import {Kalle,horst,stoff,glut,fellGuete,zieh} from './kalle.js?v=5';
+import {Nuss,ARTEN,nussGuete} from './nuesse.js?v=5';
+import {Effekte} from './effekte.js?v=5';
+import {Welt,WELTEN} from './welt.js?v=5';
+import * as F from './fortschritt.js?v=5';
+import * as ton from './ton.js?v=5';
+import {NAMEN,BOSS,KALLE,SIEG,FLUCHT,VORFALL,ZUSTAND,WUT,FINALE,KRANK,HOCHREIN,GEREDE,GOLD,PANZER,AUFTRAG,DANK,STECK,STREICHEL} from './texte.js?v=5';
 const $=i=>document.getElementById(i),V=(x,y,z)=>new THREE.Vector3(x,y,z),{lerp,clamp,smoothstep}=THREE.MathUtils,wahl=a=>a[Math.random()*a.length|0],B=document.body;
 const KEY='nussknall-1',ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,TEST=location.hash==='#test';
 let S;try{S=F.lade(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=F.lade()}
@@ -15,7 +15,7 @@ let weg=false;const sichern=()=>{if(weg)return;S.zuletzt=Date.now();try{localSto
 const stempel=()=>{try{return 1+(window.GBAlbum?.tag().bonus||0)/100}catch(e){return 1}}; // Stempelkarte der Daddelbude
 /* Bild */
 const r=new THREE.WebGLRenderer({canvas:$('c'),antialias:false,powerPreference:'high-performance'});r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;r.info.autoReset=true;
-const sz=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.05,900),bild=new Bild(r),welt=new Welt(sz,r),ef=new Effekte(sz,cam),kalle=new Kalle();sz.add(kalle.w);welt.donner=()=>{if(!pause&&phase!=='titel')ton.donner()};
+const sz=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.05,900),lay_=cam.layers.enable(1),bild=new Bild(r),welt=new Welt(sz,r),ef=new Effekte(sz,cam),kalle=new Kalle();sz.add(kalle.w);welt.donner=()=>{if(!pause&&phase!=='titel')ton.donner()};
 // Untergrund für die kleinen Nüsse: Baumstumpf mit Rinde und Jahresringen, in Garage, Hafen und Bielefeld ein Ölfass
 const sockel=new THREE.Group(),stumpf=new THREE.Group(),fass=new THREE.Group();{
   const g=new THREE.CylinderGeometry(.35,.40,1,72,14,true),P=g.attributes.position,c=new Float32Array(P.count*3),h=new THREE.Color('#5a4030'),d=new THREE.Color('#150d08'),F_=new THREE.Color();for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),w=Math.atan2(z,x),ri=Math.abs(Math.sin(w*11+Math.sin(y*7+w*3)*.7)),q=1-.13*Math.pow(ri,3)+.03*Math.sin(w*3+1),fu=1+Math.pow(Math.max(0,.5-(y+.5))*2,2)*(.22+.22*Math.max(0,Math.sin(w*5+.6)));P.setXYZ(i,x*q*fu,y,z*q*fu);F_.copy(h).lerp(d,Math.pow(ri,2)).multiplyScalar(.7+.5*Math.abs(Math.sin(y*13+w*5)));c.set([F_.r,F_.g,F_.b],i*3)}g.setAttribute('color',new THREE.BufferAttribute(c,3));g.computeVertexNormals();
@@ -35,7 +35,7 @@ let phase='titel',nuss=null,hp=1,hpM=1,nz=0,pT=0,gas=0,gasZeit=0,gasWart=0,bossT
 const W=()=>(S.etappe-1)%WELTEN.length,istBoss=()=>S.nuss>=F.NUESSE-1&&!farm;
 function neueNuss(sofort){nuss?.frei();const w=WELTEN[W()];zyk=Math.floor((S.etappe-1)/WELTEN.length);if(letzteWelt!==S.etappe){if(W()!==welt.i||!welt.g)welt.lade(W(),w.R);letzteWelt=S.etappe;const u=bild.u;u.tief.value.set(w.tief);u.hoch.value.set(w.hoch);u.streif.value.set(w.streif);bau()}
   const b=istBoss(),i=farm?Math.min(S.nuss,F.NUESSE-2):S.nuss;R=w.R*(.78+.05*Math.min(i,6))*(b?1.38:1)*(1+Math.min(1.2,zyk*.12));const au=!b&&!sofort&&S.nuesse>8&&Math.random()<F.goldChance(S);nuss=new Nuss(w.nuss,R,b,zyk,au);panzerT=0;panzerWar=false;if(au){setTimeout(()=>sage(wahl(GOLD),2.6,0),500);ton.einbau()}hpM=hp=F.hp(S.etappe,b?F.NUESSE-1:i);fern=w.R>10;
-  let cy,cx,ho=1.22;if(fern){cy=R*.74;cx=2+R*2.35;cN.set(cx,cy,0);nuss.g.position.copy(cN);cz.set(1.45,1.25,0);nuss.treff=cN.clone().add(V(-1,-.35,.12).normalize().multiplyScalar(R*.99))}
+  let cy,cx,ho=1.22;if(fern){cy=R*.74;cx=2+R*2.35;cN.set(cx,cy,-R*.72);nuss.g.position.copy(cN);cz.set(1.45,1.25,-.1);nuss.treff=cN.clone().add(V(-.95,-.42,.05).normalize().multiplyScalar(R*.99))}
   else{const klein=R<.95,ab=ARTEN[w.nuss].r(V(0,-1,0));if(klein){cy=1.02+R*.35;sockel.scale.set(Math.max(1,R*1.5),cy-ab*R+.02,Math.max(1,R*1.5));sockel.visible=true;stumpf.visible=W()===0;fass.visible=!stumpf.visible}else{sockel.visible=false;cy=ab*R*(R>2?.86:.97)}
     ho=clamp(1.22,cy-R*.55,cy+R*.3);let x=1.22;const dy=ho-cy;cx=x+Math.sqrt(Math.max(.01,R*R-dy*dy));for(let k=0;k<4;k++){const d=V(x-cx,dy,0),l=d.length();cx+=(nuss.rand(d.normalize())-l)*1}cN.set(cx,cy,0);nuss.g.position.copy(cN);cz.set(x+.02,ho,0);nuss.treff=cz.clone();sockel.position.set(cx,0,0)}
   if(fern)sockel.visible=false;nuss.u.ort.value.copy(nuss.treff).sub(cN).divideScalar(R);sz.add(nuss.g);
@@ -50,7 +50,7 @@ let kick=0;
 /* Finale: der letzte Schlag gehört ins Kino */
 function finale(){phase='fin';kinoZ=0;finT=0;hp=0;const a=Object.keys(FINALE);let n;do n=wahl(a);while(n===fin);fin=n;nuss.u.riss.value=1;kinoAn(4.6);gasZeit=0;if(fin==='cool')ton.einbau()}
 function finTick(dt){finT+=dt;const t=finT;let x=0,y=0,ry=0;nuss.u.puls.value=.5+.5*Math.sin(t*22);shake=Math.max(shake,.16);
-  if(fin==='cool'){cool=1;kalle.stolz=smoothstep(t,0,.35);if(t>1.55){tod();sage(FINALE.cool,3)}}
+  if(fin==='cool'){cool=1;kalle.stolz=smoothstep(t,0,.35);nuss.bruell=.5;if(!fern)nuss.g.rotation.y=-.62*smoothstep(t,.1,.6);if(t>1.55){tod();sage(FINALE.cool,3)}}
   else if(fin==='stampf'){const k=clamp(t/.55,0,1);y=(1-(1-k)*(1-k))*(WELTEN[W()].nuss==='walnuss'?2.6:4.6+Math.min(R,4));if(t>1.0)y*=Math.max(0,1-((t-1.0)/.15)**2);x=fern?0:smoothstep(t,.2,.9)*Math.min(cN.x,R+1.2);kalle.hoch=t<1?.5:0;if(!finTick.a&&t<.1){finTick.a=1;ton.gas();ef.rauch(V(0,.1,0),10,1.6,{a:.6,m:1})}if(t>=1.15){finTick.a=0;fx.x=0;fx.y=0;ton.fall(9);ef.rauch(V(x,.2,0),12,2.6,{a:.7,m:1.4});tod();sage(FINALE.stampf,3);return}}
   else{if(t<.6)x=-smoothstep(t,0,.5)*.55;else{x=-.55+((t-.6)/.2)**2*(cN.x+R);if(!finTick.a){finTick.a=1;ton.gas();gasZeit=.8;ef.rauch(V(-1,.6,0),12,1.6,{feuer:1,v:1.4,m:.9})}}if(t>=.8){finTick.a=0;fx.weg=1;tod();sage(FINALE.schuss,3);return}}
   fx.x=x;fx.y=y}
@@ -125,7 +125,7 @@ const GSTART=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)||(navigator.m
 let PW=0,PH=0,guete=S.grafik===2?2:GSTART,skala=S.grafik===2?.6:1,deckel=1;const FELL=[1,.6,.42,.3],GLATT=[4,2,2,0];
 function groesse(){const w=innerWidth,h=innerHeight,ho=h>w;const t=B.classList.contains('titel');const wr=$('werk');PW=t||ho?0:wr.offsetWidth;PH=!t&&ho?wr.offsetHeight:0;B.style.setProperty('--p',PW+'px');B.style.setProperty('--h',PH+'px');const pr=Math.min(devicePixelRatio||1,1.5);r.setPixelRatio(pr);r.setSize(w,h,false);
   // Obergrenze für gerechnete Bildpunkte, egal wie groß der Bildschirm ist
-  const voll=Math.min(pr,Math.sqrt((guete?1.1e6:2.3e6)/(w*h)))*skala;if(bild.rt.samples!==GLATT[guete]){bild.rt.samples=GLATT[guete];bild.rt.dispose()}bild.groesse(Math.max(2,w*voll|0),Math.max(2,h*voll|0));bild.rand((w-PW)/w,PH/h);bild.spiegel=guete<2;zieh.weich.value=GLATT[guete]?1:0;fellGuete(FELL[guete]);cam.aspect=w/h;cam.setViewOffset(w,h,PW/2,PH/2,w,h)}
+  const voll=Math.min(pr,Math.sqrt((guete?1.1e6:2.3e6)/(w*h)))*skala;if(bild.rt.samples!==GLATT[guete]){bild.rt.samples=GLATT[guete];bild.rt.dispose()}bild.groesse(Math.max(2,w*voll|0),Math.max(2,h*voll|0));bild.rand((w-PW)/w,PH/h);bild.spiegel=guete<2;zieh.weich.value=GLATT[guete]?1:0;fellGuete(FELL[guete]);nussGuete(guete);cam.aspect=w/h;cam.setViewOffset(w,h,PW/2,PH/2,w,h)}
 bild.vorSpiegel=an=>fellGuete(FELL[guete],an);
 addEventListener('resize',groesse);let mZ=0,mN=0,ruheT=0,gutT=0;
 function regler(dt){mZ+=dt;mN++;if(mZ<.6)return;const m=mZ/mN*1000;mZ=mN=0;if(S.fps)$('fps').textContent=Math.round(1000/m)+' FPS, Auflösung '+Math.round(skala*100)+' %, Stufe '+guete;if(ruheT>0){ruheT-=.6;return}if(S.grafik||pause||document.hidden)return;
@@ -133,17 +133,17 @@ function regler(dt){mZ+=dt;mN++;if(mZ<.6)return;const m=mZ/mN*1000;mZ=mN=0;if(S.
   else if(m<17.4&&skala<deckel-.01){gutT+=.6;if(gutT>6){gutT=0;skala=Math.min(1,skala+.05);ruheT=.6;groesse()}}else if(m<17.4){gutT+=.6;if(gutT>45){gutT=0;deckel=Math.min(1,deckel+.05)}}}
 /* Kamera */
 const kp=V(3,1,5),kt=V(1,1,0),zp=V(0,0,0),zt=V(0,0,0);let kf=40;
-function kamera(dt){const w=innerWidth-PW,h=innerHeight-PH,as=w/h,sch=clamp(1.25/as,1,2.3),k=smoothstep(R,.7,2.6),k2=smoothstep(R,2.4,7),t=uhr.value;let f;
+function kamera(dt){const w=innerWidth-PW,h=innerHeight-PH,as=w/h,sch=clamp(1.25/as,1,2.3),k=smoothstep(R,.7,2.6),k2=smoothstep(R,1.9,2.9),t=uhr.value;let f;
   if(phase==='titel'){const s=as<1;zp.set(s?1.5:2.15,s?.95:.82,s?4.4:3.1);zt.set(s?.35:-.15,s?.78:1.02,0);if(s)zt.y=.55;zp.x+=Math.sin(t*.22)*.35;f=s?46:38}
   else if(einb>0){zp.set(1.7,1.25,2.5*Math.sqrt(sch));zt.set(0,1.25,0);f=40}
   else if(cool>0&&(phase==='fin'||phase==='bruch')){const g=1+(R>10?0:Math.min(R,3)*.10);zp.set(fern?-3.4:-3.7*g,.8,fern?3.3:3.1*g);zt.set(fern?1.6:.75,1.45,fern?0:-.2);f=as<1?60:46}
   else if(fern){zp.set(-3.5,1.0,4.1);zt.set(1.9,2.2,1.05);f=56;if(as<1.05){zp.set(-4.8,1.1,3.6);zt.set(.6,2.35,1.15);f=66}}
-  else{zp.set(lerp(lerp(1.6,-.6,k),-3.6,k2),lerp(.98,.7,k),(lerp(lerp(3.9,5.4,k),6.4,k2)+Math.min(R,3)*.8)*lerp(1,sch,.8)*(1+Math.min(7,kalle.mu||0)*.035));zt.set(lerp(lerp(as<1?.45:.72,as<1?.75:1.25,k),1.9,k2),lerp(lerp(1.16,1.5,k),2.75,k2),0);f=lerp(40,56,k2)}
+  else{zp.set(lerp(lerp(1.6,-.6,k),-3.3,k2),lerp(.98,.7,k),lerp(lerp(3.9,5.4,k)+Math.min(R,3)*.8,5.7+R*.95,k2)*lerp(1,sch,.8)*(1+Math.min(7,kalle.mu||0)*.035));zt.set(lerp(lerp(as<1?.45:.72,as<1?.75:1.25,k),.75+R*.27,k2),lerp(lerp(1.16,1.5,k),.95+R*.44,k2),0);f=lerp(40,52,k2)}
   if(orbit>0&&phase!=='titel'){const a=orbit*(fern?.25:1.1);const d=zp.clone().sub(zt);d.applyAxisAngle(V(0,1,0),-a);zp.copy(zt).add(d);zp.y+=.3*orbit}
   if(as<1&&phase!=='titel')zt.y+=.35;if(gasZeit>0){zp.lerp(zt,.10);f+=7}if(kinoZ>0&&!(phase==='fin'&&cool)){zp.sub(zt).multiplyScalar(R<2?1.5:1.3).add(zt);zp.y=Math.max(.35,zp.y-.35);zt.y+=.35}if(phase==='fin'&&fin==='stampf'){zt.y+=fx.y*.5;zp.x-=.8;zp.z+=4;zp.y=.35;f+=14}
   const g=1-Math.exp(-dt*(phase==='titel'?3:einb>0?7:3.2));kp.lerp(zp,g);kt.lerp(zt,g);kf+=(f-kf)*g;shake*=Math.exp(-dt*6);const s=ruhig?0:shake*.055;cam.position.copy(kp).add(V(Math.sin(t*1.1)*.02+Math.sin(t*71)*s,Math.sin(t*.9)*.015+Math.sin(t*83)*s,Math.cos(t*67)*s*.6));if(cam.position.y<.25)cam.position.y=.25;cam.fov=2*Math.atan(Math.tan(kf*Math.PI/360)*innerHeight/h)*180/Math.PI;cam.lookAt(kt);zoom*=Math.exp(-dt*9);if(!ruhig){roll+=(((kinoZ>0?.05:wahn/100*.035)*Math.sin(t*.7)+(phase==='fin'?.05:0))-roll)*Math.min(1,dt*3);cam.rotateZ(roll);cam.fov*=1-.035*zoom}cam.updateProjectionMatrix();
   const L=welt.key;L.position.set(4.2,6.6,6.2);L.target.position.set(.6,.9,0);if(!fern&&R>2){L.position.set(-5,8+R*1.2,9+R);L.target.position.set(cN.x*.6,R*.6,0)}const di=L.position.distanceTo(L.target.position);L.intensity=welt.w.key[1]*Math.pow(di/9.5,1.1)*(fern?.9:1);if(fx.y>.1){L.target.position.set(fx.x*.5,fx.y*.6,0)}L.angle=fern?.42:R>2?.62:.5;L.shadow.camera.near=2;L.shadow.camera.far=di+R*2+8;
-  if(fern){welt.rim2.position.set(-.6,.75,.75)}}
+  if(fern){welt.rim2.position.set(-.6,.75,.75);welt.rim2.color.copy(welt.key.color)}}
 /* Schleife */
 let vorher=0,crewZ=0;function tick(jetzt){requestAnimationFrame(tick);const roh=Math.min(.1,(jetzt-vorher)/1000||.016);vorher=jetzt;if(!TEST&&!document.hidden)regler(roh);schritt(pause?0:roh,roh)}
 function schritt(roh,uiDt=roh){slow+=((phase==='bruch'&&istBoss()&&pT<.22?.12:1)-slow)*Math.min(1,roh*(slow<.9?2.2:12));const dt=roh*slow;uhr.value+=dt;if(!welt.g){neueNuss(true);bau()}
@@ -164,7 +164,7 @@ function schritt(roh,uiDt=roh){slow+=((phase==='bruch'&&istBoss()&&pT<.22?.12:1)
   if(phase!=='titel'){if(!vor){vorT-=roh;if(vorT<=0&&kino<=0&&!istBoss()&&S.nuesse>6)vorfall()}else{vor.t0-=roh;$('vor').firstElementChild.style.transform=`scaleX(${Math.max(0,vor.t0/16)})`;if(vor.t0<=0){$('vor').hidden=true;vor=null;vorT=45}}
     spruchT-=roh;if(spruchT<=0&&subT<=0&&kino<=0){spruchT=24+Math.random()*22;if(horste.length&&Math.random()<.45){rede=[...wahl(GEREDE)];redeN=0}else sage(wahl(KALLE))}if(rede&&subT<=0){if(redeN>=rede.length)rede=null;else{const x=rede[redeN];sage((redeN%2?'Horst: ':'Kalle: ')+x,Math.max(2.2,x.length*.065),redeN%2===0);redeN++}}auftragTick(roh)}
   if(subT>0){subT-=uiDt;if(subT<=0)$('sub').classList.remove('an')}
-  fellLicht(roh);nuss.tick(dt);{const an=kinoZ>0&&phase==='kampf'&&kalle.hoch<=0;strahl.forEach((m,i)=>{m.visible=an;if(!an)return;const a=kalle.lid[i].getWorldPosition(V(0,0,0)),b=nuss.treff.clone().add(V(0,Math.sin(uhr.value*7+i)*Math.min(R*.18,.5),Math.cos(uhr.value*5)*Math.min(R*.12,.3))),d=b.clone().sub(a),l=d.length();m.position.copy(a);m.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());const w=(fern?.09:.028)*(1+.35*Math.sin(uhr.value*70+i));m.scale.set(w,l,w);if(Math.random()<dt*24)ef.funken(b,3,5+Math.min(R,8),'#ff3a1a')})}if(fern&&phase!=='fall')nuss.i.rotation.y=Math.sin(uhr.value*.05)*.02;welt.tick(dt,uhr.value,ef);ef.reg.material.uniforms.k.value=boden.regen.value;ef.reg.material.uniforms.c.value.copy(welt.rim.color);kamera(roh);ef.tick(dt,cam);
+  kalle.blick=phase==='titel'||cool>0?0:(fern?-.85:-.25-.55*smoothstep(R,1,3))*(.8+.2*Math.sin(uhr.value*.31));fellLicht(roh);nuss.blick=nuss.blick||V(0,1.6,0);nuss.blick.set(0,1.55+fx.y,0);if(Math.sin(uhr.value*.37)>.72&&phase==='kampf')nuss.blick.copy(cam.position);nuss.tick(dt);{const an=kinoZ>0&&phase==='kampf'&&kalle.hoch<=0;strahl.forEach((m,i)=>{m.visible=an;if(!an)return;const a=kalle.augen[i].getWorldPosition(V(0,0,0)),b=nuss.treff.clone().add(V(0,Math.sin(uhr.value*7+i)*Math.min(R*.18,.5),Math.cos(uhr.value*5)*Math.min(R*.12,.3))),d=b.clone().sub(a),l=d.length();m.position.copy(a);m.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());const w=(fern?.09:.028)*(1+.35*Math.sin(uhr.value*70+i));m.scale.set(w,l,w);if(Math.random()<dt*24)ef.funken(b,3,5+Math.min(R,8),'#ff3a1a')})}if(fern&&phase!=='fall')nuss.i.rotation.y=Math.sin(uhr.value*.05)*.02;welt.tick(dt,uhr.value,ef);ef.reg.material.uniforms.k.value=boden.regen.value;ef.reg.material.uniforms.c.value.copy(welt.rim.color);kamera(roh);ef.tick(dt,cam);
   bild.u.blitz.value*=Math.exp(-roh*9);const ww=bild.u.ww.value;ww.z+=roh*1.7;ww.w*=Math.exp(-roh*2.6);bild.u.hell.value=1;hud(uiDt);if(!schritt.ohne)bild.zeichne(sz,cam)}
 let uT=0;function hud(dt){zeigK+=(S.kerne-zeigK)*Math.min(1,dt*9);if(Math.abs(S.kerne-zeigK)<1)zeigK=S.kerne;for(let i=zl.length-1;i>=0;i--){const z=zl[i];z.t+=dt;const l=z.k==='g'?1.5:z.k?.9:.65,k=z.t/l;if(k>=1){z.e.remove();zl.splice(i,1);continue}z.e.style.transform=`translate(${z.x+z.vx*k}px,${z.y-90*Math.sqrt(k)}px) translate(-50%,-50%) scale(${k<.12?1.5-k*4:1})`;z.e.style.opacity=k>.6?(1-k)*2.5:1}
   uT-=dt;if(uT>0)return;uT=.08;setz($('kerne'),F.zahl(zeigK)+'<small>Kerne</small>');const q=clamp(hp/hpM,0,1);$('hp').children[0].style.transform=$('hp').children[1].style.transform=`scaleX(${phase==='bruch'?0:q})`;$('hpz').textContent=phase==='bruch'?'Geknackt':F.zahl(Math.max(0,hp))+(panzerT>0?`, Panzer: noch ${panzerN}-mal tippen`:istBoss()&&phase==='kampf'?`, noch ${Math.ceil(bossT)} s`:'');
@@ -174,5 +174,5 @@ let uiZ=0;
 /* Start */
 $('fps').hidden=!S.fps;for(const o of F.ORDEN)if(F.ordenHat(S,o))gesehen.add(o[0]);groesse();if(S.nuesse)$('tt').textContent=`Etappe ${S.etappe} wartet. Kalle auch. Er blinzelt nicht.`;
 document.fonts?.load('800 90px "Saira Extra Condensed"').catch(()=>{});
-setTimeout(()=>{neueNuss(true);bau();kalle.tick(.01,cz,1,true,false);kp.set(3.4,.7,3.4);window.bereit=true;$('los').disabled=false;$('los').textContent=S.nuesse?'Weiterknacken':'Nüsse knacken';if(!TEST)requestAnimationFrame(tick);let i=0;const warm=()=>{if(i>=WELTEN.length)return;const n=new Nuss(WELTEN[i++].nuss,1,true,0);n.g.position.set(0,-60,0);n.g.scale.setScalar(.01);sz.add(n.g);const f=()=>{n.g.visible=false;setTimeout(warm,90)};if(r.compileAsync)r.compileAsync(n.g,cam,sz).then(f,f);else f()};if(!TEST)setTimeout(warm,300)},60);
-if(TEST)window.T_={akte,panzer:()=>{panzerWar=true;panzerN=5;panzerT=6;nuss.panzer(true)},goldnuss:()=>{nuss.frei();const g=nuss.g.position.clone(),t=nuss.treff;nuss=new Nuss(WELTEN[W()].nuss,R,false,0,true);nuss.g.position.copy(g);nuss.treff=t;sz.add(nuss.g)},bild,ef,welt,sz,horste,absolut,get wahn(){return wahn},finale:n=>{do finale();while(fin!==n)},leeren:()=>{phase='kampf'},nogas:()=>{gas=-1e9;gasZeit=0;spruchT=99},hp:v=>{hp=hpM=v},S,F,schritt,set:o=>{Object.assign(S,o);letzteWelt=-1;phase='fall';farm=false;welt.i=-1;neueNuss(true);bau();ui()},phase:()=>phase,riss:v=>{nuss.u.riss.value=v},kalle,cam,kp,kt,zp,zt,spukAn,vollgas:()=>{gas=100;vollgas()},tod:()=>schaden(hp+1),vorfall,karteweg:()=>{kino=0;$('karte').classList.remove('an')},get R(){return R},r};
+setTimeout(()=>{neueNuss(true);bau();kalle.tick(.01,cz,1,true,false);kp.set(3.4,.7,3.4);window.bereit=true;$('los').disabled=false;$('los').textContent=S.nuesse?'Weiterknacken':'Nüsse knacken';if(!TEST)requestAnimationFrame(tick);let i=0;const warm=()=>{if(i>=WELTEN.length*2)return;const w_=WELTEN[i>>1],n=new Nuss(w_.nuss,w_.R,!(i&1),0);i++;n.g.position.set(0,-60,0);n.g.scale.setScalar(.01);sz.add(n.g);const f=()=>{n.g.visible=false;setTimeout(warm,90)};if(r.compileAsync)r.compileAsync(n.g,cam,sz).then(f,f);else f()};if(!TEST)setTimeout(warm,300)},60);
+if(TEST)window.T_={nah:b=>{const f=nuss.ge.f.F.clone().applyQuaternion(nuss.i.quaternion),c=nuss.g.position,R=nuss.R;kp.copy(c).addScaledVector(f,R*3.6).add(V(0,R*.15,0));if(kp.y<.25)kp.y=.25;kt.copy(c);kf=40;nuss.blick.copy(kp).add(V(-R*2,0,0));if(b)nuss.bruell=.4;},akte,panzer:()=>{panzerWar=true;panzerN=5;panzerT=6;nuss.panzer(true)},goldnuss:()=>{nuss.frei();const g=nuss.g.position.clone(),t=nuss.treff;nuss=new Nuss(WELTEN[W()].nuss,R,false,0,true);nuss.g.position.copy(g);nuss.treff=t;sz.add(nuss.g)},bild,ef,welt,sz,horste,absolut,get wahn(){return wahn},finale:n=>{do finale();while(fin!==n)},leeren:()=>{phase='kampf'},nogas:()=>{gas=-1e9;gasZeit=0;spruchT=99},hp:v=>{hp=hpM=v},S,F,schritt,set:o=>{Object.assign(S,o);letzteWelt=-1;phase='fall';farm=false;welt.i=-1;neueNuss(true);bau();ui()},phase:()=>phase,riss:v=>{nuss.u.riss.value=v},kalle,cam,kp,kt,zp,zt,spukAn,vollgas:()=>{gas=100;vollgas()},tod:()=>schaden(hp+1),vorfall,karteweg:()=>{kino=0;$('karte').classList.remove('an')},get R(){return R},r};
