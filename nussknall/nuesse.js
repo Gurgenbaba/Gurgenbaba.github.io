@@ -1,7 +1,7 @@
 // Nüsse: Formen, Schalen, Risse mit Glut, Splitter
 import * as THREE from 'three';
-import {uhr,RAUSCH,rU} from './bild.js';
-import {stoff,glut,pelz,fellWeg} from './kalle.js';
+import {uhr,RAUSCH,rU} from './bild.js?v=4';
+import {stoff,glut,pelz,fellWeg} from './kalle.js?v=4';
 const {smoothstep:ss,clamp,lerp}=THREE.MathUtils,C=c=>new THREE.Color(c),mix=(a,b,t)=>a.clone().lerp(b,clamp(t,0,1));
 const h=(x,y,z)=>{const s=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return s-Math.floor(s)};
 export function n3(x,y,z){const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z);let a=x-X,b=y-Y,c=z-Z;a=a*a*(3-2*a);b=b*b*(3-2*b);c=c*c*(3-2*c);const L=lerp;return L(L(L(h(X,Y,Z),h(X+1,Y,Z),a),L(h(X,Y+1,Z),h(X+1,Y+1,Z),a),b),L(L(h(X,Y,Z+1),h(X+1,Y,Z+1),a),L(h(X,Y+1,Z+1),h(X+1,Y+1,Z+1),a),b),c)}
@@ -35,7 +35,7 @@ export class Nuss{
         float w=(.03+.10*riss)*(.5+n3(vP*6.));rk=smoothstep(w,w*.25,b-a)*smoothstep(0.,.3,re);diffuseColor.rgb*=1.-.9*smoothstep(w*2.2,0.,b-a)*smoothstep(0.,.3,re);}`)
        .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=glu*rk*(.35+5.*riss*riss+puls*5.)*(.7+.5*n3(vP*4.+zeit*1.6));')
        .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float k=fe;vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition);normal=normalize(normal-(dFdx(k)*cross(dy,normal)+dFdy(k)*cross(normal,dx))/max(abs(dot(dx,cross(dy,normal))),1e-7)*uR*sign(dot(dx,cross(dy,normal))));}')};m.customProgramCacheKey=()=>'nuss';
-    const n=this.n=new THREE.Mesh(geo,m);n.castShadow=n.receiveShadow=true;i.add(n);if(A.fell){const p=pelz(form(a,60),{l:.10,n:10,d:26});p.children[0].visible=false;i.add(p);this.fell=p.fell}
+    const n=this.n=new THREE.Mesh(geo,m);n.castShadow=n.receiveShadow=true;i.add(n);if(A.fell){const p=pelz(form(a,60),{l:.15,n:18,d:60,legt:.75});p.children[0].visible=false;i.add(p);this.fell=p.fell}
     this.gold=gold;if(gold){m.color.set('#ffc14a').multiplyScalar(2.1);m.metalness=1;m.roughness=.2;m.vertexColors=true;m.emissive.set('#a8650c');if(this.fell)this.fell.visible=false}
     i.scale.setScalar(R);const D=(ge,ma,x,y,z)=>{const o=new THREE.Mesh(ge,ma);o.position.set(x,y,z);o.castShadow=true;i.add(o);return o};this.auge=[];
     if(a==='mutter')i.rotation.z=.0;

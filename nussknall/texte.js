@@ -45,3 +45,5 @@ VORFALL.push(
  {t:'Die Schale spricht',x:'„Innen bin ich auch nur eine Nuss.“',a:['Umarmen',{niete:'Schön war es. Sie hat trotzdem verloren.'}],b:['Trotzdem hauen',{wucht:35}]},
  {t:'Ein Paket für den Nachbarn',x:'Der Nachbar ist seit 1987 ein Specht.',a:['Annehmen',{geld:85}],b:['Hineinklettern',{spuk:'schwerelos',regen:25}]},
  {t:'Horst hat ein Einhorn gemietet',x:'Es ist ein Esel mit einer Karotte. Es weiß Bescheid.',a:['Reiten',{gas:1,regen:15}],b:['Karotte essen',{wucht:25}]});
+
+export const STREICHEL=['Finger weg. ... Weiter links.','Das ist Kampffell. Kein ... oh ja, da.','Wenn du das jemandem erzählst, knacke ich dich.','Ich schnurre nicht. Das ist der Motor.','Horst, guck weg.','Gegen den Strich kostet extra.'];
