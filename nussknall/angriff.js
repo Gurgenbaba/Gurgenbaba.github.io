@@ -1,7 +1,7 @@
 // Boss wirft, Kalle kontert: Wurfgeschosse je Nussart, Zielring am Bildschirm, Rückflug
 import * as THREE from 'three';
-import {uhr} from './bild.js?v=8';
-import {stoff,glut} from './kalle.js?v=8';
+import {uhr} from './bild.js?v=9';
+import {stoff,glut} from './kalle.js?v=9';
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),M=(c,r=.6,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,side:2}),N=(g,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=true;return o},Q=(x,y,z)=>new THREE.BoxGeometry(x,y,z),Z=(a,b,h,n=20)=>new THREE.CylinderGeometry(a,b,h,n),K=(r,n=18)=>new THREE.SphereGeometry(r,n,n*.7|0);
 const papier=(z)=>{const c=document.createElement('canvas');c.width=256;c.height=340;const x=c.getContext('2d');x.fillStyle='#efe8d8';x.fillRect(0,0,256,340);x.fillStyle='#8a1410';x.font='900 40px sans-serif';x.textAlign='center';x.fillText(z,128,60);x.fillStyle='#5a544a';for(let i=0;i<11;i++)x.fillRect(28,92+i*19,130+70*Math.abs(Math.sin(i*3)),6);x.strokeStyle='#8a1410';x.lineWidth=6;x.beginPath();x.arc(196,292,26,0,7);x.stroke();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
 // Größe rund 0,5. Jede Nussart hat ihr eigenes Geschoss

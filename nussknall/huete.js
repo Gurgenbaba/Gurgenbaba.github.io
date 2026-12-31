@@ -1,6 +1,6 @@
 // Hüte: Beute von Bossen. Jeder hat eine Form und eine Wirkung (Rechnung in fortschritt.js)
 import * as THREE from 'three';
-import {stoff,glut} from './kalle.js?v=8';
+import {stoff,glut} from './kalle.js?v=9';
 const M=(c,r=.6,m=0,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,metalness:m,...o}),N=(g,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=true;return o};
 const Z=(a,b,h,o=false,n=40)=>new THREE.CylinderGeometry(a,b,h,n,1,o),K=(r,n=28)=>new THREE.SphereGeometry(r,n,n*.7|0),T=(r,t,n=48)=>new THREE.TorusGeometry(r,t,12,n),Q=(x,y,z)=>new THREE.BoxGeometry(x,y,z),L=(p,n=48)=>new THREE.LatheGeometry(p.map(q=>new THREE.Vector2(...q)),n);
 // Ursprung = Scheitel, y nach oben

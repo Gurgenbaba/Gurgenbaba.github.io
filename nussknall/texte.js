@@ -51,5 +51,8 @@ export const STREICHEL=['Finger weg. ... Weiter links.','Das ist Kampffell. Kein
 AUFTRAG.push(['Schick {n} Würfe zurück an den Absender',3,s=>s.z.konter],['Kontere {n}-mal auf den letzten Drücker',2,s=>s.z.perfekt]);
 export const KONTER=['Zurück an Absender.','Rückgabe ohne Kassenbon.','Das hast du verloren.','Annahme verweigert.','Porto zahlst du.'];
 export const AUA=['Autsch. ... Das war Absicht.','Ich sehe drei Nüsse. Alle hässlich.','Horst, bin ich noch schön?','Das hat nicht wehgetan. Horst, hol Eis.','Mein Ohr pfeift. Es pfeift gut.'];
+export const UEBERSPRUCH=['Horst? Halt mein Fell.','Das ist noch nicht mal meine letzte Frisur.','Ich spüre alles. Vor allem die Nüsse.','Wer hat hier das Licht angemacht? Ich.','Meine Nackenhaare haben jetzt auch Nackenhaare.','Drei Dosen Haarspray. Null Reue.','Die Nuss hat Angst. Horst auch. Gut so.'];
+export const UEBERWEG=['Und jetzt ein Nickerchen. Zwei Sekunden.','Frisur sitzt nicht mehr. Kalle auch nicht.','Der Friseur bekommt eine Rechnung.','Wo sind meine Augenbrauen?'];
+AUFTRAG.push(['Verwandle dich {n}-mal, ich film das',1,s=>s.z.ueber,s=>s.etappeMax>=5]);
 export const HUTSPRUCH=['Steht mir. Alles steht mir.','Der gehörte jemandem. Vergangenheitsform.','Hut ab. Und jetzt Hut auf.','Sieht seriös aus. Hatte ich noch nie.','Horst, sag nichts.'];
 GEREDE.push(['Horst, wie sehe ich aus?','Wie ein Eichhörnchen mit Hut, Chef.','Genau. Gefährlich.'],['Horst, ducken!','Ich bin 40 Zentimeter groß, Chef.'],['Wer hat den Bus bestellt?','Es ist Bielefeld, Chef. Es gibt keinen Bus.','Er hat mich überfahren, Horst.'],['Horst, ich habe Post.','Vom Anwalt, Chef.','Schmeckt nach Papier.']);
