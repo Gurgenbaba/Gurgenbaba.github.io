@@ -5,7 +5,7 @@
   const roh = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const lies = k => { try { return JSON.parse(roh(k)) || {}; } catch { return {}; } };
   const an = o => Object.values(o || {}).filter(Boolean).length;
-  const SPIELE = [['doener', 'One Giant Döner', 'one-giant-doener'], ['mauer', '1000 Wege', '1000-wege'], ['kaff', 'Kaff ohne Ende', 'kaff-ohne-ende'], ['pfleg', 'Pfleg los!', 'pfleglos1'], ['furz', 'Furz-Clicker', 'db-furz'], ['handtuch', 'Handtuchkrieg', 'handtuchkrieg1'], ['neun', '9 Spieler online', 'neun-admin-1'], ['wg', 'WG der Abgesetzten', 'wg-abgesetzt2'], ['terlik', 'Terlik!', 'terlik-mama'], ['kemer', 'Kemer!', 'kemer-baba'], ['nuss', 'Nussknall', 'nussknall-1']];
+  const SPIELE = [['doener', 'One Giant Döner', 'one-giant-doener'], ['mauer', '1000 Wege', '1000-wege'], ['kaff', 'Kaff ohne Ende', 'kaff-ohne-ende'], ['pfleg', 'Pfleg los!', 'pfleglos1'], ['furz', 'Furz-Clicker', 'db-furz'], ['handtuch', 'Handtuchkrieg', 'handtuchkrieg1'], ['neun', '9 Spieler online', 'neun-admin-1'], ['wg', 'WG der Abgesetzten', 'wg-abgesetzt2'], ['terlik', 'Terlik!', 'terlik-mama'], ['kemer', 'Kemer!', 'kemer-baba'], ['nuss', 'Nussknall', 'nussknall-1'], ['mampf', 'Mampfred', 'mampfred-1']];
   // [Kennung, Spiel, Text, Ziel, Zähler]. Kennungen nie ändern, nur hinten anfügen.
   const ZIELE = [
     ['d1', 0, '50 Kunden bedient', 50, s => s.served], ['d2', 0, '25 Volltreffer geschnitten', 25, s => s.crits], ['d3', 0, '10 Erfolge geholt', 10, s => an(s.ach)], ['d4', 0, '1.000 Kunden bedient', 1000, s => s.served],
@@ -28,7 +28,9 @@
     ['b1', 9, '100 Treffer mit dem Gürtel', 100, s => s.treffer], ['b2', 9, 'Den ersten Boss verhauen', 1, s => s.paschas], ['b3', 9, '5 Zettel von Ayşe erledigt', 5, s => s.zettel], ['b4', 9, '25 Knoblauchknollen erwischt', 25, s => s.z?.knoblauch],
     ['b5', 9, 'Tag 6 erreicht', 6, s => s.tagMax], ['b6', 9, '100 Schaben rausgeworfen', 100, s => (s.z?.schabe || 0) + (s.z?.flugschabe || 0)], ['b7', 9, 'Alle zehn Bosse verhauen', 10, s => [...'abcdefghij'].filter(x => s.z?.['boss' + x]).length], ['b8', 9, 'Einmal Bayram gefeiert', 1, s => s.bayram],
     ['e1', 10, '50 Nüsse geknackt', 50, s => s.nuesse], ['e2', 10, 'Den ersten Boss zerlegt', 1, s => s.bosse], ['e3', 10, '10 Tuningteile eingebaut', 10, s => s.z?.teile], ['e4', 10, 'Einmal Absolutes Kino', 1, s => s.kino],
-    ['e5', 10, '30 Schraubenmuttern geknackt', 30, s => s.z?.mutter], ['e6', 10, '5 goldene Nüsse erwischt', 5, s => s.z?.goldnuss], ['e7', 10, 'Bis nach Bielefeld gekommen', 10, s => s.etappeMax], ['e8', 10, 'Einmal Winterschlaf gehalten', 1, s => s.schlaf]
+    ['e5', 10, '30 Schraubenmuttern geknackt', 30, s => s.z?.mutter], ['e6', 10, '5 goldene Nüsse erwischt', 5, s => s.z?.goldnuss], ['e7', 10, 'Bis nach Bielefeld gekommen', 10, s => s.etappeMax], ['e8', 10, 'Einmal Winterschlaf gehalten', 1, s => s.schlaf],
+    ['x1', 11, '100 Bissen genommen', 100, s => s.bisse], ['x2', 11, '5 Sachen umgelegt', 5, s => s.z?.um], ['x3', 11, 'Ein Rezept entdeckt', 1, s => an(s.rez)], ['x4', 11, 'Eine Bauchexplosion', 1, s => s.z?.knall],
+    ['x5', 11, '25 Augen verschluckt', 25, s => s.z?.auge], ['x6', 11, '10 Rezepte entdeckt', 10, s => an(s.rez)], ['x7', 11, 'Den eigenen Magen erreicht', 8, s => s.etappeMax], ['x8', 11, 'Ein Zahnwechsel', 1, s => s.wechsel]
   ];
   const stand = () => { const a = lies('db-album'); const nur = x => Array.isArray(x) ? [...new Set(x)] : []; return { s: nur(a.s).filter(i => Number.isInteger(i) && i >= 0 && i < ZIELE.length), m: nur(a.m).filter(i => ZIELE.some(z => z[0] === i)), t: +a.t || 0 }; };
   const merk = a => { try { localStorage.setItem('db-album', JSON.stringify(a)); } catch { } };
@@ -49,9 +51,10 @@
     [7, '2 Folgen schaffen', 2, s => s.folgen], [7, '60 Möbel zerlegen', 60, s => s.z?.moebel], [7, '2 Memes posten', 2, s => s.z?.memes], [7, '60 Knöpfe drücken', 60, s => s.z?.spezial],
     [8, '60 Treffer landen', 60, s => s.treffer], [8, '2 Bosse verhauen', 2, s => s.paschas], [8, '10 Liegen abschießen', 10, s => s.z?.liege], [8, '2 Mega-Terliks abwerfen', 2, s => s.z?.mega],
     [9, '60 Treffer mit dem Gürtel', 60, s => s.treffer], [9, '3 Zettel von Ayşe erledigen', 3, s => s.zettel], [9, '12 Knoblauchknollen erwischen', 12, s => s.z?.knoblauch], [9, '2 Bosse verhauen', 2, s => s.paschas],
-    [10, '40 Nüsse knacken', 40, s => s.nuesse], [10, '5-mal Vollgas geben', 5, s => s.vollgas], [10, '3 Bosse zerlegen', 3, s => s.bosse], [10, '3 Aufträge von Horst erledigen', 3, s => s.z?.auftrag]
+    [10, '40 Nüsse knacken', 40, s => s.nuesse], [10, '5-mal Vollgas geben', 5, s => s.vollgas], [10, '3 Bosse zerlegen', 3, s => s.bosse], [10, '3 Aufträge von Horst erledigen', 3, s => s.z?.auftrag],
+    [11, '150 Bissen nehmen', 150, s => s.bisse], [11, '8 Sachen umlegen', 8, s => s.z?.um], [11, '10 Kräfte schlucken', 10, s => s.z?.kraft], [11, '10-mal rülpsen', 10, s => s.z?.ruelps]
   ];
-  const PFAD = { doener: 'one-giant-doener', mauer: '1000-wege', kaff: 'kaff-ohne-ende', pfleg: 'pfleg-los', handtuch: 'handtuchkrieg', neun: 'neun-spieler-online', wg: 'wg-der-abgesetzten', terlik: 'terlik', kemer: 'kemer', nuss: 'nussknall' };
+  const PFAD = { doener: 'one-giant-doener', mauer: '1000-wege', kaff: 'kaff-ohne-ende', pfleg: 'pfleg-los', handtuch: 'handtuchkrieg', neun: 'neun-spieler-online', wg: 'wg-der-abgesetzten', terlik: 'terlik', kemer: 'kemer', nuss: 'nussknall', mampf: 'mampfred' };
   const tagNr = t => { const d = new Date(t); return d.getFullYear() * 1e4 + (d.getMonth() + 1) * 100 + d.getDate(); };
   const zahl = (g, f) => { try { return +f(lies(SPIELE[g][2])) || 0; } catch { return 0; } };
   const tag = () => {
@@ -59,7 +62,7 @@
     a.s = Math.max(0, Math.floor(+a.s || 0)); a.r = Math.max(0, Math.floor(+a.r || 0));
     if (a.d !== h || ![a.z, a.b, a.k].every(x => Array.isArray(x) && x.length === 3) || a.z.some(i => !TAGE[i])) {
       let x = h; const w = n => { x = (Math.imul(x ^ x >>> 15, 2246822519) + 1013904223) >>> 0; return ((x ^ x >>> 13) >>> 0) % n; };
-      const sp = [0, 1, 2, 3, 5, 6, 7, 8, 9, 10]; a.z = [0, 1, 2].map(() => { const g = sp.splice(w(sp.length), 1)[0], l = TAGE.map((_, i) => i).filter(i => TAGE[i][0] === g); return l[w(l.length)]; });
+      const sp = [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11]; a.z = [0, 1, 2].map(() => { const g = sp.splice(w(sp.length), 1)[0], l = TAGE.map((_, i) => i).filter(i => TAGE[i][0] === g); return l[w(l.length)]; });
       a.d = h; a.b = a.z.map(i => zahl(TAGE[i][0], TAGE[i][3])); a.k = [0, 0, 0]; um = 1;
     }
     const auf = a.z.map((i, n) => { const [g, text, ziel, f] = TAGE[i], v = zahl(g, f); if (v < a.b[n]) { a.b[n] = v; um = 1; } if (!a.k[n] && v - a.b[n] >= ziel) { a.k[n] = 1; a.s++; neu++; } return { spiel: SPIELE[g][1], pfad: PFAD[SPIELE[g][0]], text, ziel, ist: a.k[n] ? ziel : Math.floor(v - a.b[n]), fertig: !!a.k[n] }; });
