@@ -32,7 +32,7 @@ function schau() { H.wagen(meiner()); }
 async function warten(t) { text($('ladeT'), t); $('lade').hidden = false; await new Promise(r => setTimeout(r, TEST ? 0 : 60)); }
 async function ladeSchau() {
   art = 'laden'; await warten(pick(['Hangar wird aufgeschlossen …', 'Kaffee läuft durch …', 'Wer hat den Zwerg umgestellt? …'])); H = g.halle(); H.rein(meiner()); K = { stufe: 7, tornado: null, pz: H.P, ev: [] }; ich = null; g.setzGuete(g.guete);
-  if (!TEST) for (let i = 0; i < 16 && H.reihe.length; i++) H.foto(); art = 'menue'; ton.menue = true; H.hin('menue', mitte(), 0); $('buch').hidden = true; $('menue').hidden = false; $('hud').hidden = $('ende').hidden = true; document.body.dataset.art = 'menue'; menue(); g.bild(0, new V()); requestAnimationFrame(() => $('lade').hidden = true);
+  if (!TEST) { B.oben(); art = 'menue'; menue(); for (let i = 0; i < 40 && H.reihe.length; i++) { H.foto(); if (i % 3 === 2) await new Promise(r => setTimeout(r, 0)); } } art = 'menue'; ton.menue = true; H.hin('menue', mitte(), 0); $('buch').hidden = true; $('menue').hidden = false; $('hud').hidden = $('ende').hidden = true; document.body.dataset.art = 'menue'; menue(); g.bild(0, new V()); requestAnimationFrame(() => $('lade').hidden = true);
 }
 async function los() {
   ton.an(); art = 'laden'; $('menue').hidden = $('ende').hidden = true; await warten(pick(FUNK.start)); const au = S.modus === 'auge', n = S.modus === 'team' ? 10 : au ? 14 : 8, F = Object.keys(FAHR), W = Object.keys(WAFFE), na = [...NAMEN].sort(() => Math.random() - .5), v = Math.random() * 15 | 0;

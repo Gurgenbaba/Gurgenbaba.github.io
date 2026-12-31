@@ -17,16 +17,16 @@
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(schrift/barlow-condensed-latin-700-normal.woff2) format("woff2")}
 </style>
 <script type="importmap">{"imports":{"three":"./three/three.module.min.js","three/addons/":"./three/addons/",
-"./src/bots.js":"./src/bots.js?v=1",
-"./src/buch.js":"./src/buch.js?v=1",
-"./src/fortschritt.js":"./src/fortschritt.js?v=1",
-"./src/grafik.js":"./src/grafik.js?v=1",
-"./src/halle.js":"./src/halle.js?v=1",
-"./src/karte.js":"./src/karte.js?v=1",
-"./src/kern.js":"./src/kern.js?v=1",
-"./src/modelle.js":"./src/modelle.js?v=1",
-"./src/regeln.js":"./src/regeln.js?v=1",
-"./src/ton.js":"./src/ton.js?v=1"}}</script>
+"./src/bots.js":"./src/bots.js?v=2",
+"./src/buch.js":"./src/buch.js?v=2",
+"./src/fortschritt.js":"./src/fortschritt.js?v=2",
+"./src/grafik.js":"./src/grafik.js?v=2",
+"./src/halle.js":"./src/halle.js?v=2",
+"./src/karte.js":"./src/karte.js?v=2",
+"./src/kern.js":"./src/kern.js?v=2",
+"./src/modelle.js":"./src/modelle.js?v=2",
+"./src/regeln.js":"./src/regeln.js?v=2",
+"./src/ton.js":"./src/ton.js?v=2"}}</script>
 <style>
 :root{color-scheme:dark;--gelb:#ffd21a;--tinte:#12191b;--see:#1c3338;--weiss:#f2f1ea;--rot:#e0452a;--t:"Big Shoulders Display",Impact,sans-serif;--s:"Barlow Condensed","Arial Narrow",sans-serif}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;overflow:hidden;background:var(--see);color:var(--weiss);font:16px/1.4 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -101,6 +101,6 @@ table{border-collapse:collapse;font:600 18px var(--s);width:100%}th,td{padding:2
 </div>
 <div id="pause" class="deckel" hidden><div class="karte"><h2>Kurz Windstille</h2><label>Geräusche<input id="oT" type="range" min="0" max="1" step=".05"></label><label>Musik<input id="oM" type="range" min="0" max="1" step=".05"></label><label>Maus-Tempo<input id="oS" type="range" min=".3" max="2.5" step=".1"></label><label>Grafik (links: automatisch)<input id="oG" type="range" min="-1" max="3" step="1"></label><label>Bildrate anzeigen<input id="oF" type="checkbox"></label><label>Weniger Wackeln und Blitzen<input id="oR" type="checkbox"></label><button class="gross" id="weiter" type="button">Weiter</button><button class="neben" id="raus" type="button">Zurück in die Werkstatt</button></div></div>
 <div id="ende" class="deckel" hidden><div class="karte"><h2 id="eT"></h2><p id="eS"></p><div id="eP"></div><div id="eW"></div><div id="eL"></div><button class="gross" id="nochmal" type="button">Noch eine Runde</button><button class="neben" id="zurueck" type="button">In die Werkstatt</button></div></div>
-<script type="module" src="./src/spiel.js?v=1"></script>
+<script type="module" src="./src/spiel.js?v=2"></script>
 <script src="../daddelbude/album.js" defer></script>
 </body></html>
