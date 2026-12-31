@@ -1,6 +1,6 @@
 // Endloser Fortschritt: Preise, Wirkungen, Nüsse. Reine Rechnung, ohne Bild und Ton
 const MAX=1e300,hoch=(b,n)=>Math.min(MAX,Math.pow(b,n)),kl=v=>Math.min(MAX,v);
-export const LEER={v:1,kerne:0,gesamt:0,etappe:1,etappeMax:1,nuss:0,k:{},z:{},t:{},gold:0,schlaf:0,nuesse:0,bosse:0,vollgas:0,kritisch:0,kino:0,grafik:0,fps:false,zuletzt:0,ton:true,musik:40,stimme:true,intro:0};
+export const LEER={v:1,kerne:0,gesamt:0,etappe:1,etappeMax:1,nuss:0,k:{},z:{},t:{},h:{},hut:'',laut:100,gold:0,schlaf:0,nuesse:0,bosse:0,vollgas:0,kritisch:0,kino:0,grafik:0,fps:false,zuletzt:0,ton:true,musik:40,stimme:true,intro:0};
 // Ein neues Teil gibt es bei diesen Stufen, danach alle 50. Jedes Teil: gesamter Schaden ×1,15
 export const TEIL_AB=[10,25,50,100,150,200,250];
 export const teil=s=>{let n=0;for(const a of TEIL_AB)if(s>=a)n++;return s>=300?7+Math.floor((s-250)/50):n};
@@ -32,6 +32,24 @@ export const TRAUM=[
  {id:'glanz',n:'Traum in Gold',x:'Goldene Nüsse kommen öfter',max:8},
  {id:'schlaf',n:'Traum vom Ausschlafen',x:'Winterschlaf bringt 20 % mehr goldene Eicheln',max:15},
  {id:'lader',n:'Traum vom Bleifuß',x:'Vollgas lädt 15 % schneller',max:10}];
+// Hüte: Bossbeute. Aufgesetzt wirkt einer, jede Stufe im Schrank gibt +2 % auf Schaden und Kerne. Nur hinten anfügen
+export const HUT=[
+ {id:'eimer',n:'Blecheimer',x:l=>`Bosspanzer brechen nach ${Math.max(2,6-l)} statt 8 Schlägen`},
+ {id:'zyl',n:'Zylinder vom Paten',x:l=>`Kerne +${30*hs(l)|0} %`},
+ {id:'helm',n:'Bauhelm von Horst',x:l=>`Hamster-Crew +${50*hs(l)|0} %`},
+ {id:'krone',n:'Krone aus Pappe',x:l=>`Bosse zahlen +${60*hs(l)|0} %`},
+ {id:'party',n:'Partyhut, benutzt',x:l=>`Absolutes Kino lädt +${30*hs(l)|0} % schneller`},
+ {id:'prop',n:'Propellermütze',x:l=>`Kalle schlägt +${20*hs(l)|0} % schneller`},
+ {id:'wiki',n:'Helm von Onkel Knut',x:l=>`Kritische Treffer +${40*hs(l)|0} %`},
+ {id:'koch',n:'Kochmütze mit Vorgeschichte',x:l=>`Vollgas-Wucht +${40*hs(l)|0} %`},
+ {id:'cow',n:'Hut vom Letzten seiner Art',x:l=>`Konter treffen +${60*hs(l)|0} %`},
+ {id:'heil',n:'Heiligenschein, Leihgabe',x:l=>`Goldene Nüsse: +${(2.5*hs(l)).toFixed(1).replace('.',',')} % Chance`},
+ {id:'topf',n:'Geranie',x:l=>`Offline-Kerne +${100*hs(l)|0} %`},
+ {id:'disco',n:'Diskokugel',x:l=>`Schaden und Kerne +${15*hs(l)|0} %`}];
+const hs=l=>1+.25*(l-1);
+export const hutL=(S,id)=>S.h?.[id]||0;export const hutW=(S,id)=>S.hut===id&&hutL(S,id)?hs(hutL(S,id)):0;
+export const hutZahl=S=>Object.keys(S.h||{}).length;export const hutStufen=S=>Object.values(S.h||{}).reduce((a,b)=>a+b,0);
+export function hutBeute(S){const n=hutZahl(S);if(n&&Math.random()>.30)return null;const neu=HUT.filter(h=>!hutL(S,h.id)),alt=HUT.filter(h=>hutL(S,h.id)),l=neu.length&&(!alt.length||Math.random()<.62)?neu:alt,h=l[Math.random()*l.length|0];S.h[h.id]=hutL(S,h.id)+1;if(S.h[h.id]===1)S.hut=h.id;return{h,neu:S.h[h.id]===1,l:S.h[h.id]}}
 export const tr=(S,id)=>S.t?.[id]||0;
 export function dreiTraeume(S){const a=TRAUM.filter(t=>!t.max||tr(S,t.id)<t.max),o=[];while(o.length<3&&a.length)o.push(a.splice(Math.random()*a.length|0,1)[0]);return o}
 // Orden: [Text, Ziel, Zähler]. Jeder +3 % auf Schaden und Kerne. Nur hinten anfügen
@@ -47,7 +65,8 @@ export const ORDEN=[
  ['Bielefeld gesehen','Etappe 10 erreichen',10,s=>s.etappeMax],['Weiter als gesund','Etappe 30 erreichen',30,s=>s.etappeMax],['Es hört nicht auf','Etappe 75 erreichen',75,s=>s.etappeMax],
  ['Mittagsschlaf','Einmal Winterschlaf',1,s=>s.schlaf],['Siebenschläfer','7-mal Winterschlaf',7,s=>s.schlaf],
  ['Laufbursche','20 Aufträge von Horst',20,s=>s.z.auftrag],['Horsts bester Mann','200 Aufträge von Horst',200,s=>s.z.auftrag],
- ['Panzerknacker','15 Bosspanzer aufbrechen',15,s=>s.z.panzer],['Unheimlich','30 Vorfälle überstehen',30,s=>s.z.vorfall]];
+ ['Panzerknacker','15 Bosspanzer aufbrechen',15,s=>s.z.panzer],['Unheimlich','30 Vorfälle überstehen',30,s=>s.z.vorfall],
+ ['Rückgaberecht','10 Würfe kontern',10,s=>s.z.konter],['Annahme verweigert','300 Würfe kontern',300,s=>s.z.konter],['Auf den letzten Drücker','50 perfekte Konter',50,s=>s.z.perfekt],['Hutträger','3 verschiedene Hüte',3,s=>hutZahl(s)],['Behütet','Alle 12 Hüte',12,s=>hutZahl(s)],['Hat doch nur einen Kopf','40 Hutstufen',40,s=>hutStufen(s)]];
 export const ordenHat=(S,o)=>(o[3](S)||0)>=o[2];
 export const ordenZahl=S=>{let n=0;for(const o of ORDEN)if(ordenHat(S,o))n++;return n};
 // Steckbriefe: drei Siegel je Nussart, jedes +2 %
@@ -55,21 +74,21 @@ export const SIEGEL=[10,100,1000];
 export const siegel=(S,a)=>SIEGEL.filter(n=>(S.z[a]||0)>=n).length;
 const ARTL=['hasel','walnuss','para','kokos','mutter','muskat','mandel','mond','erdnuss','pistazie'];
 export const siegelZahl=S=>ARTL.reduce((a,x)=>a+siegel(S,x),0);
-let bz=0,bw=1;export const bonusNeu=S=>{bw=(1+.03*ordenZahl(S))*(1+.02*siegelZahl(S));return bw};export const bonus=()=>bw;
+let bz=0,bw=1;export const bonusNeu=S=>{bw=(1+.03*ordenZahl(S))*(1+.02*siegelZahl(S))*(1+.02*hutStufen(S))*(1+.15*hutW(S,'disco'));return bw};export const bonus=()=>bw;
 export const goldF=S=>kl((1+.1*S.gold)*bw);
 export const takt=s=>1.1+4.9*s/(s+22);
 export const kritC=s=>.05+.5*s/(s+30),kritX=s=>3*hoch(1.02,s);
 export const schaden=S=>kl(kl(hoch(1.08,st(S,'zahn'))*hoch(1.045,st(S,'mucki')))*hoch(1.15,teile(S))*goldF(S)*2*hoch(1.25,tr(S,'wut')));
 export const vollgasX=S=>5*hoch(1.05,st(S,'schweif'));
 export const kinoX=S=>8*hoch(1.05,st(S,'lack'));
-export const crewSek=S=>{const s=st(S,'crew');return s?kl(schaden(S)*.35*hoch(1.03,s)*hoch(1.5,tr(S,'horst'))):0};
-export const geldF=S=>kl(hoch(1.25,tr(S,'gier'))*hoch(1.04,st(S,'bunker'))*goldF(S));
+export const crewSek=S=>{const s=st(S,'crew');return s?kl(schaden(S)*.35*hoch(1.03,s)*hoch(1.5,tr(S,'horst'))*(1+.5*hutW(S,'helm'))):0};
+export const geldF=S=>kl(hoch(1.25,tr(S,'gier'))*(1+.3*hutW(S,'zyl'))*hoch(1.04,st(S,'bunker'))*goldF(S));
 export const NUESSE=8; // sieben normale, dann der Boss
 export const hp=(e,i)=>kl(10*hoch(1.95,e-1)*hoch(1.004,(e-1)*(e-1))*(i>=NUESSE-1?6:1+.12*i));
 export const lohn=(S,e,i)=>kl(6*hoch(1.72,e-1)*(i>=NUESSE-1?9:1+.12*i)*geldF(S));
 export const bossZeit=S=>40+5*tr(S,'uhr');
 export const kinoDauer=S=>9.5+1.5*tr(S,'kino');
-export const goldChance=S=>.035+.015*tr(S,'glanz');
+export const goldChance=S=>.035+.015*tr(S,'glanz')+.025*hutW(S,'heil');
 export const dps=S=>{const r=st(S,'riecher'),c=kritC(r);return kl(schaden(S)*takt(st(S,'faust'))*(1+c*(kritX(r)-1))+crewSek(S))};
 // Winterschlaf: alles auf Anfang, goldene Eicheln bleiben
 export const SCHLAF_AB=10;
@@ -77,8 +96,8 @@ export const goldBei=S=>S.etappe<SCHLAF_AB?0:Math.floor(kl(8*hoch(1.2,S.etappe-S
 export function schlafen(S){const g=goldBei(S);if(!g)return 0;S.gold=kl(S.gold+g);S.schlaf++;S.kerne=0;S.etappe=Math.min(S.etappeMax,1+2*tr(S,'vor'));S.nuss=0;S.k={};return g}
 // Zu leichte Etappen überspringen
 export const sprung=S=>{let n=1;while(n<8&&dps(S)*2>hp(S.etappe+n,NUESSE-1))n++;return n};
-export function offline(S,jetzt){const sek=Math.min(8*3600,Math.max(0,(jetzt-(S.zuletzt||jetzt))/1000));if(sek<60||!st(S,'crew'))return 0;const e=Math.max(1,S.etappe-1),pro=Math.max(.8,hp(e,3)/crewSek(S));return Math.floor(kl(sek/pro*lohn(S,e,3)*.5))}
-export function lade(r){const S={...LEER,k:{},z:{},t:{}};if(r&&typeof r==='object')for(const k in LEER)if(k==='k'){for(const u of UP){const n=Math.floor(+r.k?.[u.id]);if(n>0&&n<1e6)S.k[u.id]=n}}else if(k==='z'){for(const[a,b]of Object.entries(r.z||{}))if(/^[a-z]{2,14}$/.test(a)&&isFinite(b)&&b>0)S.z[a]=Math.floor(b)}else if(k==='t'){for(const t of TRAUM){const n=Math.floor(+r.t?.[t.id]);if(n>0&&n<1e5)S.t[t.id]=Math.min(n,t.max||1e5)}}else if(typeof r[k]===typeof LEER[k]&&(typeof r[k]!=='number'||(isFinite(r[k])&&r[k]>=0)))S[k]=r[k];
+export function offline(S,jetzt){const sek=Math.min(8*3600,Math.max(0,(jetzt-(S.zuletzt||jetzt))/1000));if(sek<60||!st(S,'crew'))return 0;const e=Math.max(1,S.etappe-1),pro=Math.max(.8,hp(e,3)/crewSek(S));return Math.floor(kl(sek/pro*lohn(S,e,3)*.5*(1+hutW(S,'topf'))))}
+export function lade(r){const S={...LEER,k:{},z:{},t:{},h:{}};if(r&&typeof r==='object')for(const k in LEER)if(k==='k'){for(const u of UP){const n=Math.floor(+r.k?.[u.id]);if(n>0&&n<1e6)S.k[u.id]=n}}else if(k==='z'){for(const[a,b]of Object.entries(r.z||{}))if(/^[a-z]{2,14}$/.test(a)&&isFinite(b)&&b>0)S.z[a]=Math.floor(b)}else if(k==='h'){for(const h of HUT){const n=Math.floor(+r.h?.[h.id]);if(n>0&&n<1e4)S.h[h.id]=n}}else if(k==='t'){for(const t of TRAUM){const n=Math.floor(+r.t?.[t.id]);if(n>0&&n<1e5)S.t[t.id]=Math.min(n,t.max||1e5)}}else if(typeof r[k]===typeof LEER[k]&&(typeof r[k]!=='number'||(isFinite(r[k])&&r[k]>=0)))S[k]=r[k];
   S.etappe=Math.max(1,Math.floor(S.etappe));S.etappeMax=Math.max(S.etappe,Math.floor(S.etappeMax));S.nuss=Math.min(NUESSE-1,Math.floor(S.nuss));bonusNeu(S);return S}
 const EIN=['Mio','Mrd','Bio','Brd','Trio','Trd','Quad','Quadrd','Quint','Quintrd'];
 export function zahl(n){n=Math.round(n);if(n<1e6)return n.toLocaleString('de-DE');const e=Math.floor(Math.log10(n)/3+1e-9)-2;if(e>=EIN.length){const x=Math.floor(Math.log10(n));return(n/10**x).toFixed(2).replace('.',',')+'e'+x}const v=n/10**(6+e*3);return v.toLocaleString('de-DE',{maximumFractionDigits:v<100?2:0})+' '+EIN[e]}

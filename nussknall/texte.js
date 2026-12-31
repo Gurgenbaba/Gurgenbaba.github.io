@@ -47,3 +47,9 @@ VORFALL.push(
  {t:'Horst hat ein Einhorn gemietet',x:'Es ist ein Esel mit einer Karotte. Es weiß Bescheid.',a:['Reiten',{gas:1,regen:15}],b:['Karotte essen',{wucht:25}]});
 
 export const STREICHEL=['Finger weg. ... Weiter links.','Das ist Kampffell. Kein ... oh ja, da.','Wenn du das jemandem erzählst, knacke ich dich.','Ich schnurre nicht. Das ist der Motor.','Horst, guck weg.','Gegen den Strich kostet extra.'];
+
+AUFTRAG.push(['Schick {n} Würfe zurück an den Absender',3,s=>s.z.konter],['Kontere {n}-mal auf den letzten Drücker',2,s=>s.z.perfekt]);
+export const KONTER=['Zurück an Absender.','Rückgabe ohne Kassenbon.','Das hast du verloren.','Annahme verweigert.','Porto zahlst du.'];
+export const AUA=['Autsch. ... Das war Absicht.','Ich sehe drei Nüsse. Alle hässlich.','Horst, bin ich noch schön?','Das hat nicht wehgetan. Horst, hol Eis.','Mein Ohr pfeift. Es pfeift gut.'];
+export const HUTSPRUCH=['Steht mir. Alles steht mir.','Der gehörte jemandem. Vergangenheitsform.','Hut ab. Und jetzt Hut auf.','Sieht seriös aus. Hatte ich noch nie.','Horst, sag nichts.'];
+GEREDE.push(['Horst, wie sehe ich aus?','Wie ein Eichhörnchen mit Hut, Chef.','Genau. Gefährlich.'],['Horst, ducken!','Ich bin 40 Zentimeter groß, Chef.'],['Wer hat den Bus bestellt?','Es ist Bielefeld, Chef. Es gibt keinen Bus.','Er hat mich überfahren, Horst.'],['Horst, ich habe Post.','Vom Anwalt, Chef.','Schmeckt nach Papier.']);

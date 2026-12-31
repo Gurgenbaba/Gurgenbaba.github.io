@@ -1,7 +1,7 @@
 // Kalle Knack: Körper aus weichen Formen, Schalenfell, Tuningteile
 import * as THREE from 'three';
-import {uhr,RAUSCH,rU} from './bild.js?v=7';
-import {auge} from './gesicht.js?v=7';
+import {uhr,RAUSCH,rU} from './bild.js?v=8';
+import {auge} from './gesicht.js?v=8';
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),{lerp,smoothstep,clamp}=THREE.MathUtils;
 const ell=(p,x,y,z,a,b,c)=>{const X=(p.x-x)/a,Y=(p.y-y)/b,Z=(p.z-z)/c,k=Math.hypot(X,Y,Z);return(k-1)*Math.min(a,b,c)};
 const sm=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25};
@@ -82,7 +82,7 @@ export class Kalle{
     // Narbe und Salzstange
     H.add(B(kasten(.011,.12,.02),new THREE.MeshStandardMaterial({color:0xc07a68,roughness:.5}),.262,-.055,.325,-.1,.6,.35));
     const sa=G(B(zyl(.014,.014,.34,8),new THREE.MeshStandardMaterial({color:0x9a4a12,roughness:.4}),0,.17,0));for(let i=0;i<9;i++)sa.add(B(kasten(.009,.009,.009),aw,Math.sin(i*2.4)*.015,.08+i*.028,Math.cos(i*2.4)*.015));sa.position.set(.10,-.2,.42);sa.rotation.set(1.15,0,-.75);H.add(sa);
-    const mu=B(kugel(.075,18),new THREE.MeshStandardMaterial({color:0x120304,roughness:.6}),0,-.222,.40);mu.scale.set(1.25,.62,.8);H.add(mu);this.maul=mu;
+    const mu=B(kugel(.075,18),new THREE.MeshStandardMaterial({color:0x120304,roughness:.6}),0,-.222,.40);mu.scale.set(1.25,.62,.8);H.add(mu);this.maul=mu;this.hutG=new THREE.Group();this.hutG.position.set(0,.385,-.005);this.hutG.rotation.x=-.12;H.add(this.hutG);this.hutF=0;this.wirr=0;
     this.zahn=new THREE.Group();this.zahn.position.set(0,-.2,.468);H.add(this.zahn);this.brille=new THREE.Group();H.add(this.brille);
     // Beine
     this.bein=[-1,1].map(s=>{const b=pelz(stern(p=>sm(sm(ell(p,0,.31,-.02,.225,.25,.29),ell(p,0,.12,.05,.11,.16,.13),.08),ell(p,0,.055,.15,.120,.07,.25),.07),V(0,.16,.06),32,28,(p,q)=>mix(R,DK,smoothstep(.2-p.y,0,.18)),(p,q)=>p.y<.09?.28:.85,(p,q)=>p.y<.12?V(0,0,1):V(0,-1,-.2)),{l:.07,n:20,lack:1});b.position.set(s*.27,0,s>0?.14:-.12);b.rotation.y=s*.32;K.add(b);const kr=new THREE.MeshPhysicalMaterial({color:0x1a100c,roughness:.25,clearcoat:.8}),kg=new THREE.ConeGeometry(.013,.07,8);kg.translate(0,.035,0);for(let i=0;i<4;i++)b.add(B(kg,kr,-.075+i*.05,.035,.425-.018*Math.abs(i-1.5),1.72,0,(1.5-i)*.12));return b});
@@ -97,6 +97,8 @@ export class Kalle{
     this.neon=new THREE.PointLight(0xff2a10,0,7);this.neon.position.set(0,.12,0);w.add(this.neon);
     const bri=this.sonne=new THREE.Group(),gl_=new THREE.MeshPhysicalMaterial({color:0x040405,roughness:.04,metalness:.4,clearcoat:1});for(const s of[-1,1]){const b=B(new THREE.BoxGeometry(.25,.15,.035),gl_,s*.15,.06,.43,-.06,s*.22,s*-.05);bri.add(b,B(kasten(.02,.03,.42),stoff.dunkel,s*.30,.10,.22))}bri.add(B(kasten(.09,.03,.03),stoff.dunkel,0,.10,.445));bri.visible=false;H.add(bri);this.hoch=0;this.stolz=0;
     this.sP=V(0,0,0);this.sV=V(0,0,0);this.zP=V(0,0,0);this.zV=V(0,0,0);this.bP=0;this.bV=0;this.altX=V(0,0,0);this.drA=0;this.ph=0;this.seite=0;this.gross=1;this.zucken=0;this.jubel=0;this.teile={};this.fz=0}
+  // Hut aufsetzen, fall = er kommt von oben
+  setzHut(o,fall){while(this.hutG.children.length)this.hutG.remove(this.hutG.children[0]);this.hutO=o;if(o){o.scale.setScalar(1.06);this.hutG.add(o)}this.hutF=fall?1:0;this.hutV=0;this.hutY=fall?6.5:0}
   // Tuningteile je Ausbau, t = Teilnummer
   ruest(id,t){if(this.teile[id]===t)return;this.teile[id]=t;const z=Math.min(t,7),leer=g=>{while(g.children.length)g.remove(g.children[0])};
     if(id==='zahn'){const g=this.zahn;leer(g);this.saege=null;const m=[new THREE.MeshPhysicalMaterial({color:0xeadfbe,roughness:.25,clearcoat:.6}),stoff.stahl,new THREE.MeshPhysicalMaterial({color:0xbfe8ff,metalness:.1,roughness:.02,clearcoat:1,emissive:0x224455,emissiveIntensity:.8,flatShading:true})][Math.min(z,2)];
@@ -149,6 +151,8 @@ export class Kalle{
     this.schweif.rotation.set(Math.sin(t*1.6)*.05-.12*sto+.1*this.vg,Math.sin(t*1.1)*.10-dr*.5,Math.sin(t*1.9)*.04);wind.value+=((.04+1.15*this.vg)-wind.value)*Math.min(1,dt*5);
     const z3=this.teile.schweif||0,fa=[[-.3,.18,-1.4],[.3,.18,-1.4]];this.fl.forEach((f,i)=>{f.visible=this.vg>.03&&(z3!==1||true);if(z3>=3&&i===0)f.position.set(0,.98,-2.08);else if(z3>=2)f.position.set(...fa[i]);else f.position.set((i-.5)*.16,.12,-.5);f.rotation.set(-1.57,0,0);const g=(z3>=3&&i===0?.24:.11)*(1+.12*Math.sin(t*50+i));f.scale.set(g,(1.5+z3*.3)*(.9+.2*Math.sin(t*37+i*2))*(z3>=3&&i===0?1.5:.9),g);f.k.value=this.vg});
     this.neon.intensity=(this.nl?7:0)+this.vg*16+(this.flug?55:0);this.neon.position.set(this.flug?-.8:-.95,this.flug?-.2:.30,this.flug?2.2:0);if(!this.nl)this.neon.color.set(0xff5214);
+    this.wirr=Math.max(0,this.wirr-dt);if(this.wirr>0){this.kopf.rotation.z+=Math.sin(t*11)*.22*Math.min(1,this.wirr*2);this.kopf.rotation.x+=.18;this.lid.forEach((l,i)=>l.rotation.x=i?.25:-.6)}
+    if(this.hutO){if(this.hutF>0){this.hutV-=26*dt;this.hutY+=this.hutV*dt;if(this.hutY<=0){this.hutY=0;if(Math.abs(this.hutV)<1.6)this.hutF=0;else{this.landung?.(this.hutV);this.hutV*=-.24;this.bV-=2;this.zV.y-=5}}}else this.hutY=Math.max(0,this.bP*.10+sto*.012);this.hutO.position.y=this.hutY+(this.hutO.schweb?Math.sin(t*2)*.015:0);this.hutO.rotation.z=this.hutF>0?Math.sin(t*9)*.16*Math.min(1,this.hutY):this.hutO.rotation.z*.9;if(this.hutO.dreh)this.hutO.dreh.rotation.y+=dt*(2+22*this.vg+14*sto)}
     if(this.saege)this.saege.rotation.z+=dt*(8+50*this.vg+20*sto);if(this.radar)this.radar.rotation.y+=dt*2;for(const e of this.augen){e.ball.material.emissiveIntensity=.10+this.vg*2.2;e.ball.rotation.y+=((this.blickX||0)-e.ball.rotation.y)*Math.min(1,dt*8);e.ball.rotation.x=Math.sin(t*.7)*.04}return hit}
 }
 // Horst: ein Hamster mit Helm und Werkzeug
