@@ -1,0 +1,230 @@
+// Simulation mit festem Takt. Keine Grafik, keine Eingabegeräte: gleiche Eingaben ergeben die gleiche Runde.
+import { Vector3 as V, Quaternion as Q } from 'three';
+import { Karte, R, zufall } from './karte.js';
+import { FAHR, WAFFE, SCHWER } from './regeln.js';
+import { denke } from './bots.js';
+export const DT = 1 / 60, GRAV = 17;
+const kl = (x, a, b) => x < a ? a : x > b ? b : x, wi = a => Math.atan2(Math.sin(a), Math.cos(a));
+const a1 = new V(), a2 = new V(), a3 = new V(), a4 = new V(), a5 = new V(), a6 = new V(), n0 = new V(), q1 = new Q(), OBEN = new V(0, 1, 0);
+
+class Panzer {
+  constructor(o, i) {
+    Object.assign(this, { id: i, name: o.name, fahr: o.fahr, waffe: o.waffe, team: o.team, bot: !!o.bot, lack: o.lack || 0, deck: o.deck || 0, spur: o.spur || 0, knall: o.knall || 0, boss: !!o.boss });
+    const F = this.F = { ...FAHR[o.fahr] }, W = this.W = { ...WAFFE[o.waffe] }, u = o.tu; this.weite = 1; if (F.flink) { W.lade /= F.flink; if (W.hitze) W.hitze /= F.flink; } if (u) { const [a, b, c, d] = u.f, [e, f, h] = u.w; F.hp = Math.round(F.hp * (1 + .025 * a)); F.tempo *= 1 + .02 * b; F.acc *= 1 + .02 * b; F.wend *= 1 + .025 * c; F.cd /= 1 + .04 * d; W.dmg *= 1 + .025 * e; W.lade /= 1 + .025 * f; W.v *= 1 + .03 * h; this.weite = 1 + .03 * h; } if (o.boss) { F.hp = 900; F.g = 1.75; F.m = 9; F.tempo = 9; F.wend = 1.5; W.dmg *= 1.25; W.rad *= 1.3; } const g = this.F.g; this.g = g; this.hx = 1.45 * g; this.hy = .62 * g; this.hz = 2.15 * g;
+    this.p = new V(); this.q = new Q(); this.v = new V(); this.w = new V(); this.ein = { gas: 0, lenk: 0, ziel: new V(), feuer: false, kraft: false };
+    this.feder = new Float32Array(6); this.kills = 0; this.tode = 0; this.schaden = 0; this.serie = 0; this.kopf = {}; this.muend = new V(); this.rohr = new V(0, 0, 1); this.rad = [];
+    for (const s of [1, -1]) for (const z of [1, 0, -1]) this.rad.push(new V(s * 1.15 * g, -.1 * g, z * 1.55 * g));
+    this.ecke = []; for (const x of [-1, 1]) for (const z of [-1, 1]) { this.ecke.push(new V(x * this.hx * .92, -.32 * g, z * this.hz * .95), new V(x * .75 * g, 1.15 * g, z * .9 * g)); }
+  }
+}
+// Ruhig stehendes Fahrzeug für Werkstatt und Vorschaubilder
+export function attrappe(o, x = 0, y = 0, z = 0, yaw = 0, m = 1) { const p = new Panzer(o, 0); if (m !== 1) { p.g *= m; } Object.assign(p, { hp: p.F.hp, tot: 0, turm: 0, nick: .06, lade: 0, hitze: 0, heiss: 0, cd: 0, schild: 0, schutz: 0, wumms: 0, turbo: 0, macht: 0, nebel: 0, schirm: 0, kontakt: 1 }); p.feder.fill(.24 * p.g); p.p.set(x, y + .91 * p.g, z); p.q.setFromAxisAngle(OBEN, yaw); return p; }
+export class Kern {
+  constructor({ karte, modus, leute, schwer = 1, dauer = modus === 'auge' ? 330 : 300, ziel, seed = 1, welt }) {
+    this.k = new Karte(karte); this.modus = modus; this.S = SCHWER[schwer]; this.w = zufall(seed); this.t = 0; this.dauer = dauer; this.ziel = ziel || (modus === 'team' ? 40 : modus === 'auge' ? 1e9 : 20); this.punkte = [0, 0];
+    this.welt = welt; this.grav = welt === 'mond' ? GRAV * .5 : GRAV; this.gravB = this.grav; this.rollen = []; this.kuehe = []; this.folge = this.w() * 6 | 0; this.ev = []; this.schuss = []; this.blitze = []; this.kisten = []; this.wasser = this.k.wasser0; this.wasserZiel = this.wasser; this.tornado = null; this.glatt = 0; this.lage = null; this.lageT = 0; this.naechst = 32; this.nummer = 0; this.stufe = 7; this.kisteT = 9; this.augeT = 45; this.auge = null; this.wind = new V(3, 0, 1); this.ende = false; this.nr = 0; this.gewT = 0;
+    this.pz = leute.map((o, i) => new Panzer(o, i)); if (modus === 'auge') { this.zone = { x: 0, z: 0, r: 138, r0: 138, x0: 0, z0: 0, nx: 0, nz: 0, nr: 84, ph: 0, t: 30, zu: 0 }; this.zoneNeu(); this.augeT = 1e9; this.lebend = leute.length; this.kisteT = 4; for (let i = 0; i < 14; i++) this.kisteNeu(0); } if (welt === 'tornado') this.naechst = 14; if (welt === 'frost') this.glatt = 1; for (const p of this.pz) this.rein(p);
+  }
+  tausch(o) { const a = this.pz[0], p = new Panzer(o, 0); this.rein(p); if (a) { p.p.copy(a.p).y += .5; p.q.copy(a.q); } p.schutz = 0; this.pz = [p]; return p; }
+  rolle(typ, x, z, r, v, gr, von) { this.rollen.push({ id: ++this.nr, typ, x, z, y: this.k.hoch(x, z), r, dx: Math.sin(r), dz: Math.cos(r), v, gr, von, t: 0, hit: {} }); this.melde('rolle', { typ, x, y: 0, z }); }
+  kuh(x, z, y, von) { this.kuehe.push({ id: ++this.nr, x, y, z, vx: (this.w() - .5) * 5, vy: -6, vz: (this.w() - .5) * 5, b: 0, a: this.w() * 6, von }); }
+  ruf(p) { const n = p.bonus; if (!n || p.tot) return; p.bonus = 0; const e = p.ein.ziel; this.melde('ruf', { p, n }); if (n === 1) for (let i = 0; i < 9; i++) this.kuh(e.x + (this.w() - .5) * 13, e.z + (this.w() - .5) * 13, Math.max(this.k.hoch(e.x, e.z), 0) + 24 + i * 6, p); else { const r = Math.atan2(e.x - p.p.x, e.z - p.p.z); this.rolle('ente', p.p.x + Math.sin(r) * 9, p.p.z + Math.cos(r) * 9, r, 15, 4.6, p); } }
+  quatsch(dt) {
+    for (const p of this.pz) { if (p.tot) continue; if (p.ein.extra) { p.ein.extra = false; this.ruf(p); } for (const h of this.k.huepf) if (p.kontakt > .2 && this.t - (p.hup || -9) > .9 && Math.hypot(p.p.x - h.x, p.p.z - h.z) < h.r && p.p.y < h.y + 3) { p.hup = this.t; p.v.y = 17.5; p.v.x *= 1.25; p.v.z *= 1.25; this.melde('boing', { p, x: h.x, y: h.y, z: h.z }); } }
+    if (this.lage === 'kuh' && !this.ende) { this.kT = (this.kT || 0) - dt; if (this.kT < 0) { this.kT = .3; const p = this.pz[this.w() * this.pz.length | 0], n = this.w() < .55 && !p.tot; this.kuh(n ? p.p.x + p.v.x + (this.w() - .5) * 18 : (this.w() - .5) * 170, n ? p.p.z + p.v.z + (this.w() - .5) * 18 : (this.w() - .5) * 170, 55, null); } }
+    if (this.lage === 'schwer') { this.sT = (this.sT ?? 0) - dt; if (this.sT < 0) { this.sT = 2.6; for (const p of this.pz) if (!p.tot && p.kontakt > .3) { p.v.y += 5.5; p.w.x += (this.w() - .5) * 1.4; p.w.z += (this.w() - .5) * 1.4; } } }
+    for (const c of this.kuehe) {
+      c.vy -= this.grav * 1.2 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.z += c.vz * dt; c.a += (2 + Math.abs(c.vy) * .12) * dt;
+      for (const p of this.pz) if (!p.tot && (c.von ? this.feind(c.von, p) : 1) && !(c.tr && c.tr === p) && Math.hypot(p.p.x - c.x, p.p.y + .6 - c.y, p.p.z - c.z) < 2.6 * p.g) { c.tr = p; this.treff(p, c.von, 26, 'kuh'); p.v.x += c.vx * .8; p.v.z += c.vz * .8; p.v.y += 5; p.w.x += (this.w() - .5) * 5; p.w.z += (this.w() - .5) * 5; c.vy = 9; c.vx = (this.w() - .5) * 12; c.vz = (this.w() - .5) * 12; this.melde('muh', { x: c.x, y: c.y, z: c.z, n: 1 }); }
+      const h = Math.max(this.k.boden(c.x, c.z, c.y + 1), this.wasser) + .8; if (c.y < h && c.vy < 0) { c.y = h; c.b++; c.tr = null; c.vy = Math.min(15, -c.vy * .55); c.vx = c.vx * .8 + (this.w() - .5) * 6; c.vz = c.vz * .8 + (this.w() - .5) * 6; this.melde('muh', { x: c.x, y: h, z: c.z, n: c.b === 1 ? 1 : .4 }); for (const o of this.k.dinge) if (!o.weg && o.max && o.max < 200 && Math.hypot(o.x - c.x, o.z - c.z) < 2 + o.hx) this.kratz(o, 45, c.von); if (c.b > 4) { c.weg = 1; this.melde('kuhweg', { x: c.x, y: c.y, z: c.z }); } }
+    } this.kuehe = this.kuehe.filter(c => !c.weg);
+    for (const o of this.rollen) {
+      o.t += dt; const lx = o.x, lz = o.z; o.x += o.dx * o.v * dt; o.z += o.dz * o.v * dt; const b = Math.max(this.k.hoch(o.x, o.z), this.wasser), hup = o.typ === 'ente' ? Math.abs(Math.sin(o.t * 2.6)) * 4.2 : 0; o.y += (b - o.y) * Math.min(1, 7 * dt); o.hup = hup; if (o.typ === 'ente' && hup < .5 && !o.unt) { o.unt = 1; this.melde('stampf', { x: o.x, y: b, z: o.z }); this.druck(a6.set(o.x, b, o.z), 11, 6); } if (hup > 2) o.unt = 0;
+      for (const p of this.pz) { if (p.tot || o.von && !this.feind(o.von, p)) continue; const x = p.p.x - o.x, z = p.p.z - o.z, d = Math.hypot(x, z), w = o.typ === 'rad' ? Math.abs(x * o.dz - z * o.dx) : 0; if ((o.typ === 'rad' ? d < o.gr * .8 && w < 3.4 : d < o.gr + 1) && p.p.y < o.y + hup + o.gr * 1.6 && p.p.y > o.y + hup - 2.6 && this.t - (o.hit[p.id] || -9) > .9) { o.hit[p.id] = this.t; this.treff(p, o.von, o.typ === 'rad' ? 62 : 46, o.typ); const f = 15 / Math.sqrt(p.F.m); p.v.x += (x / (d + .1) * .6 + o.dx) * f; p.v.z += (z / (d + .1) * .6 + o.dz) * f; p.v.y += 9 / Math.sqrt(p.F.m); p.w.x += (this.w() - .5) * 8; p.w.z += (this.w() - .5) * 8; } }
+      for (const q of this.k.dinge) if (!q.weg && q.max && Math.hypot(q.x - o.x, q.z - o.z) < o.gr * .7 + Math.max(q.hx, q.hz)) this.kratz(q, 420 * dt, o.von); if (Math.abs(o.x) > 108 || Math.abs(o.z) > 108 || o.t > 26) o.weg = 1;
+    } this.rollen = this.rollen.filter(o => !o.weg);
+  }
+  zoneNeu() { const Z = this.zone, a = this.w() * 6.28, m = Math.max(0, Math.min(Z.r - Z.nr, 58)) * Math.sqrt(this.w()) * .9; Z.nx = kl(Z.x + Math.sin(a) * m, -62, 62); Z.nz = kl(Z.z + Math.cos(a) * m, -62, 62); }
+  zoneLauf(dt) {
+    const Z = this.zone, R_ = [84, 54, 33, 17, 5, 0]; Z.t -= dt; if (Z.zu) { const q = kl(1 - Z.t / 20, 0, 1); Z.x = Z.x0 + (Z.nx - Z.x0) * q; Z.z = Z.z0 + (Z.nz - Z.z0) * q; Z.r = Z.r0 + (Z.nr - Z.r0) * q; if (Z.t <= 0) { Z.zu = 0; Z.ph++; Z.nr = R_[Math.min(5, Z.ph)]; Z.t = Math.max(12, 28 - Z.ph * 4); this.zoneNeu(); } } else if (Z.t <= 0) { Z.zu = 1; Z.t = 20; Z.x0 = Z.x; Z.z0 = Z.z; Z.r0 = Z.r; this.melde('zone', { ph: Z.ph }); }
+    for (const p of this.pz) if (!p.tot && !p.schirm && Math.hypot(p.p.x - Z.x, p.p.z - Z.z) > Z.r) { p.draussen = this.t; this.treff(p, null, (3 + Z.ph * 2.5) * dt, 'zone'); }
+  }
+  lawine(dt) {
+    const L = this.law; if (!L) { if (this.lage === 'lawine' && this.lageT > 12) { this.lr = -(this.lr || 1); this.law = { r: this.lr, s: -135 }; } return; } L.s += 19 * dt; if (L.s > 104) { this.law = null; return; }
+    for (const p of this.pz) { if (p.tot || p.schirm) continue; const u = p.p.x * L.r - L.s, h = this.k.hoch(p.p.x, p.p.z); if (Math.abs(u) < 7 && h < 5 && p.p.y < h + 3.4) { if (p.v.x * L.r < 21) p.v.x += L.r * 70 * dt; p.v.y += 13 * dt; p.w.z -= L.r * 3 * dt; this.treff(p, null, 25 * dt, 'lawine'); } }
+    for (const o of this.k.dinge) if (!o.weg && o.max && Math.abs(o.x * L.r - L.s) < 6 && o.unten < 4.5) this.kratz(o, 60 * dt, null);
+  }
+  melde(a, o) { this.ev.push({ a, ...o }); }
+  feind(a, b) { return a !== b && a.team !== b.team; }
+  rein(p) {
+    let best, bd = -1; const L = this.modus === 'team' && p.team < 2 ? this.k.start[p.team] : this.k.frei.map(f => [f[0], f[1], Math.atan2(-f[0], -f[1])]);
+    for (const s of L) { let d = 200; for (const o of this.pz || []) if (!o.tot && o !== p && o.hp) { const e = Math.hypot(o.p.x - s[0], o.p.z - s[1]); d = Math.min(d, this.feind(p, o) ? e : e < 5 ? -20 + e : 200); } if (this.k.hoch(s[0], s[1]) < this.wasser + .4) d -= 100; d += this.w() * 8; if (d > bd || !best) { bd = d; best = s; } }
+    p.platte = p.st = p.nebel = p.schirm = 0; p.p.set(best[0], this.k.hoch(best[0], best[1]) + 1.6 * p.g, best[1]); if (this.zone) { p.p.y += 34 + this.w() * 8; p.schirm = 1; } p.q.setFromAxisAngle(OBEN, best[2]); p.v.set(0, 0, 0); p.w.set(0, 0, 0); p.hp = p.F.hp; p.tot = 0; p.turm = 0; p.nick = 0; p.lade = 0; p.hitze = 0; p.heiss = 0; p.cd = 0; p.schild = 0; p.wumms = 0; p.turbo = 0; p.bombe = 0; p.schutz = this.zone ? 6 : 2.2; p.um = 0; p.letzter = null; p.zug = null; p.macht = 0; p.kontakt = 0; p.serie = 0; p.wegL = null;
+    p.ein.ziel.set(0, 3, 0); this.melde('rein', { p });
+  }
+  treff(z, von, n, art, px, py, pz) {
+    if (z.tot || z.schutz > 0 || this.ende) return; if (von && von !== z && !this.feind(von, z)) return;
+    if (von && von.wumms > 0) n *= 2; if (von && this.zone) n *= .3; if (von && von.bot && !z.bot) n *= this.S.dmg; if (von === z) n *= .4; if (z.schild > 0) n *= .25; if (von && von.st) n *= 1 + .1 * von.st; if (z.platte > 0) { const a = Math.min(z.platte, n); z.platte -= a; n -= a; z.lt = this.t; if (von && von !== z) z.letzter = [von, this.t, art]; if (n < .01) { this.melde('treffer', { p: z, von, n: a, art, x: px ?? z.p.x, y: py ?? z.p.y + 1, z: pz ?? z.p.z }); return; } }
+    n = Math.min(n, z.hp); z.hp -= n; z.lt = this.t; if (von && von !== z) { von.schaden += n; z.letzter = [von, this.t, art]; }
+    this.melde('treffer', { p: z, von, n, art, x: px ?? z.p.x, y: py ?? z.p.y + 1, z: pz ?? z.p.z });
+    if (z.hp <= .01) {
+      let k = von && von !== z ? von : null, ar = art; if (!k && z.letzter && this.t - z.letzter[1] < 7) { k = z.letzter[0]; if (!['tornado', 'wasser', 'umfall', 'wetter', 'zone', 'lawine'].includes(art)) ar = z.letzter[2]; }
+      z.tot = z.boss || this.zone ? 1e9 : 3.4; if (this.zone) z.platz = this.lebend--; z.tode++; z.hp = 0; if (k) { k.kills++; k.serie++; if (k.serie % 3 === 0) { k.bonus = k.serie >= 6 ? 2 : 1; this.melde('bonus', { p: k, n: k.bonus }); } if (this.modus === 'team' && k.team < 2) this.punkte[k.team] += z.boss ? 3 : 1; } this.melde('tot', { p: z, von: k, art: ar }); this.druck(z.p, 6, 5, z);
+    }
+  }
+  druck(m, rad, kraft, ohne) { for (const p of this.pz) { if (p.tot || p === ohne) continue; a1.copy(p.p).sub(m); const d = a1.length(); if (d < rad + 1.5) { a1.y += 1.2; a1.normalize(); const f = kraft * (1 - d / (rad + 1.5)) / Math.sqrt(p.F.m); p.v.addScaledVector(a1, f); p.w.x += (this.w() - .5) * f * .5; p.w.z += (this.w() - .5) * f * .5; } } }
+  knall(x, y, z, rad, dmg, von, art, stark = 9) {
+    a6.set(x, y, z); for (const p of this.pz) { if (p.tot) continue; const d = Math.max(0, p.p.distanceTo(a6) - 1.5 * p.g); if (d < rad) this.treff(p, von, dmg * (1 - .7 * d / rad), art); } this.druck(a6, rad + 1, stark);
+    for (const o of this.k.dinge) if (!o.weg && o.max && Math.hypot(o.x - x, o.z - z) < rad + Math.max(o.hx, o.hz) && Math.abs(o.y - y) < o.hy + rad) this.kratz(o, dmg * .8, von);
+  }
+  kratz(o, n, von) {
+    if (o.weg || !o.max || o.fall) return; o.hp -= n; if (o.hp > 0) return;
+    if (o.typ === 'riesenrad') { o.weg = 1; this.k.netz(); this.melde('kaputt', { o }); const r = von ? Math.atan2(o.x - von.p.x, o.z - von.p.z) : this.w() * 6.28; this.rolle('rad', o.x, o.z, r, 13, 9, null); return; }
+    if (o.typ === 'windrad' || o.typ === 'mast') { let r = this.w() * 6.28; if (von) r = Math.atan2(o.x - von.p.x, o.z - von.p.z); o.fall = { r, t: 0, d: 2.3, von }; this.melde('kippt', { o }); return; }
+    o.weg = 1; this.melde('kaputt', { o }); this.k.netz(); if (o.knall) this.knall(o.x, o.y, o.z, o.knall > 1 ? 10 : 7, o.knall > 1 ? 55 : 42, von, 'donner', 13); if (o.knall > 1) for (let i = 0; i < 3; i++) this.blitze.push({ x: o.x + (this.w() - .5) * 18, z: o.z + (this.w() - .5) * 18, t: .5 + i * .35, dmg: 22, rad: 4, von, art: 'blitz' });
+  }
+  schritt() {
+    const dt = DT; this.t += dt; if (this.ende) { for (const p of this.pz) if (!p.tot) { p.ein.gas = p.ein.lenk = 0; p.ein.feuer = false; } }
+    this.wetter(dt); if (this.zone && !this.ende) this.zoneLauf(dt); this.lawine(dt); this.quatsch(dt);
+    for (const p of this.pz) {
+      if (p.tot) { p.tot -= dt; if (p.tot <= 0 && !this.ende) this.rein(p); continue; }
+      if (p.bot && !this.ende) denke(this, p, dt);
+      for (const k of ['schutz', 'schild', 'wumms', 'turbo', 'cd', 'lade', 'nebel']) if (p[k] > 0) p[k] -= dt;
+      this.kraft(p); for (let i = 0; i < 2; i++) this.fahre(p, dt / 2); this.turm(p, dt); this.feuer(p, dt);
+      if (p.p.y + .5 < this.wasser) { p.tief = (p.tief || 0) + dt; if (p.p.y + 1.1 < this.wasser) this.treff(p, null, 13 * dt, 'wasser'); } else p.tief = 0;
+      if (p.macht > 0) { p.macht -= dt; p.mt = (p.mt || 0) - dt; if (p.mt <= 0) { p.mt = 1.5; let b, bd = 1e9; for (const o of this.pz) if (!o.tot && this.feind(p, o)) { const d = o.p.distanceTo(p.p); if (d < bd) { bd = d; b = o; } } if (b) this.blitze.push({ x: b.p.x + b.v.x * .5, z: b.p.z + b.v.z * .5, t: .8, dmg: 30, rad: 5.5, von: p, art: 'blitz' }); } }
+    }
+    this.stoss(); this.flug(dt); this.kist(dt);
+    if (!this.ende && (this.t > this.dauer || (this.modus === 'team' ? Math.max(...this.punkte) : Math.max(...this.pz.map(p => p.boss ? 0 : p.kills))) >= this.ziel || this.zone && this.lebend <= 1)) { if (this.zone) this.pz.filter(p => !p.tot).sort((a, b) => b.hp - a.hp).forEach((p, i) => p.platz = i + 1); this.ende = true; this.melde('ende', {}); }
+  }
+  kraft(p) {
+    if (!p.ein.kraft || p.cd > 0) return; p.ein.kraft = false; const f = a1.set(0, 0, 1).applyQuaternion(p.q);
+    if (p.fahr === 'kiebitz') { p.v.addScaledVector(f, 17 * (p.ein.gas < -.2 ? -1 : 1)); p.v.y += 1.5; }
+    if (p.fahr === 'dachs') p.schild = 3; if (p.fahr === 'flunder') p.nebel = 4.5;
+    if (p.fahr === 'walross') { if (p.kontakt < 1) return; p.v.y += 13.5; p.v.addScaledVector(f, 5 * Math.sign(p.ein.gas)); p.bombe = .01; }
+    p.cd = p.F.cd; this.melde('kraft', { p });
+  }
+  fahre(p, dt) {
+    const F = p.F, k = this.k, g = p.g, up = a1.set(0, 1, 0).applyQuaternion(p.q), f = a2.set(0, 0, 1).applyQuaternion(p.q), nass = F.schwebt ? 0 : kl((this.wasser - p.p.y + .9) / 1.6, 0, 1);
+    const turbo = (p.turbo > 0 ? 1.35 : 1) * (1 - .5 * nass), griff = F.schwebt ? .42 : this.glatt ? .34 : 1.25, v = p.v, w = p.w, rest = 1.05 * g, hub = .24 * g, K = GRAV / 6 / hub, C = 1.25 * Math.sqrt(GRAV / hub) / 6; let kont = 0;
+    v.y -= this.grav * dt; const I = a6.set(1 / (.42 * (p.hz * p.hz + p.hy * p.hy)), 0, 1 / (.42 * (p.hx * p.hx + p.hy * p.hy)));
+    const dreh = (r, kx, ky, kz, m = 1) => { // Impuls in lokale Achsen, Gieren getrennt gesteuert
+      a5.set(r.y * kz - r.z * ky, r.z * kx - r.x * kz, r.x * ky - r.y * kx).applyQuaternion(q1.copy(p.q).invert()); a5.x *= I.x * m; a5.z *= I.z * m; a5.y *= .12 * m; a5.applyQuaternion(p.q); w.add(a5); };
+    const seite = a4.crossVectors(up, f), vf = v.dot(f), vs = v.dot(seite);
+    for (let i = 0; i < 6; i++) {
+      const r = a3.copy(p.rad[i]).applyQuaternion(p.q), x = p.p.x + r.x, y = p.p.y + r.y, z = p.p.z + r.z, h0 = k.boden(x, z, y), h = F.schwebt ? Math.max(h0, this.wasser) : h0, c = rest - (y - h) * Math.max(.3, up.y);
+      p.feder[i] += (kl(c, 0, .8 * g) - p.feder[i]) * .3; if (c <= 0 || up.y < .2) continue; kont++;
+      if (k.auf || h > h0) n0.set(0, 1, 0); else k.normale(x, z, n0);
+      const vy = (v.x + w.y * r.z - w.z * r.y) * n0.x + (v.y + w.z * r.x - w.x * r.z) * n0.y + (v.z + w.x * r.y - w.y * r.x) * n0.z, cc = Math.min(c, hub * 3.2);
+      const N = Math.max(0, K * cc + (c > hub * 2.4 ? K * 3 * (c - hub * 2.4) : 0) - C * vy) * dt; let jx = n0.x * N, jy = n0.y * N, jz = n0.z * N;
+      const zielv = p.ein.gas * F.tempo * turbo * (p.ein.gas < 0 ? .7 : 1), mx = griff * Math.max(N, K * hub * .5 * dt), am = Math.abs(zielv) > .1 ? F.acc * turbo * dt / 6 : 26 * dt / 6;
+      const lf = kl((zielv - vf) * .16, -Math.min(mx, am), Math.min(mx, am)), ls = kl(-vs * .16, -mx, mx);
+      jx += f.x * lf + seite.x * ls; jy += f.y * lf + seite.y * ls; jz += f.z * lf + seite.z * ls; v.x += jx; v.y += jy; v.z += jz; dreh(r, jx, jy, jz, .8);
+    }
+    p.kontakt = kont / 6; if (p.schirm) { if (kont) p.schirm = 0; else { v.y = Math.max(v.y, -10); v.x += (f.x * p.ein.gas * 9 - v.x * .5) * dt; v.z += (f.z * p.ein.gas * 9 - v.z * .5) * dt; w.x *= .97; w.z *= .97; } }
+    const wy = w.dot(up), soll = -p.ein.lenk * F.wend * (this.glatt ? .8 : 1) * (p.ein.gas < -.1 ? -1 : 1);
+    if (kont > 1) { w.addScaledVector(up, (soll - wy) * Math.min(1, 9 * dt)); p.um = 0; } else { w.addScaledVector(up, (soll * .5 - wy) * 2 * dt); w.addScaledVector(a5.set(1, 0, 0).applyQuaternion(p.q), p.ein.gas * 1.6 * dt); w.multiplyScalar(1 - .5 * dt); }
+    for (const e of p.ecke) { const r = a3.copy(e).applyQuaternion(p.q), x = p.p.x + r.x, y = p.p.y + r.y, z = p.p.z + r.z, h = k.boden(x, z, y), c = h - y; if (c <= 0) continue; if (k.auf) n0.set(0, 1, 0); else k.normale(x, z, n0); const vn = (v.x + w.y * r.z - w.z * r.y) * n0.x + (v.y + w.z * r.x - w.x * r.z) * n0.y + (v.z + w.x * r.y - w.y * r.x) * n0.z, N = Math.max(0, 70 * Math.min(c, 1) - 5 * vn) * dt, fr = Math.min(.5, N * .5 / (v.length() + .1)); const jx = n0.x * N - v.x * fr, jy = n0.y * N, jz = n0.z * N - v.z * fr; v.x += jx; v.y += jy; v.z += jz; dreh(r, jx, jy, jz, .6); if (vn < -7 && kont < 2 && this.t - (p.rum || 0) > .4) { p.rum = this.t; this.melde('rums', { x, y: h, z, n: -vn }); } }
+    // Gebäude
+    for (const o of k.dinge) {
+      if (o.weg) continue; const W = o.hx + o.hz + 4; if (Math.abs(o.x - p.p.x) > W || Math.abs(o.z - p.p.z) > W || Math.abs(o.y - p.p.y) > o.hy + 2) continue; if (p.p.y - .5 * g > o.y + o.hy) continue;
+      for (const s of [-.62, 0, .62]) {
+        const r = a3.set(0, .15 * g, s * p.hz).applyQuaternion(p.q), rr = p.hx * .95, x = p.p.x + r.x - o.x, y = p.p.y + r.y - o.y, z = p.p.z + r.z - o.z; let nx, nz, d;
+        if (Math.abs(y) > o.hy + rr * .5) continue;
+        if (o.rund) { const L = Math.hypot(x, z) || .01; d = o.r + rr - L; nx = x / L; nz = z / L; }
+        else { const u = x * o.c - z * o.s, t = x * o.s + z * o.c, cu = kl(u, -o.hx, o.hx), ct = kl(t, -o.hz, o.hz); let du = u - cu, dq = t - ct, L = Math.hypot(du, dq); if (L < .001) { if (o.hx - Math.abs(u) < o.hz - Math.abs(t)) { du = Math.sign(u) || 1; dq = 0; d = o.hx - Math.abs(u) + rr; } else { du = 0; dq = Math.sign(t) || 1; d = o.hz - Math.abs(t) + rr; } } else { d = rr - L; du /= L; dq /= L; } nx = du * o.c + dq * o.s; nz = -du * o.s + dq * o.c; }
+        if (d <= 0) continue; p.p.x += nx * d; p.p.z += nz * d; const vn = v.x * nx + v.z * nz; if (vn < 0) { v.x -= nx * vn * 1.15; v.z -= nz * vn * 1.15; w.y += (r.z * nx - r.x * nz) * -vn * .05; if (vn < -5 && this.t - (p.rum || 0) > .3) { p.rum = this.t; this.melde('rums', { x: p.p.x - nx * 2, y: p.p.y, z: p.p.z - nz * 2, n: -vn }); if (o.max && o.max < 120) this.kratz(o, -vn * F.m * 3, p); } }
+      }
+    }
+    // Tornado
+    const T = this.tornado; if (T) { const dx = T.x - p.p.x, dz = T.z - p.p.z, d = Math.hypot(dx, dz); if (d < 27) { const q = 1 - d / 27, e = 1 / Math.sqrt(F.m), ix = dx / (d + .1), iz = dz / (d + .1); v.x += (ix * 13 - iz * 17) * q * e * dt; v.z += (iz * 13 + ix * 17) * q * e * dt; if (d < 9 && p.p.y - T.y < 17) { v.y += (33 - v.y * 1.3) * e * dt; w.y += 5 * dt; w.x += Math.sin(this.t * 3 + p.id) * 3 * dt; if (dt) this.treff(p, null, 5 * dt, 'tornado'); p.sog = this.t; } } }
+    if (p.zug) { const zt = p.zug; zt.t -= dt; const m = zt.an ? zt.an.p : zt.m; a3.copy(m).sub(p.p); const d = a3.length(); if (zt.t <= 0 || d < 4.5 || zt.an && zt.an.tot) p.zug = null; else { a3.multiplyScalar(1 / d); const s = v.dot(a3); if (s < 24) v.addScaledVector(a3, 62 / Math.sqrt(F.m) * dt); v.y += GRAV * .7 * dt; } }
+    if (nass > 0) { v.x *= 1 - 1.1 * nass * dt; v.z *= 1 - 1.1 * nass * dt; if (p.p.y < this.wasser - .4) v.y += GRAV * .35 * dt; }
+    if (kont < 1) { v.x += this.wind.x * .25 * dt; v.z += this.wind.z * .25 * dt; }
+    if (p.bombe > 0) { p.bombe += dt; if (p.bombe > .32) v.y -= 26 * dt; if (p.bombe > .35 && kont > 1) { p.bombe = 0; this.melde('bombe', { p }); for (const o of this.pz) if (!o.tot && this.feind(p, o)) { const d = o.p.distanceTo(p.p); if (d < 9.5) this.treff(o, p, 48 * (1 - d / 15), 'bombe'); } this.druck(p.p, 10, 13, p); for (const o of k.dinge) if (!o.weg && o.max && Math.hypot(o.x - p.p.x, o.z - p.p.z) < 7 + o.hx) this.kratz(o, 70, p); } if (p.bombe > 4) p.bombe = 0; }
+    // Rand
+    for (const x of ['x', 'z']) { const u = p.p[x]; if (Math.abs(u) > R - 3) { v[x] -= Math.sign(u) * 40 * dt; if (Math.abs(u) > R) { p.p[x] = Math.sign(u) * R; if (v[x] * u > 0) v[x] *= -.3; } } }
+    if (up.y < .35 && v.length() < 3.5) { p.um += dt; if (p.um > 1) { q1.setFromUnitVectors(up, OBEN).multiply(p.q); p.q.slerp(q1, 1 - Math.exp(-7 * dt)); w.multiplyScalar(.9); p.p.y = Math.max(p.p.y, k.hoch(p.p.x, p.p.z) + 1.5 * g); v.y = Math.max(v.y, 0); } }
+    const L = w.length(); if (L > 9) w.multiplyScalar(9 / L); const s = v.length(); if (s > 48) v.multiplyScalar(48 / s);
+    p.p.addScaledVector(v, dt); q1.set(w.x * dt / 2, w.y * dt / 2, w.z * dt / 2, 0).multiply(p.q); p.q.set(p.q.x + q1.x, p.q.y + q1.y, p.q.z + q1.z, p.q.w + q1.w).normalize();
+    const mind = k.hoch(p.p.x, p.p.z) + .3; if (p.p.y < mind) { p.p.y = mind; if (v.y < 0) v.y = 0; }
+  }
+  turm(p, dt) {
+    const g = p.g, o = a1.set(0, .98 * g, -.1 * g).applyQuaternion(p.q).add(p.p), d = a2.copy(p.ein.ziel).sub(o), W = p.W; if (d.lengthSq() < .1) return;
+    if (W.v && W.g) { const L = Math.hypot(d.x, d.z), v2 = W.v * W.v, D = v2 * v2 - W.g * (W.g * L * L + 2 * d.y * v2); if (D > 0 && L > 1) d.y = L * (v2 - Math.sqrt(D)) / (W.g * L); }
+    d.normalize().applyQuaternion(q1.copy(p.q).invert()); const y = Math.atan2(d.x, d.z), n = Math.asin(kl(d.y, -1, 1)), s = 4.2 * dt;
+    p.turm = wi(p.turm + kl(wi(y - p.turm), -s, s)); p.nick += kl(kl(n, -.3, .75) - p.nick, -2.6 * dt, 2.6 * dt);
+    const cn = Math.cos(p.nick); p.rohr.set(Math.sin(p.turm) * cn, Math.sin(p.nick), Math.cos(p.turm) * cn).applyQuaternion(p.q); p.muend.copy(o).addScaledVector(p.rohr, 2.75 * g);
+  }
+  feuer(p, dt) {
+    const W = p.W, w = p.waffe; if (W.hitze) { if (p.heiss > 0) p.heiss -= dt; p.hitze = Math.max(0, p.hitze - (p.ein.feuer && p.heiss <= 0 ? 0 : .5) * dt); }
+    if (!p.ein.feuer || p.lade > 0 || p.heiss > 0 || this.ende) return; p.lade = W.lade; p.schutz = 0; if (p.nebel > 0) p.nebel = Math.min(p.nebel, .4); if (W.hitze) { p.hitze += W.hitze; if (p.hitze >= 1) { p.heiss = 1.8; this.melde('heiss', { p }); } }
+    const m = p.muend, r = p.rohr; let s = W.stoss / F2(p); p.v.addScaledVector(r, -s); a3.crossVectors(a4.copy(m).sub(p.p), a5.copy(r).multiplyScalar(-s * .22)); p.w.add(a3);
+    this.melde('schuss', { p, w, x: m.x, y: m.y, z: m.z, r: r.clone() });
+    if (w === 'boe') {
+      for (const o of this.pz) { if (o.tot || o === p) continue; a1.copy(o.p).sub(m); const d = a1.length(); a1.normalize(); if (d < 25 * p.weite && a1.dot(r) > (d < 5 ? .3 : .84) && this.k.sicht(m.x, m.y, m.z, o.p.x, o.p.y + .6, o.p.z)) { const f = 1 - d / 34; if (this.feind(p, o)) this.treff(o, p, W.dmg * f, w); if (o.schutz <= 0) { a1.y += .45; o.v.addScaledVector(a1.normalize(), 24 * f / F2(o)); o.w.x += (this.w() - .5) * 5 * f; o.w.z += (this.w() - .5) * 5 * f; } } }
+      for (const b of this.schuss) { a1.copy(b.p).sub(m); const d = a1.length(); if (b.von !== p && d < 24 && a1.normalize().dot(r) > .75) { b.v.copy(r).multiplyScalar(b.v.length() * 1.1); b.von = p; b.t = 0; this.melde('prall', { x: b.p.x, y: b.p.y, z: b.p.z }); } }
+      const h = this.k.hoch(m.x + r.x * 3, m.z + r.z * 3); if (r.y < -.12 && m.y + r.y * 3 < h + .6) p.v.addScaledVector(r, -9 / F2(p));
+      for (const o of this.k.dinge) if (!o.weg && o.max) { a1.set(o.x - m.x, 0, o.z - m.z); const d = a1.length(); if (d < 13 + o.hx && a1.normalize().dot(r) > .75) this.kratz(o, 26, p); } return;
+    }
+    const v = r.clone(); if (w === 'hagel') { v.x += (this.w() - .5) * .032; v.y += (this.w() - .5) * .024; v.z += (this.w() - .5) * .032; v.normalize(); } v.multiplyScalar(W.v).addScaledVector(p.v, .15);
+    if (w === 'kugel') v.y *= .3; this.schuss.push({ id: ++this.nr, w, W, von: p, p: m.clone(), v, t: 0, pr: 0 });
+  }
+  flug(dt) {
+    for (const b of this.schuss) {
+      const W = b.W; b.t += dt; if (b.fest) { b.rest -= dt; if (b.an) { if (b.an.tot) b.an = null; else b.p.copy(b.ort).applyQuaternion(b.an.q).add(b.an.p); } if (b.rest <= 0) { this.schlag(b.p.x, b.p.z, W.rad, W.dmg, b.von, 'blitz', b.p.y); b.weg = 1; } continue; }
+      if (b.w === 'kugel') {
+        b.v.multiplyScalar(Math.exp(-.5 * dt)); b.zt = (b.zt ?? .25) - dt; const h = Math.max(this.k.hoch(b.p.x, b.p.z), this.wasser) + 1.5; if (b.p.y < h) b.p.y += (h - b.p.y) * Math.min(1, 9 * dt); else b.p.y -= Math.min(1.8 * dt, b.p.y - h); b.p.addScaledVector(b.v, dt);
+        if (b.zt <= 0) { b.zt = .33; let z = null, m = 8.5; for (const p of this.pz) if (!p.tot && this.feind(b.von, p) && p.schutz <= 0) { const d = p.p.distanceTo(b.p); if (d < m && this.k.sicht(b.p.x, b.p.y, b.p.z, p.p.x, p.p.y + .7, p.p.z)) { m = d; z = p; } } if (z) { this.melde('zap', { x: b.p.x, y: b.p.y, z: b.p.z, zu: z.p.clone() }); this.treff(z, b.von, W.dmg, 'kugel'); } }
+        if (b.t > 3.3 || this.k.triff(b.p.x, b.p.y, b.p.z)) { this.einschlag(b, null, null); } continue;
+      }
+      if (b.t > (b.w === 'haken' ? .56 * (b.von.weite || 1) : 3)) { b.weg = 1; continue; } b.v.y -= W.g * dt; if (this.tornado) { const T = this.tornado, dx = T.x - b.p.x, dz = T.z - b.p.z, d = Math.hypot(dx, dz); if (d < 16) { b.v.x += -dz / d * 90 * dt; b.v.z += dx / d * 90 * dt; } }
+      const L = b.v.length() * dt, n = Math.ceil(L / .7); const alt = a4.copy(b.p);
+      schritte: for (let i = 0; i < n; i++) {
+        b.p.addScaledVector(b.v, dt / n);
+        for (const p of this.pz) { if (p.tot || p === b.von && b.t < .4) continue; if (Math.abs(p.p.x - b.p.x) > 4) continue; a1.copy(b.p).sub(p.p).applyQuaternion(q1.copy(p.q).invert()); if (Math.abs(a1.x) < p.hx + .25 && a1.y > -.8 * p.g && a1.y < 1.55 * p.g && Math.abs(a1.z) < p.hz + .25) { if (p.schild > 0 && this.feind(b.von, p) && b.w !== 'donner') { b.von = p; b.v.multiplyScalar(-1); b.t = 0; b.p.addScaledVector(b.v, .03); this.melde('prall', { x: b.p.x, y: b.p.y, z: b.p.z }); break schritte; } this.einschlag(b, p); break schritte; } }
+        const h = this.k.hoch(b.p.x, b.p.z), o = this.k.triff(b.p.x, b.p.y, b.p.z); if (b.p.y < h || o) {
+          if (b.w === 'hagel' && !b.pr) { b.pr = 1; if (o) this.kratz(o, W.dmg, b.von); b.p.addScaledVector(b.v, -dt / n * 1.5); if (o) { const u = b.p.x - o.x, t = b.p.z - o.z, lx = u * o.c - t * o.s, lz = u * o.s + t * o.c; if (b.p.y > o.y + o.hy) n0.set(0, 1, 0); else if (o.rund) n0.set(u, 0, t).normalize(); else if (Math.abs(lx) / o.hx > Math.abs(lz) / o.hz) n0.set(o.c, 0, -o.s).multiplyScalar(Math.sign(lx)); else n0.set(o.s, 0, o.c).multiplyScalar(Math.sign(lz)); } else this.k.normale(b.p.x, b.p.z, n0); b.v.addScaledVector(n0, -2 * b.v.dot(n0)).multiplyScalar(.62); this.melde('eis', { x: b.p.x, y: b.p.y, z: b.p.z }); break; }
+          this.einschlag(b, null, o); break;
+        }
+        if (b.p.y < this.wasser && !b.nass) { b.nass = 1; this.melde('platsch', { x: b.p.x, z: b.p.z, n: b.w === 'hagel' ? .3 : 1 }); if (b.w !== 'haken') { b.weg = 1; if (b.w === 'donner') this.knall(b.p.x, b.p.y, b.p.z, W.rad, W.dmg, b.von, b.w); break; } }
+      }
+    }
+    this.schuss = this.schuss.filter(b => !b.weg);
+    for (const b of this.blitze) { b.t -= dt; if (b.t <= 0) { this.schlag(b.x, b.z, b.rad, b.dmg, b.von, b.art); b.weg = 1; } } this.blitze = this.blitze.filter(b => !b.weg);
+    for (const o of this.k.dinge) if (o.fall) { const f = o.fall; f.t += dt; if (f.t >= f.d) { const L = o.typ === 'windrad' ? 27 : 25, x1 = Math.sin(f.r), z1 = Math.cos(f.r); o.weg = 1; o.fall = null; for (const p of this.pz) { if (p.tot) continue; const u = (p.p.x - o.x) * x1 + (p.p.z - o.z) * z1, s = Math.abs((p.p.x - o.x) * z1 - (p.p.z - o.z) * x1); if (u > 0 && u < L + 2 && s < 3.4) { this.treff(p, f.von, 85, 'umfall'); p.v.y -= 4; } }
+          for (let i = 0; i < 4; i++) { const m = L * (i + .5) / 4, x = o.x + x1 * m, z = o.z + z1 * m, u = this.k.hoch(x, z) - .2, t = { typ: 'truemmer', x, z, yaw: f.r, c: z1, s: x1, hx: 1.1, hy: .95, hz: L / 8, unten: u, y: u + .95, id: this.k.dinge.length, aus: o.typ, n: i }; this.k.dinge.push(t); this.melde('truemmer', { o: t }); } this.k.netz(); this.melde('umfall', { o, r: f.r, L }); } }
+  }
+  einschlag(b, p, o) {
+    const W = b.W, { x, y, z } = b.p; if (b.w === 'blitz') { b.fest = 1; b.rest = 1; b.an = p; if (p) b.ort = b.p.clone().sub(p.p).applyQuaternion(p.q.clone().invert()); this.melde('kleb', { x, y, z }); return; }
+    b.weg = 1; this.melde('einschlag', { w: b.w, x, y, z, p, o }); if (b.w === 'donner' || b.w === 'kugel') { this.knall(x, y, z, W.rad, W.platz || W.dmg, b.von, b.w); return; }
+    if (p) { this.treff(p, b.von, W.dmg, b.w, x, y, z); if (b.w === 'haken' && this.feind(b.von, p) && p.schutz <= 0 && !b.von.tot) p.zug = { an: b.von, t: 1.1 }; else if (b.w === 'hagel') p.v.addScaledVector(b.v, .006); }
+    else { if (o) this.kratz(o, W.dmg, b.von); if (b.w === 'haken' && !b.von.tot) b.von.zug = { m: b.p.clone(), t: 1.3 }; }
+  }
+  schlag(x, z, rad, dmg, von, art, yy) { const y = yy ?? Math.max(this.wasser, this.k.boden(x, z, 99)); this.melde('blitz', { x, y, z, von }); a6.set(x, y, z); this.knall(x, y, z, rad, dmg, von, art, 8); }
+  stoss() {
+    const P = this.pz; for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const a = P[i], b = P[j]; if (a.tot || b.tot || a.p.distanceToSquared(b.p) > 40) continue;
+      for (const s of [-.6, .6]) for (const t of [-.6, .6]) { a1.set(0, .1, s * a.hz).applyQuaternion(a.q).add(a.p); a2.set(0, .1, t * b.hz).applyQuaternion(b.q).add(b.p); a3.copy(a2).sub(a1); const d = a3.length(), r = (a.hx + b.hx) * .97; if (d >= r || d < .01) continue; a3.multiplyScalar(1 / d); const M = a.F.m + b.F.m, e = (r - d) * .5; a.p.addScaledVector(a3, -e * b.F.m / M); b.p.addScaledVector(a3, e * a.F.m / M); const vn = a4.copy(b.v).sub(a.v).dot(a3); if (vn < 0) { a.v.addScaledVector(a3, vn * 1.3 * b.F.m / M); b.v.addScaledVector(a3, -vn * 1.3 * a.F.m / M); if (vn < -7 && this.t - (a.rum || 0) > .35) { a.rum = this.t; this.melde('rums', { x: (a1.x + a2.x) / 2, y: a1.y, z: (a1.z + a2.z) / 2, n: -vn }); if (this.feind(a, b)) { this.treff(b, a, -vn * a.F.m * .45, 'donner'); this.treff(a, b, -vn * b.F.m * .45, 'donner'); } } } } }
+  }
+  kisteNeu(hoch = 34) { const Z = this.zone; for (let q = 0; q < 12; q++) { const f = this.k.frei[this.w() * this.k.frei.length | 0], r = this.w(); if (Math.hypot(f[0] - Z.nx, f[1] - Z.nz) > Z.nr + 8 && Z.ph) continue; if (this.kisten.some(c => c.x === f[0])) continue; this.kisten.push({ id: ++this.nr, typ: r < .3 ? 'flick' : r < .56 ? 'platte' : r < .8 ? 'stufe' : r < .9 ? 'wumms' : 'turbo', x: f[0], z: f[1], y: this.k.hoch(f[0], f[1]) + 1, hoch }); return; } }
+  kist(dt) {
+    if (this.zone && (this.kisteT -= dt) < 0) { this.kisteT = 5 + dt; if (this.kisten.length < 18) this.kisteNeu(); } if (this.zone) this.kisteT += dt;
+    this.kisteT -= dt; if (this.kisteT < 0 && !this.zone) { this.kisteT = this.welt === 'kisten' ? 3 : 9; if (this.kisten.filter(k => k.typ !== 'auge').length < (this.welt === 'kisten' ? 16 : 7)) { const f = this.k.frei[this.w() * this.k.frei.length | 0], r = this.w(); if (f && this.k.hoch(f[0], f[1]) > this.wasser) this.kisten.push({ id: ++this.nr, typ: r < .5 ? 'flick' : r < .76 ? 'wumms' : 'turbo', x: f[0], z: f[1], y: this.k.hoch(f[0], f[1]) + 1, hoch: 34 }); } }
+    this.augeT -= dt; if (this.augeT < 0 && !this.kisten.some(k => k.typ === 'auge')) { this.augeT = 80; const x = this.k.id === 'kap' ? 0 : 0, z = this.k.id === 'kap' ? 15 : 0; this.kisten.push({ id: ++this.nr, typ: 'auge', x, z, y: this.k.hoch(x, z) + 1.6, hoch: 45 }); this.melde('auge', {}); }
+    for (const c of this.kisten) { if (c.hoch > 0) c.hoch = Math.max(0, c.hoch - 9 * dt); if (c.hoch < 2) for (const p of this.pz) if (!p.tot && Math.hypot(p.p.x - c.x, p.p.z - c.z) < 3.2 && Math.abs(p.p.y - c.y) < 3.5) { c.weg = 1; if (c.typ === 'flick') p.hp = Math.min(p.F.hp, p.hp + p.F.hp * .5); if (c.typ === 'wumms') p.wumms = 10; if (c.typ === 'turbo') p.turbo = 11; if (c.typ === 'platte') p.platte = Math.min(75, p.platte + 50); if (c.typ === 'stufe') p.st = Math.min(3, p.st + 1); if (c.typ === 'auge') { p.macht = 11; p.mt = 0; } this.melde('kiste', { p, typ: c.typ, x: c.x, y: c.y, z: c.z }); break; } if (c.typ !== 'auge' && c.y < this.wasser + .3 && !c.hoch) c.weg = 1; }
+    this.kisten = this.kisten.filter(c => !c.weg);
+  }
+  wetter(dt) {
+    const rest = this.dauer - this.t; this.wind.set(Math.sin(this.t * .05) * 5, 0, Math.cos(this.t * .037) * 5);
+    this.wasser += kl(this.wasserZiel - this.wasser, -.45 * dt, .45 * dt);
+    if (this.ende) { this.tornado = null; return; }
+    if (!this.finale && rest < 60 && !this.zone) { this.finale = 1; this.stufe = 13; this.wetterEnde(); this.lage = 'finale'; this.lageT = 99; this.wirbel(99); this.gewT = 2; if (this.k.id === 'kap') this.wasserZiel = 1.9; this.melde('lage', { typ: 'finale' }); }
+    if (this.lage) { this.lageT -= dt; if (this.lageT <= 0) { this.wetterEnde(); this.naechst = 11; } }
+    else if ((this.naechst -= dt) <= 0) { const l = this.k.def.start, typ = this.welt === 'strom' ? 'gewitter' : this.welt === 'tornado' && this.nummer % 3 < 2 ? (this.nummer++, 'tornado') : this.welt === 'kuh' && this.nummer % 2 === 0 ? (this.nummer++, 'kuh') : l[(this.folge + this.nummer++) % l.length]; this.lage = typ; this.lageT = typ === 'flut' ? 34 : typ === 'lawine' ? 26 : typ === 'ente' ? 16 : typ === 'schwer' || typ === 'kuh' ? 21 : this.welt === 'tornado' ? 40 : 28; this.stufe = Math.min(12, 8 + this.nummer); if (typ === 'tornado') this.wirbel(28); if (typ === 'flut') this.wasserZiel = 2.6; if (typ === 'eis') this.glatt = 1; if (typ === 'schwer') { this.grav = this.gravB * .2; this.sT = .2; } if (typ === 'ente') for (const s of [1, -1]) { const a = this.w() * 6.28, x = Math.sin(a) * 92 * s, z = Math.cos(a) * 92 * s; this.rolle('ente', x, z, Math.atan2(-x + (this.w() - .5) * 60, -z + (this.w() - .5) * 60), 11, 5, null); } if (typ === 'gewitter') this.gewT = 1.5; this.melde('lage', { typ }); }
+    if (this.lage === 'gewitter' || this.lage === 'finale') { this.gewT -= dt; if (this.gewT < 0) { this.gewT = this.lage === 'finale' ? 1.1 : .75; const p = this.pz[this.w() * this.pz.length | 0], nah = this.w() < .55 && !p.tot, tuerme = this.k.dinge.filter(o => !o.weg && o.hy > 9); if (tuerme.length && this.w() < .15) { const o = tuerme[this.w() * tuerme.length | 0]; this.blitze.push({ x: o.x, z: o.z, t: .9, dmg: 40, rad: 5, von: null, art: 'wetter' }); } else this.blitze.push({ x: nah ? p.p.x + (this.w() - .5) * 16 : (this.w() - .5) * 170, z: nah ? p.p.z + (this.w() - .5) * 16 : (this.w() - .5) * 170, t: 1.25, dmg: 30, rad: 5, von: null, art: 'wetter' }); } }
+    const T = this.tornado; if (T) { T.t += dt; if (Math.hypot(T.zx - T.x, T.zz - T.z) < 6) { T.zx = (this.w() - .5) * 130; T.zz = (this.w() - .5) * 130; } const d = Math.hypot(T.zx - T.x, T.zz - T.z), a = (this.finale ? 8.5 : 6.5) * dt / d; T.x += (T.zx - T.x) * a + Math.sin(T.t * .9) * 2 * dt; T.z += (T.zz - T.z) * a + Math.cos(T.t * 1.1) * 2 * dt; T.y += (Math.max(this.k.hoch(T.x, T.z), this.wasser) - T.y) * Math.min(1, 3 * dt); for (const o of this.k.dinge) if (!o.weg && o.max && Math.hypot(o.x - T.x, o.z - T.z) < 6 + Math.max(o.hx, o.hz)) this.kratz(o, 55 * dt, null); }
+  }
+  wirbel() { const a = this.w() * 6.28, x = Math.sin(a) * 92, z = Math.cos(a) * 92; this.tornado = { x, z, y: Math.max(this.k.hoch(x, z), this.wasser), zx: (this.w() - .5) * 50, zz: (this.w() - .5) * 50, t: 0 }; }
+  wetterEnde() { if (this.lage) this.melde('ruhe', { typ: this.lage }); this.lage = null; this.grav = this.gravB; this.tornado = null; this.glatt = this.welt === 'frost' ? 1 : 0; this.wasserZiel = this.k.wasser0; }
+}
+const F2 = p => Math.sqrt(p.F.m);

@@ -1,0 +1,68 @@
+// Windstärke 13 – alle Werte, Namen und Texte
+export const FAHR = {
+  kiebitz: { name: 'Kiebitz', art: 'leicht', flink: 1.22, hp: 126, tempo: 19, acc: 30, wend: 2.7, m: 1, g: .88, kraft: 'Rückenwind', kraftText: 'Schub nach vorn, auch in der Luft', cd: 6, text: 'Schnell, lädt 22 % flotter nach, hält nichts aus.' },
+  dachs: { name: 'Dachs', art: 'mittel', hp: 121, tempo: 15, acc: 24, wend: 2.2, m: 1.6, g: 1, kraft: 'Einigeln', kraftText: 'Drei Sekunden Schild, das Geschosse zurückwirft', cd: 11, text: 'Kann alles. Beschwert sich dabei.' },
+  walross: { name: 'Walross', art: 'schwer', hp: 200, tempo: 11.5, acc: 18, wend: 1.7, m: 2.6, g: 1.16, kraft: 'Arschbombe', kraftText: 'Hochspringen, plattmachen', cd: 9, text: 'Bremsweg: ja.' },
+  flunder: { name: 'Flunder', art: 'Luftkissen', schwebt: 1, hp: 130, tempo: 17.5, acc: 21, wend: 2.5, m: 1.1, g: .96, kraft: 'Nebelbank', kraftText: 'Viereinhalb Sekunden unsichtbar für alles, was weiter weg ist', cd: 12, text: 'Schwebt, auch über Wasser. Kurven sind Verhandlungssache.' },
+};
+export const WAFFE = {
+  donner: { name: 'Donnerbüchse', text: 'Dicke Granate mit Explosion', dmg: 31, rad: 5, v: 74, g: 16, lade: 1.45, stoss: 7, weit: 48, reich: 'mittel' },
+  hagel: { name: 'Hagelwerfer', text: 'Eiskörner im Dauerfeuer, prallen einmal ab', dmg: 4.05, rad: 0, v: 88, g: 6, lade: .105, stoss: .35, weit: 34, reich: 'mittel', hitze: .036 },
+  haken: { name: 'Enterhaken', text: 'Zieht Gegner zu dir oder dich zur Wand', dmg: 38, rad: 0, v: 105, g: 0, lade: 1.7, stoss: 2, weit: 30, reich: '58 m' },
+  boe: { name: 'Böenkanone', text: 'Luftstoß, wirft Gegner und Geschosse weg', dmg: 47, rad: 0, v: 0, g: 0, lade: 1, stoss: 5, weit: 13, reich: 'kurz' },
+  blitz: { name: 'Blitzmarker', text: 'Klebt fest, eine Sekunde später schlägt der Blitz ein', dmg: 52, rad: 6, v: 82, g: 9, lade: 2.3, stoss: 3, weit: 50, reich: 'weit' },
+  kugel: { name: 'Kugelblitz', text: 'Langsame Blitzkugel, die alles in der Nähe zappt und am Ende platzt', dmg: 14.5, platz: 28, rad: 5, v: 30, g: 0, lade: 2.2, stoss: 2.5, weit: 24, dps: 26, reich: 'mittel' },
+};
+// se: Seltenheit 0 bis 3, mu: Muster im Lack (0 glatt, 1 Streifen, 2 Flecken, 3 Hagelkörner, 4 Blitzadern, 5 Polarlicht, 6 Glut, 7 Eis, 8 Gold)
+export const LACK = [
+  ['Ölzeug', 0xf2b90f, 0x23282b], ['Seenot', 0xd9401f, 0xe9e4d6], ['Tiefdruck', 0x2f6f86, 0xe0dccb], ['Moosfrosch', 0x5d7a35, 0xe6c34a], ['Möwe', 0xdcdcd2, 0xc7391e], ['Pflaume', 0x6d3558, 0xf0b44a], ['Rostlaube', 0x8c4a26, 0x3c5a5e], ['Nachtschicht', 0x25292d, 0xff7a1f],
+  ['Baustellenbake', 0xe8e4da, 0xd8341c, 1, 1], ['Liegestuhl', 0x2f8f9c, 0xf2ead2, 1, 1], ['Matschepampe', 0x6c5836, 0x3c3322, 1, 2], ['Kuhweide', 0xe6e3d8, 0x1d1f20, 1, 2], ['Hagelschaden', 0x4a6f8c, 0xd6ecf4, 1, 3], ['Streuselkuchen', 0xe9b7a2, 0x9a3c52, 1, 3], ['Wespennest', 0xf0b012, 0x17191a, 1, 1], ['Flecktarnung Balkon', 0x7a9a3e, 0xd05a78, 1, 2],
+  ['Kurzschluss', 0x20262e, 0x7fd0ff, 2, 4], ['Gefrierfach', 0x9fd3e4, 0xeefaff, 2, 7], ['Grillabend', 0x1c1816, 0xff5a14, 2, 6], ['Polarnacht', 0x18233a, 0x54ffc0, 3, 5], ['Pollenflug', 0x2c5a34, 0xffe45a, 2, 4], ['Vulkanlampe', 0x2a1030, 0xff3d7a, 3, 6], ['Goldener Herbst', 0xd79a1e, 0x6d3b10, 3, 8], ['Eisbein', 0x6fb4d8, 0xffffff, 3, 7], ['Steuererklärung', 0xb9b7ad, 0x3a5a8a, 2, 1],
+].map(([name, a, b, se = 0, mu = 0]) => ({ name, a, b, se, mu }));
+export const DECK = [['Windmesser', 0], ['Wetterhahn', 0], ['Gummiente', 1], ['Regenschirm', 1], ['Gartenzwerg', 2], ['Kaktus', 1], ['Wanderpokal', 3], ['Mini-Leuchtturm', 2], ['Diskokugel', 3]].map(([name, se]) => ({ name, se }));
+export const SPUR = [['Staub', 0], ['Funkenflug', 1], ['Seifenblasen', 1], ['Schneegestöber', 1], ['Regenbogen', 2], ['Glühwürmchen', 2], ['Blitzspur', 3]].map(([name, se]) => ({ name, se }));
+export const KNALL = [['Normaler Rums', 0], ['Konfetti', 1], ['Feuerwerk', 2], ['Goldregen', 2], ['Gummienten-Regen', 3]].map(([name, se]) => ({ name, se }));
+export const SCHWER = [
+  { name: 'Laues Lüftchen', fehler: 4.2, reakt: .9, dmg: .55, feuer: .55 },
+  { name: 'Steife Brise', fehler: 2.1, reakt: .5, dmg: .8, feuer: .8 },
+  { name: 'Voller Orkan', fehler: .8, reakt: .22, dmg: 1, feuer: 1 },
+];
+export const NAMEN = ['Orkan-Olaf', 'Böen-Berta', 'Hagel-Holger', 'Nieselregine', 'Tief Detlef', 'Graupel-Günther', 'Windhosen-Willi', 'Schauer-Sabine', 'Föhn-Friedel', 'Donner-Doris', 'Pfützen-Paul', 'Kaltfront-Karin', 'Sturm-Uwe', 'Isobaren-Ingo', 'Nebel-Norbert', 'Platzregen-Petra'];
+export const TOD = {
+  donner: ['{a} hat {b} zum Donnerwetter geschickt', '{b} wurde von {a} verteilt'],
+  hagel: ['{a} hat {b} schockgefrostet', '{b} hatte keine Hagelversicherung ({a})'],
+  haken: ['{a} hat {b} an Land gezogen', '{b} hing an {a}'],
+  boe: ['{a} hat {b} einfach weggepustet', '{b} ist vom Winde verweht ({a})'],
+  blitz: ['{a} hat {b} geerdet', '{b} war der höchste Punkt ({a})'],
+  kugel: ['{a} hat {b} aufgeladen, bis nichts mehr ging', '{b} hat in die Kugel gefasst ({a})'],
+  kuh: ['{b} wurde von einer Kuh getroffen. Die Kuh ist wohlauf', '{a} hat {b} eine Kuh geschickt', '{b} hat die Milch umgekippt'],
+  ente: ['{b} wurde plattgequakt', '{b} hat der Ente die Vorfahrt genommen'],
+  rad: ['{b} ist unter die Räder gekommen. Unter eins, aber groß'],
+  zone: ['{b} blieb zu lange draußen', '{b} wurde vom Sturm eingesammelt'],
+  lawine: ['{b} kann kein Snowboard', '{b} ist jetzt ein Schneemann'],
+  bombe: ['{a} hat sich auf {b} gesetzt'],
+  tornado: ['{b} wollte nur kurz lüften', '{b} ist jetzt in Dänemark'],
+  wetter: ['{b} stand beim Gewitter unterm Baum', '{b} hat den Wetterbericht ignoriert'],
+  wasser: ['{b} ist doch kein U-Boot', '{b} hat Seepferdchen nicht bestanden'],
+  kaventsmann: ['{b} stand Kapitän Kaventsmann im Weg'],
+  umfall: ['{b} wurde vom Fortschritt erschlagen', 'Holz! Äh, Stahl! {b} ist platt'],
+};
+export const FUNK = {
+  start: ['Hier ist der Wetterdienst: Bitte bleiben Sie zu Hause. Ach, Sie sind schon draußen.', 'Heiter bis tödlich. Viel Spaß.', 'Regenschirme sind heute reine Deko.'],
+  tornado: ['Tornado! Lose Gegenstände sichern. Zum Beispiel sich selbst.', 'Da dreht einer durch. Es ist die Luft.', 'Wer schwindelfrei ist, bitte links einsteigen.'],
+  gewitter: ['Gewitter! Nicht der höchste Punkt sein. Viel Glück mit der Antenne.', 'Der Himmel macht Fotos. Bitte lächeln.'],
+  flut: ['Sturmflut! Wer unten parkt, zahlt mit dem Motor.', 'Das Wasser kommt. Badehose liegt im Handschuhfach.'],
+  eis: ['Blitzeis! Bremsen ist ab jetzt ein Vorschlag.', 'Winterreifen? Sie haben Ketten. Hilft auch nicht.'],
+  lawine: ['Lawine! Bitte nicht jodeln. Zu spät.', 'Der Berg kommt jetzt zu Ihnen. Ganz ohne Skipass.'],
+  imauge: ['Vierzehn rein, einer raus. Der Rest darf laufen.', 'Bitte innerhalb des Auges bleiben. Draußen ist es ungemütlich.'],
+  kuh: ['Kuhregen. Ja, richtig gehört. Nein, wir haben auch keine Erklärung.', 'Vereinzelt Kühe, später auch in Herden.'],
+  ente: ['Achtung, Riesenente auf der Fahrbahn. Bitte nicht füttern.', 'Eine Ente. Fünf Meter hoch. Schlechte Laune.'],
+  schwer: ['Die Schwerkraft macht kurz Pause. Mahlzeit.', 'Schwerkraft wegen Wartung außer Betrieb. Bitte festhalten, woran auch immer.'],
+  rad: ['Das Riesenrad hat gekündigt. Es rollt jetzt nach Hause.'],
+  finale: ['WINDSTÄRKE 13. Die Skala geht nur bis 12. Uns doch egal.'],
+  auge: ['Das Auge des Sturms liegt in der Mitte. Wer es holt, macht das Wetter.'],
+  serie: ['{a} hat einen Lauf. Kann mal jemand das Fenster zumachen?', '{a} ist jetzt ein eigenes Tiefdruckgebiet.'],
+  sieg: ['Aufklarend. Gut gemacht.', 'Sie sind jetzt offiziell ein Naturereignis.'],
+  pleite: ['Dauerregen. Morgen wird es besser. Vielleicht.', 'Es lag am Wetter. Es liegt immer am Wetter.'],
+};
+export const KISTE = { flick: 'Flickzeug', wumms: 'Doppelter Wumms', turbo: 'Turbo-Tee', platte: 'Extra-Blech', stufe: 'Wumms-Stufe', auge: 'Auge des Sturms' };
