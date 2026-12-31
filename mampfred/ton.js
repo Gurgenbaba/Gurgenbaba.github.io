@@ -31,6 +31,8 @@ export const feuer=()=>{if(A)ra(T(),.22,700,1700,.7,.24,'bandpass')};export cons
 export const kauf=()=>{if(!A)return;const t=T();to(t,.09,660,680,.12,'triangle',fx,.002,.4);to(t+.07,.2,990,1000,.12,'triangle',fx,.002,.5)};
 export const fanfare=()=>{if(!A)return;const t=T();[0,4,7,12,16,19].forEach((n,i)=>to(t+i*.085,.5,392*2**(n/12),392*2**(n/12),.13,'triangle',fx,.004,.6));to(t+.5,1.2,98,98,.2,'triangle',fx,.01,.5)};
 export const nein=()=>{if(A)to(T(),.14,130,85,.16,'square')};
+export const sirene=()=>{if(!A)return;const t=T();for(let i=0;i<4;i++){to(t+i*.62,.34,520,860,.13,'sawtooth',fx,.03,.4);to(t+i*.62+.31,.32,860,520,.13,'sawtooth',fx,.03,.4)}};
+export const stempeln=()=>{if(!A)return;const t=T();to(t,.13,150,48,.8);ra(t,.06,1800,500,1,.5)};
 export const gong=()=>{if(!A)return;const t=T();for(const[n,d]of[[659,0],[523,.22],[587,.44],[392,.66]])for(const[m,v]of[[1,.09],[2.01,.03],[3.02,.012]])to(t+d,.9,n*m,n*m*.999,v,'sine',fx,.003,.6)};
 // Spieluhr im Dreivierteltakt. Je tiefer im Werk, desto verstimmter
 const WE=[[0,4,7],[5,9,12],[7,11,14],[0,4,7],[9,12,16],[5,9,12],[7,11,17],[0,4,12]],ME=[12,16,19,17,16,14,12,11,14,19,16,-1,21,19,16,17,14,16,14,12,11,12,-1,-1];

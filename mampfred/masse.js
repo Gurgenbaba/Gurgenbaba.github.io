@@ -55,6 +55,10 @@ export class Masse{
   zutatBild(t){const q=t.image.data;for(let i=0;i<q.length;i++)q[i]=this.D[i]<.02?this.M[i]+1:0;t.needsUpdate=true}
   // Schnitt auf Meereshöhe für den Schaum
   uferBild(t){const q=t.image.data;for(let k=0,o=0;k<NZ;k++)for(let i=0;i<NX;i++,o++)q[o]=clamp((this.D[i+SY+k*SZ]/KL*.5+.5)*255,0,255);t.needsUpdate=true;this.ufer=false}
+  // Etwas landet und gehört ab jetzt zur Welt. f, m wie bei form
+  lege(x,y,z,r,f,m,t){const D=this.D,vor=(a,b,c)=>a+b*SY+c*SZ,i0=Math.max(1,Math.floor((x-r-ox)/S)-3),i1=Math.min(NX-2,Math.ceil((x+r-ox)/S)+3),j0=Math.max(0,Math.floor((y-r-oy)/S)-3),j1=Math.min(NY-2,Math.ceil((y+r-oy)/S)+3),k0=Math.max(1,Math.floor((z-r-oz)/S)-3),k1=Math.min(NZ-2,Math.ceil((z+r-oz)/S)+3);if(i1<=i0||j1<=j0||k1<=k0)return;this.form(x-r,x+r,y-r,y+r,z-r,z+r,f,m);const q=t?.image.data;if(q){for(let c=k0;c<=k1;c++)for(let b=j0;b<=j1;b++)for(let a=i0;a<=i1;a++){const o=vor(a,b,c);if(D[o]<.02)q[o]=this.M[o]+1}t.needsUpdate=true}this.schmutz(i0,i1,j0,j1,k0,k1);this.wackel=.3}
+  // Welche Zutaten liegen offen herum?
+  offen(){const n=new Uint32Array(64);for(let c=2;c<NZ-2;c+=2)for(let a=2;a<NX-2;a+=2)for(let b=3;b<NY-2;b++){const q=a+b*SY+c*SZ;if(this.D[q]<0&&(this.D[q+SY]>0||this.D[q+1]>0||this.D[q+SZ]>0))n[this.M[q]]++}return n}
   // Alles suchen, was nicht mehr am Boden hängt
   lose(){const G=this.G,F=this.F,st=this.st;F.fill(0);let n=0;const p=GX*GY;for(let c=0;c<GZ;c++)for(let a=0;a<GX;a++){const q=a+c*p;if(G[q]){F[q]=1;st[n++]=q}}for(const k of this.anker)for(const q of k)if(G[q]&&!F[q]){F[q]=1;st[n++]=q}
     const flut=(liste)=>{while(n){const q=st[--n];if(liste)liste.push(q);const a=q%GX,b=(q/GX|0)%GY,c=q/p|0;let r;if(a>0&&G[r=q-1]&&!F[r]){F[r]=1;st[n++]=r}if(a<GX-1&&G[r=q+1]&&!F[r]){F[r]=1;st[n++]=r}if(b>0&&G[r=q-GX]&&!F[r]){F[r]=1;st[n++]=r}if(b<GY-1&&G[r=q+GX]&&!F[r]){F[r]=1;st[n++]=r}if(c>0&&G[r=q-p]&&!F[r]){F[r]=1;st[n++]=r}if(c<GZ-1&&G[r=q+p]&&!F[r]){F[r]=1;st[n++]=r}}};flut(null);
