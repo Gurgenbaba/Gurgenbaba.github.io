@@ -1,4 +1,4 @@
-// Windstärke 13 – alle Werte, Namen und Texte
+// BRUTRAX – alle Werte, Namen und Texte
 export const FAHR = {
   kiebitz: { name: 'Kiebitz', art: 'leicht', flink: 1.22, hp: 126, tempo: 19, acc: 30, wend: 2.7, m: 1, g: .88, kraft: 'Rückenwind', kraftText: 'Schub nach vorn, auch in der Luft', cd: 6, text: 'Schnell, lädt 22 % flotter nach, hält nichts aus.' },
   dachs: { name: 'Dachs', art: 'mittel', hp: 121, tempo: 15, acc: 24, wend: 2.2, m: 1.6, g: 1, kraft: 'Einigeln', kraftText: 'Drei Sekunden Schild, das Geschosse zurückwirft', cd: 11, text: 'Kann alles. Beschwert sich dabei.' },

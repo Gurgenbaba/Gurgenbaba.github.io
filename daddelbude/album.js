@@ -5,7 +5,7 @@
   const roh = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const lies = k => { try { return JSON.parse(roh(k)) || {}; } catch { return {}; } };
   const an = o => Object.values(o || {}).filter(Boolean).length;
-  const SPIELE = [['doener', 'One Giant Döner', 'one-giant-doener'], ['mauer', '1000 Wege', '1000-wege'], ['kaff', 'Kaff ohne Ende', 'kaff-ohne-ende'], ['pfleg', 'Pfleg los!', 'pfleglos1'], ['furz', 'Furz-Clicker', 'db-furz'], ['handtuch', 'Handtuchkrieg', 'handtuchkrieg1'], ['neun', '9 Spieler online', 'neun-admin-1'], ['wg', 'WG der Abgesetzten', 'wg-abgesetzt2'], ['terlik', 'Terlik!', 'terlik-mama'], ['kemer', 'Kemer!', 'kemer-baba'], ['nuss', 'Nussknall', 'nussknall-1'], ['mampf', 'Mampfred', 'mampfred-1'], ['wind', 'Windstärke 13', 'windstaerke-13']];
+  const SPIELE = [['doener', 'One Giant Döner', 'one-giant-doener'], ['mauer', '1000 Wege', '1000-wege'], ['kaff', 'Kaff ohne Ende', 'kaff-ohne-ende'], ['pfleg', 'Pfleg los!', 'pfleglos1'], ['furz', 'Furz-Clicker', 'db-furz'], ['handtuch', 'Handtuchkrieg', 'handtuchkrieg1'], ['neun', '9 Spieler online', 'neun-admin-1'], ['wg', 'WG der Abgesetzten', 'wg-abgesetzt2'], ['terlik', 'Terlik!', 'terlik-mama'], ['kemer', 'Kemer!', 'kemer-baba'], ['nuss', 'Nussknall', 'nussknall-1'], ['mampf', 'Mampfred', 'mampfred-1'], ['wind', 'BRUTRAX', 'windstaerke-13']];
   // [Kennung, Spiel, Text, Ziel, Zähler]. Kennungen nie ändern, nur hinten anfügen.
   const ZIELE = [
     ['d1', 0, '50 Kunden bedient', 50, s => s.served], ['d2', 0, '25 Volltreffer geschnitten', 25, s => s.crits], ['d3', 0, '10 Erfolge geholt', 10, s => an(s.ach)], ['d4', 0, '1.000 Kunden bedient', 1000, s => s.served],
@@ -57,7 +57,7 @@
     [11, '150 Bissen nehmen', 150, s => s.bisse], [11, '8 Sachen umlegen', 8, s => s.z?.um], [11, '10 Kräfte schlucken', 10, s => s.z?.kraft], [11, '10-mal rülpsen', 10, s => s.z?.ruelps],
     [12, '6 Gegner umpusten', 6, s => s.z?.kills], [12, '2 Runden im Sturm überstehen', 2, s => s.z?.runden], [12, '5 Dinge zerlegen', 5, s => s.z?.kaputt], [12, '4 Kisten vom Himmel holen', 4, s => s.z?.kiste]
   ];
-  const PFAD = { doener: 'one-giant-doener', mauer: '1000-wege', kaff: 'kaff-ohne-ende', pfleg: 'pfleg-los', handtuch: 'handtuchkrieg', neun: 'neun-spieler-online', wg: 'wg-der-abgesetzten', terlik: 'terlik', kemer: 'kemer', nuss: 'nussknall', mampf: 'mampfred', wind: 'windstaerke-13' };
+  const PFAD = { doener: 'one-giant-doener', mauer: '1000-wege', kaff: 'kaff-ohne-ende', pfleg: 'pfleg-los', handtuch: 'handtuchkrieg', neun: 'neun-spieler-online', wg: 'wg-der-abgesetzten', terlik: 'terlik', kemer: 'kemer', nuss: 'nussknall', mampf: 'mampfred', wind: 'brutrax' };
   const tagNr = t => { const d = new Date(t); return d.getFullYear() * 1e4 + (d.getMonth() + 1) * 100 + d.getDate(); };
   const zahl = (g, f) => { try { return +f(lies(SPIELE[g][2])) || 0; } catch { return 0; } };
   const tag = () => {
