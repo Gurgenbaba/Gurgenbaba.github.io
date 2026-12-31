@@ -1,12 +1,12 @@
 // Acht Schauplätze, vom Waldrand bis ans Ende der Galaxis
 import * as THREE from 'three';
-import {uhr,RAUSCH,rU,boden,bodenStoff} from './bild.js?v=6';
-import {glut,stoff} from './kalle.js?v=6';
+import {uhr,RAUSCH,rU,boden,bodenStoff} from './bild.js?v=7';
+import {glut,stoff} from './kalle.js?v=7';
 const M4=THREE.Matrix4,V=THREE.Vector3;let sd=1;const zu=(a=0,b=1)=>{sd=(sd*16807)%2147483647;return a+(sd-1)/2147483646*(b-a)};
 const S=(c,r=.85,m=0,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,...o});
 const inst=(g,geo,mat,l,sch=true)=>{const m=new THREE.InstancedMesh(geo,mat,l.length),A=new M4,Q=new THREE.Quaternion,E=new THREE.Euler;l.forEach(([x,y,z,sx,sy,sz,rx=0,ry=0,rz=0],i)=>m.setMatrixAt(i,A.compose(new V(x,y,z),Q.setFromEuler(E.set(rx,ry,rz)),new V(sx,sy,sz))));m.castShadow=sch;m.receiveShadow=true;m.frustumCulled=false;g.add(m);return m};
 // Fels: verbeulte Kugel mit Kratern und Kanten statt Zwanzigflächner
-import {n3 as rn} from './nuesse.js?v=6';
+import {n3 as rn} from './nuesse.js?v=7';
 const felsG={};const fels=(s,d=3)=>{const k=s+'_'+d;if(felsG[k])return felsG[k];const g=new THREE.SphereGeometry(1,d*14,d*9),P=g.attributes.position,c=new Float32Array(P.count*3);for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),n=rn(x*1.5+s,y*1.5,z*1.5),m=rn(x*4+s,y*4,z*4),f=rn(x*10,y*10+s,z*10);const kr=Math.max(0,.42-rn(x*2.6+9+s,y*2.6,z*2.6))*1.1,r=.70+.55*n+.16*Math.abs(m-.5)*2+.06*f-kr;P.setXYZ(i,x*r,y*r,z*r);const v=.45+.75*n*(.6+.6*f)-kr*.9;c.set([v,v,v],i*3)}g.setAttribute('color',new THREE.BufferAttribute(c,3));g.computeVertexNormals();return felsG[k]=g};
 const FS=(c)=>{const m=new THREE.MeshStandardMaterial({color:c,roughness:.95,vertexColors:true});m.onBeforeCompile=s=>{Object.assign(s.uniforms,rU);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>','#include <begin_vertex>\nvW=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vW;'+RAUSCH).replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=.55+.9*(n3(vW*3.)*.5+n3(vW*11.)*.5);')};m.customProgramCacheKey=()=>'fels';return m};
 const K=new THREE.BoxGeometry(1,1,1),Z=new THREE.CylinderGeometry(1,1,1,14),KE=new THREE.ConeGeometry(1,1,9,4);

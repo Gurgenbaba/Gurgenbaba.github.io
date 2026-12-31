@@ -1,7 +1,7 @@
 // Kalle Knack: Körper aus weichen Formen, Schalenfell, Tuningteile
 import * as THREE from 'three';
-import {uhr,RAUSCH,rU} from './bild.js?v=6';
-import {auge} from './gesicht.js?v=6';
+import {uhr,RAUSCH,rU} from './bild.js?v=7';
+import {auge} from './gesicht.js?v=7';
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),{lerp,smoothstep,clamp}=THREE.MathUtils;
 const ell=(p,x,y,z,a,b,c)=>{const X=(p.x-x)/a,Y=(p.y-y)/b,Z=(p.z-z)/c,k=Math.hypot(X,Y,Z);return(k-1)*Math.min(a,b,c)};
 const sm=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25};
@@ -24,7 +24,7 @@ export function pelz(geo,o={}){const n=o.n||18,uN={value:n},L={value:o.l||.075},
   const hm=new THREE.MeshStandardMaterial({vertexColors:true,color:0x7a6a60,roughness:1});if(o.bieg){hm.onBeforeCompile=s=>{s.uniforms.schw=zieh.schw;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform vec3 schw;').replace('#include <begin_vertex>','#include <begin_vertex>\n'+BIEG)};hm.customProgramCacheKey=()=>'hautb'}
   const haut=new THREE.Mesh(geo,hm);haut.castShadow=true;haut.receiveShadow=true;g.add(haut);
   const m=new THREE.MeshLambertMaterial({vertexColors:true});m.alphaToCoverage=true;
-  m.onBeforeCompile=s=>{Object.assign(s.uniforms,{...rU,L,D,uN,legt,lack:o.lack?lack.m:{value:0},zeit:uhr,wind:o.lack?wind:{value:0},zug:o.lack?zieh.zug:nullV,schw:zieh.schw,hand:zieh.hand,welle:zieh.welle,kL:zieh.kL,kC:zieh.kC,rL:zieh.rL,rC:zieh.rC,weich:zieh.weich});
+  m.onBeforeCompile=s=>{Object.assign(s.uniforms,{...rU,L,D,uN,legt,lack:o.lack?lack.m:{value:0},zeit:uhr,wind:o.lack?wind:{value:0},zug:o.lack?zieh.zug:nullV,schw:zieh.schw,hand:zieh.hand,welle:zieh.welle,kL:zieh.kL,kC:zieh.kC,rL:zieh.rL,rC:zieh.rC,riss:o.loch?o.loch.riss:{value:0},ort:o.loch?o.loch.ort:nullV,lochA:{value:o.loch?1:0},weich:zieh.weich});
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float aL;attribute vec3 aK;varying float vS,vNw;varying vec3 vP,vT;varying float vL;uniform float L,zeit,wind,uN,legt;uniform vec3 zug,schw;uniform vec4 hand,welle;').replace('#include <begin_vertex>',`#include <begin_vertex>
       vS=1.-float(gl_InstanceID)/uN;vP=position;vL=aL;vNw=objectNormal.y;
       mat3 MM=mat3(modelMatrix);vec3 wp=(modelMatrix*vec4(position,1.)).xyz,dW=zug+vec3(-wind,0.,0.)*(.8+.5*sin(zeit*23.+wp.y*9.+wp.z*7.));
@@ -33,11 +33,11 @@ export function pelz(geo,o={}){const n=o.n||18,uN={value:n},L={value:o.l||.075},
       vec3 hv=wp-hand.xyz;float hd=length(hv);dW+=hv/(hd+.05)*smoothstep(.46,.0,hd)*hand.w*1.7;
       vec3 no=normalize(normal),ri=no+aK*legt*(.35+.95*vS)+transpose(MM)*dW/dot(MM[0],MM[0])*(.25+.9*vS);ri=normalize(ri);ri=normalize(ri+no*max(0.,.24-dot(ri,no)));
       transformed+=ri*vS*L*aL;vT=MM*ri;${o.bieg?BIEG:''}`);
-    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vS,vNw;varying vec3 vP,vT;varying float vL;uniform float D,lack,zeit,weich;uniform vec3 kL,kC,rL,rC;vec3 lE;'+RAUSCH).replace('#include <color_fragment>',`#include <color_fragment>
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vS,vNw;varying vec3 vP,vT;varying float vL;uniform float D,lack,zeit,weich,riss,lochA;uniform vec3 ort;uniform vec3 kL,kC,rL,rC;vec3 lE;'+RAUSCH).replace('#include <color_fragment>',`#include <color_fragment>
       vec3 g1=texture(tN,vP*.31).rgb-.5,g2=texture(tN,vP*.93+.3).rgb-.5;
       vec3 q=mat3(.36,.48,-.8,-.8,.6,0.,.48,.64,.6)*(vP+g1*(.02+.055*vS)+g2*.016*vS)*D,ce=floor(q),hz=h33(ce);
       float d=length(q-ce-.5-(hz-.5)*.7),hl=.52+.48*hz.y,rr=.62*pow(max(1.-vS/hl,0.),.75)+.10,px=length(fwidth(q))*.55;
-      float al=clamp((rr-d)/max(px,.001)+.5,0.,1.);al=mix(al,clamp(rr*1.35,0.,1.),smoothstep(.75,1.7,px));al*=smoothstep(hl,hl-.16,vS)*step(.03,vL);
+      float al=clamp((rr-d)/max(px,.001)+.5,0.,1.);al=mix(al,clamp(rr*1.35,0.,1.),smoothstep(.75,1.7,px));al*=smoothstep(hl,hl-.16,vS)*step(.03,vL);if(lochA>.5&&riss*2.25-.30-distance(vP,ort)-n3(vP*4.)*.55>0.)discard;
       if(al<.05||(weich<.5&&al<.5))discard;
       float tip=smoothstep(.25,1.,vS),fl=texture(tN,vP*.17+.6).a;diffuseColor.rgb*=mix(.26,1.22,pow(vS,.75))*(.80+.38*hz.z)*(.80+.40*fl);diffuseColor.rgb+=diffuseColor.rgb*vec3(.42,.34,.26)*tip*tip*hz.x;diffuseColor.rgb*=.66+.34*smoothstep(-.7,.5,vNw);
       if(lack>.5){vec3 b=diffuseColor.rgb;float he=.35+vS;lE=vec3(0.);if(lack<1.5){b=mix(b,vec3(.75,.72,.65)*he,smoothstep(.062,.045,abs(vP.x)));}else if(lack<2.5){b=mix(vec3(.012,.011,.012),vec3(.8,.02,.01),smoothstep(.62,1.,vS))*he;}else if(lack<3.5){float k=vP.y*1.1+vP.z*.3+n3(vP*vec3(9.,3.,9.)-vec3(0.,zeit*.6,0.))*.9;b=mix(vec3(1.,.28,.02),vec3(.03,.02,.02),smoothstep(.55,.95,k))*he;lE+=vec3(1.4,.3,.02)*smoothstep(.75,.35,k)*vS*.5;}else if(lack<4.5){b=vec3(.17,.18,.20)*he*(.25+1.3*n3(vP*5.));lE+=vec3(.5)*step(.93,hz.x)*vS*vS;}else if(lack<5.5){b*=.25;lE+=vec3(2.6,.35,.03)*pow(vS,3.)*(.35+.65*n3(vP*4.+zeit));}else if(lack<6.5){b=vec3(.05,.02,.12)*he;lE+=mix(vec3(.10,.02,.35),vec3(.5,.05,.4),n3(vP*3.+zeit*.2))*vS*.8+vec3(3.)*step(.965,hz.x)*vS;}else{vec3 rb=.5+.5*cos(6.283*(vP.y*.7+vP.z*.4-zeit*.35+vec3(0.,.33,.67)));b=rb*he*.6;lE+=rb*rb*vS*.55;}diffuseColor.rgb=b;}else lE=vec3(0.);
@@ -154,6 +154,6 @@ export class Kalle{
 // Horst: ein Hamster mit Helm und Werkzeug
 export function horst(i){const f=[['#c98a4a','#efe2cc'],['#8a7a6c','#ddd4c8'],['#e2c9a0','#fff4e0'],['#5a4030','#d8b894'],['#b56a38','#f2dcc0']][i%5].map(c=>new THREE.Color(c)),g=new THREE.Group();
   g.add(pelz(stern(p=>{let d=ell(p,0,.25,0,.21,.25,.19);d=sm(d,ell(p,0,.5,.03,.17,.15,.16),.1);return sm(sm(d,ell(p,.1,.45,.1,.1,.09,.09),.05),ell(p,-.1,.45,.1,.1,.09,.09),.05)},V(0,.34,0),20,16,(p,q)=>q.z>.35?f[1]:f[0],()=>.8),{l:.055,n:16}));
-  for(const s of[-1,1])g.add(B(kugel(.026,10),new THREE.MeshPhysicalMaterial({color:0x050303,roughness:.05,clearcoat:1}),s*.075,.545,.165),B(kugel(.05,10),new THREE.MeshStandardMaterial({color:f[0],roughness:1}),s*.12,.03,.09));
+  const hl=new THREE.MeshStandardMaterial({color:f[0].clone().multiplyScalar(.7),roughness:1});for(const s of[-1,1]){const e=auge(.040,'#4a2a12',0,8,hl);e.position.set(s*.074,.535,.158);e.rotation.y=s*.28;e.ob.rotation.x=-.42+(i%3)*.16;e.un.rotation.x=.55;(g.au=g.au||[]).push(e);g.add(e)}for(const s of[-1,1])g.add(B(kugel(.05,10),new THREE.MeshStandardMaterial({color:f[0],roughness:1}),s*.12,.03,.09));
   g.add(B(kugel(.018,8),new THREE.MeshStandardMaterial({color:0xc06a5a}),0,.505,.2),B(new THREE.SphereGeometry(.17,22,10,0,6.3,0,1.45),stoff.gelb,0,.57,.02),B(zyl(.2,.2,.014,24),stoff.gelb,0,.59,.04),B(zyl(.03,.03,.03,12),glut(0xfff2d0,7),0,.66,.17,1.57));
   const w=G(B(zyl(.018,.018,.5,8),stoff.leder,0,.2,0),[B(kasten(.05,.06,.34),stoff.stahl,0,.44,0),B(kasten(.12,.12,.24),stoff.dunkel,0,.44,0),B(new THREE.ConeGeometry(.06,.3,10),stoff.stahl,0,.5,0),B(kasten(.02,.2,.16),stoff.stahl,0,.44,.06)][i%4]);w.position.set(.2,.28,.08);g.add(w);g.w=w;return g}

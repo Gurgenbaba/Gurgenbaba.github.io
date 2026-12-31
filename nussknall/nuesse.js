@@ -1,8 +1,8 @@
 // Nüsse: Formen, Schalen, Risse mit Glut, Splitter
 import * as THREE from 'three';
-import {uhr,RAUSCH,rU} from './bild.js?v=6';
-import {stoff,glut,pelz,fellWeg} from './kalle.js?v=6';
-import {Gesicht,relief,rahmen,mass} from './gesicht.js?v=6';
+import {uhr,RAUSCH,rU} from './bild.js?v=7';
+import {stoff,glut,pelz,fellWeg} from './kalle.js?v=7';
+import {Gesicht,relief,rahmen,mass} from './gesicht.js?v=7';
 const {smoothstep:ss,clamp,lerp}=THREE.MathUtils,C=c=>new THREE.Color(c),mix=(a,b,t)=>a.clone().lerp(b,clamp(t,0,1));
 const h=(x,y,z)=>{const s=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return s-Math.floor(s)};
 export function n3(x,y,z){const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z);let a=x-X,b=y-Y,c=z-Z;a=a*a*(3-2*a);b=b*b*(3-2*b);c=c*c*(3-2*c);const L=lerp;return L(L(L(h(X,Y,Z),h(X+1,Y,Z),a),L(h(X,Y+1,Z),h(X+1,Y+1,Z),a),b),L(L(h(X,Y,Z+1),h(X+1,Y,Z+1),a),L(h(X,Y+1,Z+1),h(X+1,Y+1,Z+1),a),b),c)}
@@ -35,12 +35,15 @@ export class Nuss{
     this.u={riss:{value:0},ort:{value:new THREE.Vector3(-1,0,0)},dicht:{value:R>10?6:R>3?4.4:2.9},glu:{value:new THREE.Color(zyk?C('#ff5a1c').offsetHSL(zyk*.23%1,0,0):'#ff5a1c')},puls:{value:0},fein:{value:R>10?60:R>3?30:14},uR:{value:R*.02*({mutter:.16,mandel:.5,mond:.7,erdnuss:.6,muskat:.8}[a]||1)}};
     const m=this.m=new THREE.MeshPhysicalMaterial({vertexColors:true,...A.o});m.onBeforeCompile=s=>{Object.assign(s.uniforms,this.u,rU);s.uniforms.zeit=uhr;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position;');
       s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vP;uniform float riss,dicht,puls,zeit,fein,uR;uniform vec3 ort,glu;float rk,fe;'+RAUSCH).replace('#include <color_fragment>',`#include <color_fragment>
-        fe=fbm(vP*fein);diffuseColor.rgb*=.62+.8*fe;rk=0.;float re=riss*2.7-distance(vP,ort)+.12;if(riss>.001&&re>0.){vec3 q=vP*dicht+(vec3(n3(vP*9.),n3(vP*9.+5.),n3(vP*9.+11.))-.5)*.5,c=floor(q-.5),f=q-c;float a=9.,b=9.;for(int x=0;x<2;x++)for(int y=0;y<2;y++)for(int z=0;z<2;z++){vec3 o=vec3(x,y,z);float e=length(o+.15+.7*h33(c+o)-f);if(e<a){b=a;a=e;}else if(e<b)b=e;}
-        float w=(.03+.10*riss)*(.5+n3(vP*6.));rk=smoothstep(w,w*.25,b-a)*smoothstep(0.,.3,re);diffuseColor.rgb*=1.-.9*smoothstep(w*2.2,0.,b-a)*smoothstep(0.,.3,re);}`)
+        fe=fbm(vP*fein);diffuseColor.rgb*=.62+.8*fe;rk=0.;float re=riss*2.7-distance(vP,ort)+.12;if(riss>.001&&re>0.){vec3 q=vP*dicht+(vec3(n3(vP*9.),n3(vP*9.+5.),n3(vP*9.+11.))-.5)*.5,c=floor(q-.5),f=q-c;float a=9.,b=9.;vec3 cid=c;for(int x=0;x<2;x++)for(int y=0;y<2;y++)for(int z=0;z<2;z++){vec3 o=vec3(x,y,z);float e=length(o+.15+.7*h33(c+o)-f);if(e<a){b=a;a=e;cid=c+o;}else if(e<b)b=e;}
+        float w=(.03+.10*riss)*(.5+n3(vP*6.));float ab=riss*2.25-.42-distance(vP,ort)-h33(cid+7.).x*.62;if(ab>0.)discard;rk=max(smoothstep(-.10,0.,ab)*.55,0.)+smoothstep(w,w*.25,b-a)*smoothstep(0.,.3,re);diffuseColor.rgb*=1.-.9*smoothstep(w*2.2,0.,b-a)*smoothstep(0.,.3,re);}`)
        .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=glu*rk*(.35+5.*riss*riss+puls*5.)*(.7+.5*n3(vP*4.+zeit*1.6));')
        .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float kf=1.-smoothstep(.18,.75,length(fwidth(vP))*fein*2.);float k=fe*kf;vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition);normal=normalize(normal-(dFdx(k)*cross(dy,normal)+dFdy(k)*cross(normal,dx))/max(abs(dot(dx,cross(dy,normal))),1e-7)*uR*sign(dot(dx,cross(dy,normal))));vec3 nx=dFdx(normal),ny=dFdy(normal);roughnessFactor=min(1.,sqrt(roughnessFactor*roughnessFactor+min(.6,(dot(nx,nx)+dot(ny,ny))*1.4)));}')};m.customProgramCacheKey=()=>'nuss';
-    const n=this.n=new THREE.Mesh(geo,m);n.castShadow=n.receiveShadow=true;i.add(n);if(A.fell){const p=pelz(form(a,R,boss,1),{l:.15,n:18,d:60,legt:.75});p.children[0].visible=false;i.add(p);this.fell=p.fell}
+    const n=this.n=new THREE.Mesh(geo,m);n.castShadow=n.receiveShadow=true;i.add(n);if(A.fell){const p=pelz(form(a,R,boss,1),{l:.15,n:18,d:60,legt:.75,loch:this.u});p.children[0].visible=false;i.add(p);this.fell=p.fell}
     this.gold=gold;if(gold){m.color.set('#ffc14a').multiplyScalar(2.1);m.metalness=1;m.roughness=.2;m.vertexColors=true;m.emissive.set('#a8650c');if(this.fell)this.fell.visible=false}
+    // Der Kern: liegt unter der Schale und leuchtet durch jede Lücke
+    this.ku={kern:{value:C({hasel:'#f0cf92',walnuss:'#d8a45c',para:'#f3e2bd',kokos:'#fbf6ea',mutter:'#8a4210',muskat:'#c98a50',mandel:'#f2d9b0',mond:'#ffd890',erdnuss:'#e8b870',pistazie:'#a8c23c'}[a])},riss:this.u.riss};const km=this.km=new THREE.MeshPhysicalMaterial({roughness:.38,clearcoat:.55,clearcoatRoughness:.3});km.onBeforeCompile=s=>{Object.assign(s.uniforms,this.ku,rU,{zeit:uhr});s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vP;uniform vec3 kern;uniform float riss,zeit;float kn;'+RAUSCH).replace('#include <color_fragment>','#include <color_fragment>\nkn=n3(vP*vec3(9.,2.6,9.))*.6+n3(vP*vec3(24.,7.,24.))*.4;diffuseColor.rgb=kern*(.34+.64*kn);').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nfloat fk=pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),2.);totalEmissiveRadiance+=kern*vec3(1.,.62,.25)*(.05+.20*riss*riss+fk*.42)*(.75+.35*sin(zeit*5.+vP.y*4.))*(.5+kn);')};km.customProgramCacheKey=()=>'kern';
+    const ke=this.ke=new THREE.Mesh(geo,km);ke.scale.setScalar(.935);ke.visible=false;ke.castShadow=true;i.add(ke);
     i.scale.setScalar(R);const D=(ge,ma,x,y,z)=>{const o=new THREE.Mesh(ge,ma);o.position.set(x,y,z);o.castShadow=true;i.add(o);return o};
     if(a==='mutter')i.rotation.z=.0;
     // Das Zeug an der Nuss
@@ -48,12 +51,14 @@ export class Nuss{
     if(a==='para'&&boss)for(const y of[-.86,.80]){const t=D(new THREE.TorusGeometry(.84,.05,10,56),stoff.stahl,0,y,0);t.rotation.x=1.57}
     if(a==='muskat')for(let k=0;k<(boss?9:4);k++){const b=k*.62-2.35,y=.10+.55*h(k,3,1),q=Math.sqrt(1-y*y);const t=D(new THREE.CylinderGeometry(.045,.06,.55,14),stoff.dunkel,Math.cos(b)*q*1.15,y*1.1,Math.sin(b)*q*1.15);t.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(Math.cos(b)*q,y+.2,Math.sin(b)*q).normalize());D(new THREE.SphereGeometry(.13,14,10),stoff.stahl,Math.cos(b)*q,y,Math.sin(b)*q)}
     if(a==='mond'&&boss){D(new THREE.CylinderGeometry(.006,.006,.3,6),stoff.stahl,-.35,1.1,.3);D(new THREE.BoxGeometry(.18,.1,.004),new THREE.MeshStandardMaterial({color:0x8a1a10,side:2}),-.25,1.2,.3)}
-    const hf=C(A.s).multiplyScalar(gold?1:.72);if(gold)hf.set('#e0a030');this.ge=new Gesicht(a,R,!!boss,d=>ARTEN[a].r(d),hf,this.fell?[n,this.fell]:[n]);i.add(this.ge.g);if(a==='mutter')i.rotation.y=-.42;
-    this.y=0;this.stoss=0;this.bruell=0}
+    const hf=C(A.s).multiplyScalar(gold?1:.72);if(gold)hf.set('#e0a030');this.ge=new Gesicht(a,R,!!boss,d=>ARTEN[a].r(d),hf,this.fell?[n,ke,this.fell]:[n,ke]);i.add(this.ge.g);if(a==='mutter')i.rotation.y=-.42;
+    this.y=0;this.stoss=0;this.wo=0;this.wv=0;this.pl=0;this.bruell=0}
   // Panzerphase: Schale wird zu Stahl
   panzer(an){const m=this.m;if(an){this.alt=[m.color.clone(),m.metalness,m.roughness];m.color.set('#8fb4d8').multiplyScalar(1.5);m.metalness=1;m.roughness=.18;m.emissive.set('#22384c');if(this.fell)this.fell.visible=false}else if(this.alt){m.color.copy(this.alt[0]);m.metalness=this.alt[1];m.roughness=this.alt[2];m.emissive.set(0);this.alt=null;if(this.fell)this.fell.visible=true}}
+  // Schale weg, Kern ploppt
+  plopp(){for(const x of this.i.children)x.visible=x===this.ke;this.ke.visible=true;this.pl=1;this.wo=.9;this.wv=14}
   // Abstand der Oberfläche in Schlagrichtung
   rand(d){if(this.art==='mutter')d=d.clone().applyAxisAngle(new THREE.Vector3(0,1,0),.42);return ARTEN[this.art].r(d)*this.R}
-  tick(dt){this.bruell=Math.max(0,this.bruell-dt);this.stoss*=Math.exp(-dt*11);this.u.puls.value*=Math.exp(-dt*7);const t=uhr.value,z=this.u.riss.value;const k=this.stoss;this.i.position.set(k*.10*Math.min(this.R,1.5)+Math.sin(t*61)*.012*z*z,Math.sin(t*53)*.008*z*z,0);this.i.scale.set(this.R*(1-k*.05),this.R*(1+k*.025),this.R*(1+k*.025));const b=this.blick||(this.blick=new THREE.Vector3(0,1.6,0));this.i.updateMatrixWorld();this.ge.tick(dt,this.i.worldToLocal(b.clone()),k,z,this.bruell)}
-  frei(){this.ge.frei();if(this.fell)fellWeg(this.fell);this.m.dispose();this.g.removeFromParent()}
+  tick(dt){this.bruell=Math.max(0,this.bruell-dt);this.stoss*=Math.exp(-dt*11);this.u.puls.value*=Math.exp(-dt*7);const t=uhr.value,z=this.u.riss.value;const h=Math.min(dt,.033);this.wv+=(-this.wo*520-this.wv*9)*h;this.wo+=this.wv*h;this.ke.visible=this.pl>0||z>.16;const k=this.stoss;this.i.position.set(k*.10*Math.min(this.R,1.5)+Math.sin(t*61)*.012*z*z,Math.sin(t*53)*.008*z*z,0);{const w=Math.max(-1.4,Math.min(1.4,this.wo)),q=this.pl?1.03+.10*w:1;this.i.scale.set(this.R*q*(1-k*.04-w*.060),this.R*q*(1+k*.02+w*.042),this.R*q*(1+k*.02+w*.030));this.i.rotation.z=-w*.035}const b=this.blick||(this.blick=new THREE.Vector3(0,1.6,0));this.i.updateMatrixWorld();this.ge.tick(dt,this.i.worldToLocal(b.clone()),k,z,this.bruell)}
+  frei(){this.km.dispose();this.ge.frei();if(this.fell)fellWeg(this.fell);this.m.dispose();this.g.removeFromParent()}
 }
