@@ -12,7 +12,7 @@ export const UP=[
 export const WUNDER=[
  {id:'nage',n:'Nagezahn',x:'Bissen 8 % größer'},{id:'reiss',n:'Reißzahn',x:'8 % schneller kauen'},{id:'stock',n:'Stockzahn',x:'Bauchexplosion 20 % größer'},{id:'krone',n:'Goldkrone',x:'50 % mehr kcal'},
  {id:'milch',n:'Milchzahn',x:'Jeder Skill startet 4 Stufen höher'},{id:'plombe',n:'Plombe',x:'Alles ist ein Drittel weicher'},{id:'fee',n:'Zahnfee',x:'Geschmackskräfte halten 25 % länger'},{id:'luecke',n:'Zahnlücke',x:'Rülpser kosten ein Viertel weniger Bauch'},{id:'ameise',n:'Ameisenzahn',x:'Ameisen naschen doppelt so viel'}];
-export const HAPPEN=[300,650,1400,1800,2200,2700,600,3700],WZ=8;
+export const HAPPEN=[420,850,1700,1800,2200,2700,600,3700],WZ=8;
 export const leer=()=>({v:1,kcal:0,gesamt:0,lauf:0,etappe:1,etappeMax:1,happen:0,up:{},gold:0,wechsel:0,t:{},bisse:0,m3:0,rez:{},med:{},z:{},ton:true,stimme:true,musik:45,grafik:0,kauen:false,fps:false,empf:1,zuletzt:0});
 export const lade=o=>{const s=leer();if(o&&typeof o==='object'){for(const k in s)if(typeof o[k]===typeof s[k]&&!(typeof s[k]==='number'&&!isFinite(o[k])))s[k]=o[k];for(const k of['up','t','rez','med','z']){if(!s[k]||Array.isArray(s[k]))s[k]={};for(const q in s[k])if(typeof s[k][q]!=='number'||!isFinite(s[k][q]))delete s[k][q]}}s.etappe=Math.max(1,Math.floor(s.etappe));return s};
 export const st=(S,i)=>S.up[i]||0,tr=(S,i)=>S.t[i]||0;
@@ -36,7 +36,7 @@ export const dichte=e=>5*Math.pow(2.5,e-1);
 export const ameisen=S=>st(S,'ameisen')?dichte(S.etappe)*wert(S)*.12*Math.pow(1.065,st(S,'ameisen'))*Math.pow(2,tr(S,'ameise')):0;
 export const hunger=S=>HAPPEN[(S.etappe-1)%WZ]*(1+.5*Math.floor((S.etappe-1)/WZ));
 export const zaehneWert=S=>S.etappe<5?0:Math.floor(Math.pow(S.etappe-3,1.5)+Math.max(0,Math.log10(S.lauf+1)-6)*.5);
-export function wechsel(S,traum){S.gold+=zaehneWert(S);S.wechsel++;S.t[traum]=tr(S,traum)+1;S.kcal=0;S.lauf=0;S.happen=0;S.etappe=1;S.up={};const n=tr(S,'milch')*4;if(n)for(const u of UP)S.up[u.id]=n}
+export function wechsel(S,traum){S.gold+=zaehneWert(S);S.wechsel++;S.t[traum]=tr(S,traum)+1;S.kcal=0;S.lauf=0;S.happen=0;S.etappe=1;S.z.hgd=0;S.up={};const n=tr(S,'milch')*4;if(n)for(const u of UP)S.up[u.id]=n}
 export const offline=(S,t)=>{if(!S.zuletzt)return 0;const s=Math.min(28800,Math.max(0,(t-S.zuletzt)/1000));return s<60?0:ameisen(S)*s};
 const E=['','Tsd','Mio','Mrd','Bio','Brd','Trio','Trd','Quad','Qrd','Quin','Qnd','Sext','Sxd','Sept','Spd','Okt','Okd','Non','Nod','Dez','Ded'];
 export const zahl=x=>{if(!isFinite(x))return'zu viel';if(x<1000)return String(Math.floor(x));const i=Math.floor(Math.log10(x)/3);if(i>=E.length)return x.toExponential(2).replace('.',',').replace('e+',' × 10^');const q=x/Math.pow(1000,i);return(q<10?q.toFixed(2):q<100?q.toFixed(1):q.toFixed(0)).replace('.',',')+' '+E[i]};
@@ -45,6 +45,7 @@ export const ORDEN=[
  ['Erster Milchzahn','Den ersten Bissen genommen',1,S=>S.bisse],['Vorkoster','500 Bissen',500,S=>S.bisse],['Kieferorthopäde','5.000 Bissen',5000,S=>S.bisse],['Heuschreckenplage','1.000 Kubikmeter verputzt',1000,S=>S.m3],['Tagebau','20.000 Kubikmeter verputzt',20000,S=>S.m3],
  ['Holzfäller','10 Sachen umgelegt',10,S=>S.z.um||0],['Abrissunternehmen','150 Sachen umgelegt',150,S=>S.z.um||0],['Bäuerchen','25 Rülpser',25,S=>S.z.ruelps||0],['Blähton','60 Sekunden furzgeflogen',60,S=>S.z.furz||0],['Urknall','Eine Bauchexplosion',1,S=>S.z.knall||0],['Sprengmeister','40 Bauchexplosionen',40,S=>S.z.knall||0],
  ['Blickkontakt','25 Augen verschluckt',25,S=>S.z.auge||0],['Feinschmecker','5 Rezepte entdeckt',5,S=>an(S.rez)],['Sternekoch','Alle 21 Rezepte entdeckt',21,S=>an(S.rez)],['Zuckerschock','10-mal im Zuckerschock',10,S=>S.z.schock||0],['Seepferdchen','200 Schluck aus dem Meer',200,S=>S.z.schluck||0],
- ['Selbsterfahrung','Den eigenen Magen erreicht',8,S=>S.etappeMax],['Wackelzahn','Ein Zahnwechsel',1,S=>S.wechsel],['Haifisch','10 Zahnwechsel',10,S=>S.wechsel],['Blitzblank','5 Welten zu 40 % leer gefressen',5,S=>an(S.med)],['Regelbrecher','10 Verbote gebrochen',10,S=>S.z.verbot||0],['Aktenkundig','100 Verbote gebrochen',100,S=>S.z.verbot||0],['Hausverbot','Einmal rausgeflogen und geblieben',1,S=>S.z.hausv||0],['Stammgast','15-mal Hausverbot',15,S=>S.z.hausv||0]];
+ ['Selbsterfahrung','Den eigenen Magen erreicht',8,S=>S.etappeMax],['Wackelzahn','Ein Zahnwechsel',1,S=>S.wechsel],['Haifisch','10 Zahnwechsel',10,S=>S.wechsel],['Blitzblank','5 Welten zu 40 % leer gefressen',5,S=>an(S.med)],['Regelbrecher','10 Verbote gebrochen',10,S=>S.z.verbot||0],['Aktenkundig','100 Verbote gebrochen',100,S=>S.z.verbot||0],['Hausverbot','Einmal rausgeflogen und geblieben',1,S=>S.z.hausv||0],['Tischmanieren','Ein Hauptgericht verputzt',1,S=>S.z.haupt||0],['Achtgängemenü','Alle acht Hauptgerichte verputzt',8,S=>hgZahl(S)],['Stammgast','15-mal Hausverbot',15,S=>S.z.hausv||0]];
 export const ordenHat=(S,o)=>(o[3](S)||0)>=o[2],ordenZahl=S=>ORDEN.filter(o=>ordenHat(S,o)).length;
-let bo=1;export const bonusNeu=S=>bo=1+ordenZahl(S)*.05+an(S.rez)*.05+an(S.med)*.10;export const bonus=()=>bo;
+export const hgZahl=S=>[0,1,2,3,4,5,6,7].filter(i=>S.z['hg'+i]).length;
+let bo=1;export const bonusNeu=S=>bo=1+ordenZahl(S)*.05+an(S.rez)*.05+an(S.med)*.10+hgZahl(S)*.10;export const bonus=()=>bo;
