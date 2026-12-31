@@ -13,7 +13,7 @@ export const WUNDER=[
  {id:'nage',n:'Nagezahn',x:'Bissen 8 % größer'},{id:'reiss',n:'Reißzahn',x:'8 % schneller kauen'},{id:'stock',n:'Stockzahn',x:'Bauchexplosion 20 % größer'},{id:'krone',n:'Goldkrone',x:'50 % mehr kcal'},
  {id:'milch',n:'Milchzahn',x:'Jeder Skill startet 4 Stufen höher'},{id:'plombe',n:'Plombe',x:'Alles ist ein Drittel weicher'},{id:'fee',n:'Zahnfee',x:'Geschmackskräfte halten 25 % länger'},{id:'luecke',n:'Zahnlücke',x:'Rülpser kosten ein Viertel weniger Bauch'},{id:'ameise',n:'Ameisenzahn',x:'Ameisen naschen doppelt so viel'}];
 export const HAPPEN=[420,850,1700,1800,2200,2700,600,3700],WZ=8;
-export const leer=()=>({v:1,kcal:0,gesamt:0,lauf:0,etappe:1,etappeMax:1,happen:0,up:{},gold:0,wechsel:0,t:{},bisse:0,m3:0,rez:{},med:{},z:{},ton:true,stimme:true,musik:45,grafik:0,kauen:false,fps:false,empf:1,zuletzt:0});
+export const leer=()=>({v:1,kcal:0,gesamt:0,lauf:0,etappe:1,etappeMax:1,happen:0,up:{},gold:0,wechsel:0,t:{},bisse:0,m3:0,rez:{},med:{},z:{},ton:true,stimme:true,musik:45,grafik:0,kauen:false,auto:true,fps:false,empf:1,zuletzt:0});
 export const lade=o=>{const s=leer();if(o&&typeof o==='object'){for(const k in s)if(typeof o[k]===typeof s[k]&&!(typeof s[k]==='number'&&!isFinite(o[k])))s[k]=o[k];for(const k of['up','t','rez','med','z']){if(!s[k]||Array.isArray(s[k]))s[k]={};for(const q in s[k])if(typeof s[k][q]!=='number'||!isFinite(s[k][q]))delete s[k][q]}}s.etappe=Math.max(1,Math.floor(s.etappe));return s};
 export const st=(S,i)=>S.up[i]||0,tr=(S,i)=>S.t[i]||0;
 export const preis=(S,u,n=1)=>{const q=Math.max(0,st(S,u.id)-tr(S,'milch')*4);return Math.ceil(u.p*Math.pow(u.g,q)*(Math.pow(u.g,n)-1)/(u.g-1))};
