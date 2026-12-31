@@ -1,9 +1,9 @@
 // BRUTRAX – alle Werte, Namen und Texte
 export const FAHR = {
-  kiebitz: { name: 'Kiebitz', art: 'leicht', flink: 1.22, hp: 126, tempo: 19, acc: 30, wend: 2.7, m: 1, g: .88, kraft: 'Rückenwind', kraftText: 'Schub nach vorn, auch in der Luft', cd: 6, text: 'Schnell, lädt 22 % flotter nach, hält nichts aus.' },
+  kiebitz: { name: 'Kiebitz', art: 'leicht', flink: 1.22, hp: 135, tempo: 19, acc: 30, wend: 2.7, m: 1, g: .88, kraft: 'Rückenwind', kraftText: 'Schub nach vorn, auch in der Luft', cd: 6, text: 'Schnell, lädt 22 % flotter nach, hält nichts aus.' },
   dachs: { name: 'Dachs', art: 'mittel', hp: 121, tempo: 15, acc: 24, wend: 2.2, m: 1.6, g: 1, kraft: 'Einigeln', kraftText: 'Drei Sekunden Schild, das Geschosse zurückwirft', cd: 11, text: 'Kann alles. Beschwert sich dabei.' },
-  walross: { name: 'Walross', art: 'schwer', hp: 200, tempo: 11.5, acc: 18, wend: 1.7, m: 2.6, g: 1.16, kraft: 'Arschbombe', kraftText: 'Hochspringen, plattmachen', cd: 9, text: 'Bremsweg: ja.' },
-  flunder: { name: 'Flunder', art: 'Luftkissen', schwebt: 1, hp: 130, tempo: 17.5, acc: 21, wend: 2.5, m: 1.1, g: .96, kraft: 'Nebelbank', kraftText: 'Viereinhalb Sekunden unsichtbar für alles, was weiter weg ist', cd: 12, text: 'Schwebt, auch über Wasser. Kurven sind Verhandlungssache.' },
+  walross: { name: 'Walross', art: 'schwer', hp: 193, tempo: 11.5, acc: 18, wend: 1.7, m: 2.6, g: 1.16, kraft: 'Arschbombe', kraftText: 'Hochspringen, plattmachen', cd: 9, text: 'Bremsweg: ja.' },
+  flunder: { name: 'Flunder', art: 'Luftkissen', schwebt: 1, hp: 134, tempo: 17.5, acc: 21, wend: 2.5, m: 1.1, g: .96, kraft: 'Nebelbank', kraftText: 'Viereinhalb Sekunden unsichtbar für alles, was weiter weg ist', cd: 12, text: 'Schwebt, auch über Wasser. Kurven sind Verhandlungssache.' },
 };
 export const WAFFE = {
   donner: { name: 'Donnerbüchse', text: 'Dicke Granate mit Explosion', dmg: 31, rad: 5, v: 74, g: 16, lade: 1.45, stoss: 7, weit: 48, reich: 'mittel' },
@@ -13,6 +13,21 @@ export const WAFFE = {
   blitz: { name: 'Blitzmarker', text: 'Klebt fest, eine Sekunde später schlägt der Blitz ein', dmg: 52, rad: 6, v: 82, g: 9, lade: 2.3, stoss: 3, weit: 50, reich: 'weit' },
   kugel: { name: 'Kugelblitz', text: 'Langsame Blitzkugel, die alles in der Nähe zappt und am Ende platzt', dmg: 14.5, platz: 28, rad: 5, v: 30, g: 0, lade: 2.2, stoss: 2.5, weit: 24, dps: 26, reich: 'mittel' },
 };
+// Anbauteile. w: Gewicht, hp: hält aus, sch: Anteil vom Treffer, den das Teil schluckt, einmal: frisst einen Treffer, r: Reichweite, max: so viele wirken
+export const TRAG = { r: 10, t: 6 }, STUECK = 12;
+export const TEIL = {
+  blech: { name: 'Stahlplatte', text: 'Schluckt 60 % vom Treffer, bis sie abfällt', art: 'schutz', w: 2, hp: 36, sch: .6, r: .55 },
+  kachel: { name: 'Knallkachel', text: 'Explodiert nach außen und frisst einen dicken Treffer', art: 'schutz', w: 2, hp: 1, einmal: 26, r: .42 },
+  sack: { name: 'Sandsäcke', text: 'Billig, staubig, hilft trotzdem', art: 'schutz', w: 1, hp: 22, sch: .4, r: .5 },
+  schuerze: { name: 'Ketten\u00adschürze', text: 'Schützt die Kette dahinter', art: 'schutz', w: 2, hp: 48, sch: .3, kette: 1, r: .95 },
+  ersatz: { name: 'Ersatzkette', text: 'Gerissene Kette ist 30 % schneller geflickt', art: 'kraft', w: 1, hp: 20, sch: .3, r: .5, max: 2 },
+  flick: { name: 'Flickkiste', text: 'Repariert langsam, wenn dich fünf Sekunden keiner trifft', art: 'kraft', w: 2, hp: 14, r: .4, max: 2 },
+  stachel: { name: 'Rammdorn', text: 'Rammen tut 35 % mehr weh', art: 'kraft', w: 2, hp: 30, r: .4, max: 3 },
+  duese: { name: 'Nachbrenner', text: '3,5 % mehr Tempo, Flammen inklusive', art: 'kraft', w: 3, hp: 14, r: .4, max: 2 },
+  ableiter: { name: 'Blitzableiter', text: 'Blitze tun 15 % weniger weh', art: 'kraft', w: 1, hp: 10, r: .35, max: 2 },
+  horn: { name: 'Hörner', p: 0 }, schaedel: { name: 'Blechschädel', p: 150 }, blau: { name: 'Blaulicht', p: 0 }, megafon: { name: 'Megafon', p: 60 }, rohr: { name: 'Qualmrohr', p: 0 }, reifen: { name: 'Ersatzreifen', p: 0 }, grill: { name: 'Kugelgrill', p: 120 }, toaster: { name: 'Toaster', p: 80 }, stuhl: { name: 'Gartenstuhl', p: 80 }, glocke: { name: 'Kuhglocke', p: 60 }, schuessel: { name: 'Sat-Schüssel', p: 90 }, wanne: { name: 'Badewanne', p: 260 }, propeller: { name: 'Propeller', p: 140 }, saege: { name: 'Kettensäge', p: 220 }, box: { name: 'Boombox', p: 180 }, pfanne: { name: 'Bratpfanne', p: 60 }, fahne: { name: 'Fahne', p: 0 },
+};
+for (const k in TEIL) { const t = TEIL[k]; t.art ||= 'spass'; t.w ||= 0; t.hp ||= 9; t.r ||= .35; t.text ||= 'Bringt nichts. Sieht gut aus.'; }
 // se: Seltenheit 0 bis 3, mu: Muster im Lack (0 glatt, 1 Streifen, 2 Flecken, 3 Hagelkörner, 4 Blitzadern, 5 Polarlicht, 6 Glut, 7 Eis, 8 Gold)
 export const LACK = [
   ['Ölzeug', 0xf2b90f, 0x23282b], ['Seenot', 0xd9401f, 0xe9e4d6], ['Tiefdruck', 0x2f6f86, 0xe0dccb], ['Moosfrosch', 0x5d7a35, 0xe6c34a], ['Möwe', 0xdcdcd2, 0xc7391e], ['Pflaume', 0x6d3558, 0xf0b44a], ['Rostlaube', 0x8c4a26, 0x3c5a5e], ['Nachtschicht', 0x25292d, 0xff7a1f],
@@ -32,6 +47,7 @@ export const TOD = {
   donner: ['{a} hat {b} zum Donnerwetter geschickt', '{b} wurde von {a} verteilt'],
   hagel: ['{a} hat {b} schockgefrostet', '{b} hatte keine Hagelversicherung ({a})'],
   haken: ['{a} hat {b} an Land gezogen', '{b} hing an {a}'],
+  ramme: ['{a} hat {b} auf die Hörner genommen', '{b} wurde von {a} zusammengefaltet'],
   boe: ['{a} hat {b} einfach weggepustet', '{b} ist vom Winde verweht ({a})'],
   blitz: ['{a} hat {b} geerdet', '{b} war der höchste Punkt ({a})'],
   kugel: ['{a} hat {b} aufgeladen, bis nichts mehr ging', '{b} hat in die Kugel gefasst ({a})'],

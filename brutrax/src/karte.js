@@ -97,6 +97,11 @@ export class Karte {
     for (let k = 0; k < 900 && this.frei.length < 60; k++) { const x = (w() - .5) * 170, z = (w() - .5) * 170; if (this.offen(x, z) && this.hoch(x, z) > this.wasser0 + .6 && this.steil(x, z) < .3) this.frei.push([x, z]); }
   }
   hoch(x, z) { const H = this.H, a = kl((x + G / 2) / Z, 0, N - 1.001), b = kl((z + G / 2) / Z, 0, N - 1.001), i = a | 0, j = b | 0, f = a - i, g = b - j, k = j * N + i; return f + g < 1 ? H[k] + (H[k + 1] - H[k]) * f + (H[k + N] - H[k]) * g : H[k + N + 1] + (H[k + N] - H[k + N + 1]) * (1 - f) + (H[k + 1] - H[k + N + 1]) * (1 - g); }
+  // Loch in den Boden sprengen: Mulde mit Wall, höchstens 1,7 Meter tief. Nicht unter Gebäuden
+  krater(x, z, r, t) {
+    if (Math.max(Math.abs(x), Math.abs(z)) > R + 6 || this.huepf.some(h => Math.hypot(h.x - x, h.z - z) < h.r + r * 1.6) || this.dinge.some(o => !o.weg && Math.hypot(o.x - x, o.z - z) < r * 1.5 + Math.max(o.hx, o.hz))) return 0; const H = this.H, H0 = this.H0 ||= H.slice(), q = r * 1.65, i0 = Math.ceil((x - q + G / 2) / Z), i1 = Math.floor((x + q + G / 2) / Z), j0 = Math.ceil((z - q + G / 2) / Z), j1 = Math.floor((z + q + G / 2) / Z);
+    for (let j = Math.max(0, j0); j <= Math.min(N - 1, j1); j++) for (let i = Math.max(0, i0); i <= Math.min(N - 1, i1); i++) { const k = j * N + i, n = ha(i, j) - .5, d = Math.hypot(i * Z - G / 2 - x, j * Z - G / 2 - z) / r * (1 + n * .16); if (d > 1.65) continue; const h = d < 1 ? -t * (1 - d * d) * (1 + n * .5) + t * .3 * sm(.7, 1, d) : t * .3 * sm(1.65, 1, d); H[k] = kl(H[k] + h, H0[k] - 1.7, H0[k] + .65); } return 1;
+  }
   steil(x, z) { return Math.hypot(this.hoch(x + 1, z) - this.hoch(x - 1, z), this.hoch(x, z + 1) - this.hoch(x, z - 1)) / 2; }
   normale(x, z, n) { const e = .6; n.set(this.hoch(x - e, z) - this.hoch(x + e, z), 2 * e, this.hoch(x, z - e) - this.hoch(x, z + e)); return n.normalize(); }
   // Boden samt begehbarer Dächer
