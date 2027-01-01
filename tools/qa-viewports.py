@@ -45,6 +45,7 @@ PAGES = [
     "/nussknall/",
     "/mampfred/",
     "/brutrax/",
+    "/pottentat/",
     "/monster-imbiss/",
 ]
 WIDTHS = [(1920, 1080), (1366, 768), (375, 812), (320, 700)]
