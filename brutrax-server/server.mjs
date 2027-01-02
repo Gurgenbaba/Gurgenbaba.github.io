@@ -1,19 +1,10 @@
-// BRUTRAX-Server: liefert das Spiel aus und rechnet die Online-Runden. Start: node server.mjs [Port]
-import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { WebSocketServer } from 'ws';
+// BRUTRAX-Server: rechnet die Online-Runden. Verbindung über WebRTC auf einem einzigen UDP-Port. Start: node server.mjs [Port]
+import crypto from 'node:crypto'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import nd from 'node-datachannel';
 const HIER = path.dirname(fileURLToPath(import.meta.url)), WEB = [path.join(HIER, '..', 'brutrax'), path.join(HIER, '..')].find(d => fs.existsSync(path.join(d, 'index.html'))), PORT = +process.argv[2] || 4313;
 const Q = f => import(new URL('file:///' + path.join(WEB, 'src', f).replace(/\\/g, '/').replace(/^\//, '')));
-const [{ Kern, DT }, { Packer }, R, { KARTEN }, X, A, { autoBau }, { KOLOSSTEILE }] = await Promise.all(['kern.js', 'netz.js', 'regeln.js', 'karte.js', 'fortschritt.js', 'ausbau.js', 'schrauber.js', 'koloss.js'].map(Q));
+const [{ Kern, DT }, { Packer, NETZ }, R, { KARTEN }, X, A, { autoBau }, { KOLOSSTEILE }] = await Promise.all(['kern.js', 'netz.js', 'regeln.js', 'karte.js', 'fortschritt.js', 'ausbau.js', 'schrauber.js', 'koloss.js'].map(Q));
 const { FAHR, WAFFE, TEIL, TRAG, STUECK, LACK, DECK, SPUR, KNALL, NAMEN } = R, F = Object.keys(FAHR), W = Object.keys(WAFFE), MODI = { team: 10, ffa: 8, auge: 14, jagd: 10 }, log = (...a) => console.log(new Date().toLocaleTimeString('de'), ...a);
-// ---------- Dateien ausliefern: nur aus dem Spielordner ----------
-const ART = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.txt': 'text/plain; charset=utf-8' };
-const srv = http.createServer((q, a) => {
-  const kopf = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY' }; if (q.method !== 'GET' && q.method !== 'HEAD') { a.writeHead(405, kopf); return a.end(); }
-  let p; try { p = decodeURIComponent(new URL(q.url, 'http://x').pathname); } catch { a.writeHead(400, kopf); return a.end(); } if (p === '/stand') { a.writeHead(200, { ...kopf, 'Content-Type': 'application/json' }); return a.end(JSON.stringify({ spieler: LEUTE.size, raeume: RAUM.size })); }
-  if (p.startsWith('/daddelbude/')) { a.writeHead(302, { ...kopf, Location: 'https://gurgenbaba.github.io' + encodeURI(p) }); return a.end(); }
-  if (p.endsWith('/')) p += 'index.html'; const f = path.normalize(path.join(WEB, p)), t = ART[path.extname(f)]; if (!t || !f.startsWith(WEB + path.sep) || /node_modules|[\\/]\.|[\\/]server[\\/]/.test(f.slice(WEB.length))) { a.writeHead(404, kopf); return a.end('Gibt es nicht'); }
-  fs.stat(f, (e, s) => { if (e || !s.isFile()) { a.writeHead(404, kopf); return a.end('Gibt es nicht'); } const m = `"${s.size}-${s.mtimeMs | 0}"`; if (q.headers['if-none-match'] === m) { a.writeHead(304, kopf); return a.end(); } a.writeHead(200, { ...kopf, 'Content-Type': t, 'Content-Length': s.size, ETag: m, 'Cache-Control': 'no-cache' }); q.method === 'HEAD' ? a.end() : fs.createReadStream(f).on('error', () => a.destroy()).pipe(a); });
-});
 // ---------- Was Mitspieler schicken, wird auf erlaubte Werte gestutzt ----------
 const zahl = (x, a, b, s = 0) => Number.isFinite(+x) ? Math.max(a, Math.min(b, +x)) : s, ganz = (x, a, b) => Math.round(zahl(x, a, b)), name = x => String(x ?? '').replace(/[^\p{L}\p{N} _.\-]/gu, '').trim().slice(0, 14) || 'Soldat';
 function teile(L) { const r = [], w = { r: 0, t: 0 }, n = { r: 0, t: 0 }; for (const t of Array.isArray(L) ? L.slice(0, STUECK * 2) : []) { if (!t || !Object.hasOwn(TEIL, t.i) || t.i[0] === 'k' && TEIL[t.i].art === 'koloss' || !['r', 't', 'o'].includes(t.an) || !Array.isArray(t.p) || !Array.isArray(t.q)) continue; const k = t.an === 'r' ? 'r' : 't', g = TEIL[t.i].w; if (w[k] + g > TRAG[k] || n[k] >= STUECK) continue; w[k] += g; n[k]++; const q = [0, 1, 2, 3].map(i => zahl(t.q[i], -1, 1)); if (Math.hypot(...q) < .5) continue; r.push({ i: t.i, an: t.an, p: [0, 1, 2].map(i => zahl(t.p[i], -4, 4)), q, s: zahl(t.s, .4, 1.5, 1) }); } return r; }
@@ -49,20 +40,33 @@ class Raum {
   schluss() { clearInterval(this.uhr); this.K = null; for (const l of this.leute) l.i = -1; this.stand(); alleListen(); }
 }
 // ---------- Verbindungen ----------
-const wss = new WebSocketServer({ server: srv, path: '/ws', maxPayload: 24576, perMessageDeflate: false }), code = () => { let c; do c = Array.from({ length: 4 }, () => pick('ABCDEFGHKLMNPRSTUVWXYZ')).join(''); while (RAUM.has(c)); return c; };
-wss.on('connection', (ws, q) => {
-  // Nur das eigene Spiel darf sich verbinden, keine fremden Seiten
-  try { if (q.headers.origin && new URL(q.headers.origin).host !== q.headers.host) return ws.close(); } catch { return ws.close(); } if (LEUTE.size >= 40) { ws.close(); return; }
-  const l = { ws, name: 'Soldat', wagen: wagen({}), raum: null, i: -1, seq: 0, m: 0, z: 0, zt: 0, lebt: 1 }; LEUTE.add(l); ws.on('pong', () => l.lebt = 1); ws.on('error', () => { }); ws.on('close', () => { LEUTE.delete(l); l.raum?.raus(l); });
-  ws.on('message', d => { const t = Date.now(); if (t - l.zt > 1000) { l.zt = t; l.z = 0; } if (++l.z > 150) return ws.close(); let o; try { o = JSON.parse(d); } catch { return; } if (!o || typeof o !== 'object') return; const r = l.raum, chef = r && r.leute[0] === l;
+const code = () => { let c; do c = Array.from({ length: 4 }, () => pick('ABCDEFGHKLMNPRSTUVWXYZ')).join(''); while (RAUM.has(c)); return c; };
+function gast(ws) {
+  const l = { ws, name: 'Soldat', wagen: wagen({}), raum: null, i: -1, seq: 0, m: 0, z: 0, zt: 0, zuletzt: Date.now(), ok: 0 };
+  ws.zu = () => { if (LEUTE.delete(l)) { l.raum?.raus(l); log(l.name, 'ist weg,', LEUTE.size, 'online'); } };
+  ws.hoer = d => { const t = l.zuletzt = Date.now(); if (typeof d !== 'string' || d.length > 24576) return ws.terminate(); if (t - l.zt > 1000) { l.zt = t; l.z = 0; } if (++l.z > 150) return ws.terminate(); let o; try { o = JSON.parse(d); } catch { return; } if (!o || typeof o !== 'object') return; const r = l.raum, chef = r && r.leute[0] === l; if (!l.ok && o.a !== 'hallo') return;
     try { switch (o.a) {
       case 'e': if (!Array.isArray(o.z)) return; { const alt = l.ein?.f & 6 || 0; l.ein = { g: zahl(o.g, -1, 1), l: zahl(o.l, -1, 1), z: [0, 1, 2].map(i => zahl(o.z[i], -400, 400)), f: (o.f & 7) | (l.m < 12 ? alt : 0) }; l.seq = ganz(o.s, 0, 1e9); l.m = 0; } break;
-      case 'hallo': l.name = name(o.name); l.wagen = wagen(o.wagen); r ? r.stand() : schick(l, liste()); break; case 'ping': schick(l, { a: 'pong', t: zahl(o.t, 0, 1e15) }); break;
+      case 'hallo': if (o.v !== NETZ) return schick(l, { a: 'nein', t: 'Spiel und Server haben verschiedene Fassungen. Lade die Seite neu. Hilft das nicht, muss der Server neu gestartet werden.' }); l.name = name(o.name); l.wagen = wagen(o.wagen); if (!l.ok) { l.ok = 1; log(l.name, 'ist da,', LEUTE.size, 'online'); } r ? r.stand() : schick(l, liste()); break; case 'ping': schick(l, { a: 'pong', t: zahl(o.t, 0, 1e15) }); break;
       case 'neu': if (r || RAUM.size >= 4) return schick(l, { a: 'nein', t: 'Gerade sind alle Räume belegt.' }); { const n = new Raum(code()); RAUM.set(n.code, n); n.rein(l); } break;
       case 'rein': if (r) return; { const n = RAUM.get(String(o.c).toUpperCase().slice(0, 4)); n ? n.rein(l) : schick(l, { a: 'nein', t: 'Diesen Raum gibt es nicht.' }); } break; case 'raus': if (r) { r.raus(l); schick(l, liste()); } break;
-      case 'wahl': if (!chef || r.K) return; if (Object.hasOwn(KARTEN, o.karte)) r.w.karte = o.karte; if (Object.hasOwn(MODI, o.modus)) r.w.modus = o.modus; if ([0, 1, 2].includes(o.schwer)) r.w.schwer = o.schwer; if (['gemischt', 'zusammen'].includes(o.seiten)) r.w.seiten = o.seiten; if (typeof o.offen === 'boolean') r.offen = o.offen; r.stand(); alleListen(); break; case 'start': if (chef) r.los(); break;
-    } } catch (e) { log('Nachricht verworfen', e.message); } });
-  schick(l, liste());
-});
-setInterval(() => { for (const l of LEUTE) { if (!l.lebt) { l.ws.terminate(); continue; } l.lebt = 0; l.ws.ping(); } }, 15000);
-srv.listen(PORT, '127.0.0.1', () => log(`BRUTRAX-Server läuft auf http://localhost:${PORT}  (Fenster offen lassen, schließen beendet ihn)`));
+      case 'wahl': if (!chef) return; if (typeof o.offen === 'boolean') r.offen = o.offen; if (!r.K) { if (Object.hasOwn(KARTEN, o.karte)) r.w.karte = o.karte; if (Object.hasOwn(MODI, o.modus)) r.w.modus = o.modus; if ([0, 1, 2].includes(o.schwer)) r.w.schwer = o.schwer; if (['gemischt', 'zusammen'].includes(o.seiten)) r.w.seiten = o.seiten; } r.stand(); alleListen(); break; case 'start': if (chef) r.los(); break;
+    } } catch (e) { log('Nachricht verworfen', e.message); } };
+  LEUTE.add(l); return l;
+}
+// Wer sich nicht mehr meldet, fliegt raus
+setInterval(() => { for (const l of LEUTE) if (Date.now() - l.zuletzt > 15000) l.ws.terminate(); }, 3000);
+// Ausweis des Servers: Ohne ihn könnte sich jemand dazwischenhängen. Der Schlüssel bleibt auf diesem Rechner
+const ZERT = [process.env.BRUTRAX_ZERT, path.join(HIER, '..', '..', 'zert'), path.join(HIER, 'zert')].find(d => d && fs.existsSync(path.join(d, 'c.pem'))); if (!ZERT) { console.error('Ordner zert mit c.pem und k.pem fehlt, siehe LIESMICH.md'); process.exit(1); }
+const FP = new crypto.X509Certificate(fs.readFileSync(path.join(ZERT, 'c.pem'))).fingerprint256, da = new Map(); nd.initLogger('Error', (s, m) => log('Leitung', m));
+function verbinde({ ufrag: u, host, port }) {
+  if (da.has(u) || !/^brx[0-9a-f]{32}$/.test(u) || LEUTE.size >= 40 || da.size >= 60) return;
+  const pc = new nd.PeerConnection(u, { iceServers: [], disableFingerprintVerification: true, enableIceUdpMux: true, bindAddress: '127.0.0.1', portRangeBegin: PORT, portRangeEnd: PORT, certificatePemFile: path.join(ZERT, 'c.pem'), keyPemFile: path.join(ZERT, 'k.pem'), disableAutoNegotiation: true, maxMessageSize: 262144 }); let c, l, tot = 0;
+  const ende = () => { if (tot++) return; ws.readyState = 3; ws.zu?.(); setTimeout(() => { da.delete(u); try { c?.close(); pc.close(); } catch { } }, 50); }, ws = { readyState: 0, send(s) { try { if (c.isOpen()) c.sendMessage(s); } catch { ende(); } }, get bufferedAmount() { try { return c.bufferedAmount(); } catch { return 0; } }, terminate: ende, close: ende }; da.set(u, pc); setTimeout(() => { if (!ws.readyState) ende(); }, 12000);
+  pc.onStateChange(s => { if (['failed', 'closed', 'disconnected'].includes(s)) ende(); });
+  pc.setRemoteDescription(['v=0', `o=- 0 0 IN IP4 ${host}`, 's=-', `c=IN IP4 ${host}`, 't=0 0', 'a=ice-options:ice2,trickle', `m=application ${port} UDP/DTLS/SCTP webrtc-datachannel`, 'a=mid:0', 'a=setup:active', `a=ice-ufrag:${u}`, `a=ice-pwd:${u}`, `a=fingerprint:sha-256 ${Array(32).fill('00').join(':')}`, 'a=sctp-port:5000', 'a=max-message-size:262144', `a=candidate:1 1 UDP 1 ${host} ${port} typ host`, 'a=end-of-candidates', ''].join('\r\n'), 'offer'); pc.setLocalDescription('answer', { iceUfrag: u, icePwd: u });
+  c = pc.createDataChannel('', { negotiated: true, id: 0 }); c.onOpen(() => { ws.readyState = 1; l = gast(ws); }); c.onMessage(m => ws.hoer?.(m)); c.onClosed(ende);
+}
+const ohr = new nd.IceUdpMuxListener(PORT, '127.0.0.1'); ohr.onUnhandledStunRequest(r => { try { verbinde(r); } catch (e) { log('Verbindung verworfen', e.message); } });
+log(`BRUTRAX-Server läuft auf UDP-Port ${PORT}. Fenster offen lassen, schließen beendet ihn.`); log('Ausweis', FP);
+for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { try { ohr.stop(); nd.cleanup(); } catch { } process.exit(); }); process.on('uncaughtException', e => log('Fehler', e));

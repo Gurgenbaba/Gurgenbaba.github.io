@@ -17,25 +17,25 @@
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(schrift/barlow-condensed-latin-700-normal.woff2) format("woff2")}
 </style>
 <script type="importmap">{"imports":{"three":"./three/three.module.min.js","three/addons/":"./three/addons/",
-"./src/auftritt.js":"./src/auftritt.js?v=8",
-"./src/ausbau.js":"./src/ausbau.js?v=8",
-"./src/bots.js":"./src/bots.js?v=8",
-"./src/buch.js":"./src/buch.js?v=8",
-"./src/fortschritt.js":"./src/fortschritt.js?v=8",
-"./src/grafik.js":"./src/grafik.js?v=8",
-"./src/halle.js":"./src/halle.js?v=8",
-"./src/karte.js":"./src/karte.js?v=8",
-"./src/kern.js":"./src/kern.js?v=8",
-"./src/klang.js":"./src/klang.js?v=8",
-"./src/koloss.js":"./src/koloss.js?v=8",
-"./src/modelle.js":"./src/modelle.js?v=8",
-"./src/netz.js":"./src/netz.js?v=8",
-"./src/online.js":"./src/online.js?v=8",
-"./src/regeln.js":"./src/regeln.js?v=8",
-"./src/schrauber.js":"./src/schrauber.js?v=8",
-"./src/stimme.js":"./src/stimme.js?v=8",
-"./src/teile.js":"./src/teile.js?v=8",
-"./src/ton.js":"./src/ton.js?v=8"}}</script>
+"./src/auftritt.js":"./src/auftritt.js?v=9",
+"./src/ausbau.js":"./src/ausbau.js?v=9",
+"./src/bots.js":"./src/bots.js?v=9",
+"./src/buch.js":"./src/buch.js?v=9",
+"./src/fortschritt.js":"./src/fortschritt.js?v=9",
+"./src/grafik.js":"./src/grafik.js?v=9",
+"./src/halle.js":"./src/halle.js?v=9",
+"./src/karte.js":"./src/karte.js?v=9",
+"./src/kern.js":"./src/kern.js?v=9",
+"./src/klang.js":"./src/klang.js?v=9",
+"./src/koloss.js":"./src/koloss.js?v=9",
+"./src/modelle.js":"./src/modelle.js?v=9",
+"./src/netz.js":"./src/netz.js?v=9",
+"./src/online.js":"./src/online.js?v=9",
+"./src/regeln.js":"./src/regeln.js?v=9",
+"./src/schrauber.js":"./src/schrauber.js?v=9",
+"./src/stimme.js":"./src/stimme.js?v=9",
+"./src/teile.js":"./src/teile.js?v=9",
+"./src/ton.js":"./src/ton.js?v=9"}}</script>
 <style>
 :root{color-scheme:dark;--gelb:#e0a52a;--tinte:#15160f;--see:#1a1c1b;--weiss:#e9e6dc;--rot:#d8341a;--t:"Big Shoulders Display",Impact,sans-serif;--s:"Barlow Condensed","Arial Narrow",sans-serif}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;overflow:hidden;background:var(--see);color:var(--weiss);font:16px/1.4 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -143,6 +143,6 @@ table{border-collapse:collapse;font:600 18px var(--s);width:100%}th,td{padding:2
 <div id="wdh" hidden><b>Letzter Abschuss</b><span><strong id="wN_"></strong> gegen <strong id="wO"></strong></span></div>
 <div id="pause" class="deckel" hidden><div class="karte"><h2>Feuerpause</h2><label>Geräusche<input id="oT" type="range" min="0" max="1" step=".05"></label><label>Musik<input id="oM" type="range" min="0" max="1" step=".05"></label><label>Maus-Tempo<input id="oS" type="range" min=".3" max="2.5" step=".1"></label><label>Grafik (links: automatisch)<input id="oG" type="range" min="-1" max="3" step="1"></label><label>Bildrate anzeigen<input id="oF" type="checkbox"></label><label>Weniger Wackeln und Blitzen<input id="oR" type="checkbox"></label><button class="gross" id="weiter" type="button">Weiter</button><button class="neben" id="raus" type="button">Einsatz abbrechen</button></div></div>
 <div id="ende" class="deckel" hidden><div class="karte"><h2 id="eT"></h2><p id="eS"></p><div id="eP"></div><div id="eB"></div><div id="eW"></div><div id="eL"></div><button class="gross" id="nochmal" type="button">Nächster Einsatz</button><button class="neben" id="zurueck" type="button">In die Werkstatt</button></div></div>
-<script type="module" src="./src/spiel.js?v=8"></script>
+<script type="module" src="./src/spiel.js?v=9"></script>
 <script src="../daddelbude/album.js" defer></script>
 </body></html>

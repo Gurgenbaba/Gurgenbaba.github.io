@@ -4,6 +4,8 @@ import { Kern, Panzer, DT } from './kern.js';
 import { geschuetze } from './koloss.js';
 const r2 = x => Math.round(x * 100), r3 = x => Math.round(x * 1000), r4 = x => Math.round(x * 10000), kl = (x, a, b) => x < a ? a : x > b ? b : x, wi = a => Math.atan2(Math.sin(a), Math.cos(a)), a1 = new V(), a2 = new V(), q1 = new Q(), q2 = new Q(), OB = new V(0, 1, 0);
 const FL = ['schild', 'schutz', 'wumms', 'turbo', 'nebel', 'schirm', 'emp', 'brand'], DU = ['lade', 'hitze', 'heiss', 'cd', 'wumms', 'turbo', 'nebel', 'macht', 'schild', 'schutz', 'auf', 'emp', 'tot', 'platte'];
+// Nur gleiche Fassungen dürfen zusammen spielen. Bei Änderungen an Werten oder Paketen hochzählen
+export const NETZ = 1;
 // ---------- Server: einpacken ----------
 function wert(K, v, e) {
   if (v == null || typeof v === 'string' || typeof v === 'boolean') return v; if (typeof v === 'number') return Math.round(v * 1000) / 1000; if (v.isVector3) return { V: [r2(v.x), r2(v.y), r2(v.z)] }; if (v instanceof Panzer) return { P: v.id };
