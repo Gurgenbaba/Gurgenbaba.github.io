@@ -28,15 +28,15 @@ export function denke(K, p, dt) {
   // Fahren
   const E = p.ein; let q = p.wegL && p.wegL[0]; while (q && Math.hypot(q[0] - p.p.x, q[1] - p.p.z) < 5.5) { p.wegL.shift(); q = p.wegL[0]; }
   f.set(0, 0, 1).applyQuaternion(p.q); const y = Math.atan2(f.x, f.z);
-  if (q) { const e = p.wegL[1] || q, a = wi(Math.atan2((q[0] + e[0]) / 2 - p.p.x, (q[1] + e[1]) / 2 - p.p.z) - y), rw = b.sieht && Math.abs(a) > 2.3 && p.wegL.length < 5; if (rw) { E.gas = -1; const u = wi(a + Math.PI); E.lenk = Math.max(-1, Math.min(1, -u * 2)); } else { E.gas = Math.abs(a) > 1.9 ? 0 : Math.abs(a) > 1.1 ? .6 : 1; E.lenk = Math.max(-1, Math.min(1, -a * 1.8)); } }
+  if (q) { const e = p.wegL[1] || q, a = wi(Math.atan2((q[0] + e[0]) / 2 - p.p.x, (q[1] + e[1]) / 2 - p.p.z) - y), rw = b.sieht && Math.abs(a) > 2.3 && p.wegL.length < 5; if (rw) { E.gas = -1; const u = wi(a + Math.PI); E.lenk = Math.max(-1, Math.min(1, -u * 2)); } else { E.gas = Math.abs(a) > 1.9 ? 0 : Math.abs(a) > 1.1 ? .6 : 1; E.lenk = Math.max(-1, Math.min(1, -a * 1.7 + p.w.y * .4)); } }
   else { E.gas = Math.sin(b.r * .8) > 0 ? 1 : -1; E.lenk = Math.sin(b.r * .5) * .5; }
-  if (Math.abs(E.gas) > .4 && p.v.lengthSq() < 1.2 && p.kontakt > .3) b.fest = (b.fest || 0) + dt; else b.fest = Math.max(0, (b.fest || 0) - dt * 2);
-  if (b.fest > .8) { b.los = .9; b.fest = 0; b.ld = K.w() < .5 ? 1 : -1; b.wt = .9; } if (b.los > 0) { b.los -= dt; E.gas = -1; E.lenk = b.ld; }
+  if (Math.abs(E.gas) > .4 && p.v.lengthSq() < .7 && Math.abs(p.w.y) < .25 && p.kontakt > .3) b.fest = (b.fest || 0) + dt; else b.fest = Math.max(0, (b.fest || 0) - dt * 2);
+  if (b.fest > 1.5) { b.los = 1.5; b.fest = 0; b.ld = K.w() < .5 ? 1 : -1; b.wt = .9; } if (b.los > 0) { b.los -= dt; E.gas = -1; E.lenk = b.ld; }
   // Zielen
   E.feuer = false; if (o) {
-    const tt = W.v ? d / W.v : 0, e = S.fehler * (.35 + d / 55) * (1 + o.v.length() * .03); z.copy(o.p).addScaledVector(o.v, tt * .95); z.y += p.waffe === 'donner' ? 0 : .6; if (o.koloss) { let m = 1e9, t = null; for (const e of geschuetze(o)) if (!e.ab) { weltOrt(K, o, e, f); const q = f.distanceTo(p.p); if (q < m) { m = q; t = e; } } if (t) weltOrt(K, o, t, z).addScaledVector(o.v, tt * .9).setY(z.y + .9); } z.x += Math.sin(b.r * 1.7 + p.id) * e; z.z += Math.cos(b.r * 1.3 + p.id * 2) * e; z.y += Math.sin(b.r * 2.1) * e * .25;
+    const tt = W.v ? d / W.v : 0, e = S.fehler * (.35 + d / 55) * (1 + o.v.length() * .03); z.copy(o.p).addScaledVector(o.v, tt * .95); z.y += p.waffe === 'donner' || p.waffe === 'rak' ? 0 : .6; if (o.koloss) { let m = 1e9, t = null; for (const e of geschuetze(o)) if (!e.ab) { weltOrt(K, o, e, f); const q = f.distanceTo(p.p); if (q < m) { m = q; t = e; } } if (t) weltOrt(K, o, t, z).addScaledVector(o.v, tt * .9).setY(z.y + .9); } z.x += Math.sin(b.r * 1.7 + p.id) * e; z.z += Math.cos(b.r * 1.3 + p.id * 2) * e; z.y += Math.sin(b.r * 2.1) * e * .25;
     E.ziel.lerp(z, 1 - Math.exp(-9 * dt)); a: { if (!b.sieht || K.t - b.seit < S.reakt) break a; f.copy(E.ziel).sub(p.muend); const L = f.length(); f.normalize(); if (d > (p.waffe === 'boe' ? 20 : p.waffe === 'haken' ? 52 : p.waffe === 'kugel' ? 40 : 95)) break a; if (f.dot(p.rohr) < (L < 14 ? .93 : .985)) break a; if (S.feuer < 1 && Math.sin(b.r * 3.1) > S.feuer * 2 - 1) break a; E.feuer = p.waffe !== 'hagel' || p.hitze < .9; }
   } else { E.ziel.set(p.p.x + Math.sin(y) * 30, p.p.y + 1, p.p.z + Math.cos(y) * 30); }
   if (p.bonus && o && b.sieht && d < 60 && K.w() < .03) E.extra = true;
-  E.kraft = p.cd <= 0 && (p.fahr === 'kiebitz' ? Math.abs(E.lenk) < .15 && E.gas > .8 && p.wegL && p.wegL.length > 5 && K.w() < .03 : p.fahr === 'dachs' || p.fahr === 'flunder' ? K.t - (p.lt || -9) < .4 && p.hp < p.F.hp * .7 : d < 9 && K.w() < .1);
+  E.kraft = p.cd <= 0 && (p.fahr === 'kiebitz' ? Math.abs(E.lenk) < .15 && E.gas > .8 && p.wegL && p.wegL.length > 5 && K.w() < .03 : p.fahr === 'schakal' ? b.sieht && E.feuer && p.lade < .15 : p.fahr === 'bollwerk' ? p.hp < p.F.hp * .55 : p.fahr === 'dachs' || p.fahr === 'flunder' ? K.t - (p.lt || -9) < .4 && p.hp < p.F.hp * .7 : d < 9 && K.w() < .1);
 }

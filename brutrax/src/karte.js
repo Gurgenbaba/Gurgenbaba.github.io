@@ -16,7 +16,7 @@ const rund = (typ, x, z, r, hy, hp, mehr) => ({ typ, x, z, yaw: 0, r, hx: r, hz:
 
 export const KARTEN = {
   windpark: {
-    name: 'Windpark Flaute', text: 'Weizenhügel und sechs Windräder, die gern umfallen', wasser: -7, start: ['tornado', 'gewitter', 'tornado', 'eis'],
+    name: 'Höhe 13', text: 'Umkämpfte Hügel. Die Windräder stürzen um, wenn man sie trifft', wasser: -7, start: ['tornado', 'gewitter', 'tornado', 'eis'],
     grund: (x, z) => doppelt(x, z, .019, 3) * 9 + doppelt(x, z, .06, 9) * 1.4 + sm(70, 125, Math.hypot(x, z)) * 7,
     feld: [P(0, 0, 13, 13, .78, 6.5, 2.5), Ra(0, 40, 0, 0, 12, 6.5, 6), Ra(38, -6, 0, 13, -2, 6.5, 6), P(52, 34, 11, 15, .3, 7.5, 2.2), Ra(28, 48, .5, 45, 38, 7.5, 5.5), P(-46, 52, 10, 8, -.4, 5, 2), Ra(-24, 60, 0, -39, 54, 5, 5)],
     dinge: [rund('windrad', 52, 34, 1.3, 13, 190), rund('windrad', -28, 26, 1.3, 13, 190), rund('windrad', 14, 66, 1.3, 13, 190),
@@ -27,7 +27,7 @@ export const KARTEN = {
     baum: 46, licht: 'gold',
   },
   kap: {
-    name: 'Kap Kaventsmann', text: 'Leuchtturm, Hafen und eine Flut, die niemand bestellt hat', wasser: -1.6, start: ['flut', 'tornado', 'flut', 'gewitter'],
+    name: 'Kap Sturmwacht', text: 'Hafenstellung rund um den Leuchtturm. Die Flut schneidet Wege ab', wasser: -1.6, start: ['flut', 'tornado', 'flut', 'gewitter'],
     grund: (x, z) => { const k = Math.abs(x + z * .25) + fbm(x * .03, z * .03) * fbm(-x * .03, -z * .03) * 22; return mix(3.4, -9, sm(62, 104, k)) + doppelt(x, z, .024, 40) * 4.6 + doppelt(x, z, .09, 4) * .9 + sm(84, 125, Math.abs(z)) * 13 * sm(100, 60, Math.abs(x)); },
     feld: [P(0, 0, 11, 11, .4, 10, 3), P(0, 0, 21, 19, .4, 5.8, 2.6), Ra(6, 44, 2.6, 3, 19, 5.8, 6), Ra(37, 0, 2.6, 19, 5, 5.8, 6), Ra(-16, 12, 5.8, -5, 6, 10, 5), P(58, -44, 13, 20, 0, 3, 1.4), Ra(36, -50, 2.2, 47, -48, 3, 7), P(-32, 60, 10, 10, .3, 8, 2.4), Ra(-10, 66, 2.6, -24, 62, 8, 5.5)],
     dinge: [rund('leuchtturm', 0, 0, 3.4, 11, 0, { einmal: 1 }),
@@ -38,7 +38,7 @@ export const KARTEN = {
     baum: 22, licht: 'meer',
   },
   werk: {
-    name: 'Umspannwerk Kurzschluss', text: 'Nachtschicht zwischen Trafos, Masten und sehr viel Strom', wasser: -6, start: ['gewitter', 'eis', 'gewitter', 'tornado'],
+    name: 'Umspannwerk Ost', text: 'Nachtgefecht zwischen Trafos, Masten und Hallen', wasser: -6, start: ['gewitter', 'eis', 'gewitter', 'tornado'],
     grund: (x, z) => { const d = Math.max(Math.abs(x), Math.abs(z)); return doppelt(x, z, .03, 70) * 1.6 * sm(10, 60, d) + sm(76, 122, d) * 15 + doppelt(x, z, .05, 7) * 5 * sm(70, 96, d); },
     feld: [P(0, 0, 16, 9, 0, 5, 1.2), Ra(34, 0, 0, 15, 0, 5, 7), P(48, 46, 14, 10, 0, 6, 1.2), Ra(48, 14, 0, 48, 37, 6, 6), Ra(12, 46, 0, 35, 46, 6, 6), P(-52, 40, 12, 12, 0, -3.4, 5), P(-52, 40, 4, 4, .78, 1, 1.4)],
     dinge: [rund('mast', 20, 24, 1.5, 13, 170), rund('mast', -22, 58, 1.5, 13, 170), rund('mast', 74, 6, 1.5, 13, 170),
@@ -49,25 +49,30 @@ export const KARTEN = {
   },
 };
 KARTEN.alm = {
-  name: 'Alm Lawinia', text: 'Skigebiet ohne Lift, dafür mit Lawine', wasser: -8, start: ['lawine', 'eis', 'lawine', 'tornado'],
+  name: 'Eisjoch', text: 'Gebirgspass im Schnee. Lawinen räumen die Täler leer', wasser: -8, start: ['lawine', 'eis', 'lawine', 'tornado'],
   grund: (x, z) => doppelt(x, z, .02, 21) * 5 + doppelt(x, z, .07, 33) * 1.1 + sm(74, 124, Math.hypot(x, z)) * 26 + doppelt(x, z, .04, 55) * 9 * sm(80, 110, Math.hypot(x, z)),
   feld: [P(0, 0, 12, 17, .5, 9, 3), Ra(8, 44, 0, 4, 15, 9, 6), Ra(38, -8, 0, 10, -3, 9, 6), P(54, 30, 13, 12, -.2, 7.5, 2.6), Ra(26, 44, 0, 43, 34, 7.5, 6), P(-50, 46, 11, 13, .35, 6.5, 2.4), Ra(-24, 62, 0, -40, 52, 6.5, 6), P(-30, 14, 7, 5, .9, 5.5, 1.8), Ra(-44, 6, 0, -35, 11, 5.5, 4.5)],
   dinge: [rund('mast', 24, 24, 1.5, 13, 170), rund('mast', -16, 62, 1.5, 13, 170), rund('mast', 70, 8, 1.5, 13, 170),
     D('huette', 55, 30, .3, 4, 2.6, 5, 170, { f: 0 }), D('huette', -52, 46, 1.4, 4, 2.6, 5, 170, { f: 2 }), D('huette', 18, 60, .8, 4, 2.6, 5, 170, { f: 1 }), D('huette', -66, 14, .1, 4, 2.6, 5, 170, { f: 0 }), D('scheune', 78, 44, 1.2, 5, 3.4, 7, 220),
-    ...[[6, 34], [-12, 40], [34, 12], [30, 58], [-34, 34], [64, 52], [-60, 66], [46, 68]].map(([x, z]) => rund('schneemann', x, z, 1.1, 1.7, 30)), ...[[14, 48, .4], [-24, 46, 1.3], [44, 14, .2], [-46, 24, 1.9], [60, 66, .9], [-30, 78, .2]].map(([x, z, y]) => D('holz', x, z, y, 3, 1.15, 1.1, 90)), D('mauer', -4, 53, .1, 6, .9, .5, 110), D('mauer', 36, 30, 1.2, 5, .9, .5, 110)],
+    ...[[6, 34], [-12, 40], [34, 12], [30, 58], [-34, 34], [64, 52], [-60, 66], [46, 68]].map(([x, z]) => rund('igel', x, z, 1.1, .9, 130)), ...[[14, 48, .4], [-24, 46, 1.3], [44, 14, .2], [-46, 24, 1.9], [60, 66, .9], [-30, 78, .2]].map(([x, z, y]) => D('holz', x, z, y, 3, 1.15, 1.1, 90)), D('mauer', -4, 53, .1, 6, .9, .5, 110), D('mauer', 36, 30, 1.2, 5, .9, .5, 110)],
   baum: 44, licht: 'schnee',
 };
 KARTEN.rummel = {
-  name: 'Rummel Schwindelfrei', text: 'Riesenrad, Hüpfburgen und kein TÜV weit und breit', wasser: -8, start: ['kuh', 'gewitter', 'ente', 'schwer', 'tornado'],
+  name: 'Graustein', text: 'Zerbombte Stadt. Häuserkampf zwischen Ruinen und Barrikaden', wasser: -8,
   grund: (x, z) => doppelt(x, z, .025, 91) * 2.4 * sm(12, 50, Math.hypot(x, z)) + sm(78, 124, Math.hypot(x, z)) * 17 + doppelt(x, z, .05, 7) * 5 * sm(76, 100, Math.hypot(x, z)),
   feld: [P(0, 0, 14, 14, .4, 4.5, 1.6), Ra(9, 38, 0, 4, 13, 4.5, 6.5), Ra(38, -12, 0, 13, -4, 4.5, 6.5), P(50, 44, 13, 11, .2, 6.5, 1.8), Ra(22, 52, 0, 38, 47, 6.5, 6), P(-54, 26, 9, 13, -.15, 5, 1.8), Ra(-30, 34, 0, -46, 30, 5, 6)],
-  dinge: [rund('karussell', 0, 0, 5.2, 3.6, 0, { einmal: 1 }), D('riesenrad', 34, 20, .5, 5, 9, 2.4, 260), rund('zelt', -28, 58, 7.5, 5, 320), D('bude', 14, 26, .3, 2.6, 2, 2, 90, { f: 0 }), D('bude', 24, 34, 1.1, 2.6, 2, 2, 90, { f: 1 }), D('bude', -12, 30, -.4, 2.6, 2, 2, 90, { f: 2 }), D('bude', -20, 22, 1.7, 2.6, 2, 2, 90, { f: 3 }), D('bude', 52, 46, .2, 2.6, 2, 2, 90, { f: 0 }), D('bude', -56, 28, 1.4, 2.6, 2, 2, 90, { f: 1 }), D('bude', 16, 66, 2, 2.6, 2, 2, 90, { f: 2 }), D('bude', 68, 18, .8, 2.6, 2, 2, 90, { f: 3 }),
-    rund('fass', 8, 46, .9, 1, 25, { knall: 1 }), rund('fass', -40, 44, .9, 1, 25, { knall: 1 }), rund('fass', 60, 58, .9, 1, 25, { knall: 1 }), D('container', -70, 48, .5, 1.6, 1.5, 4, 150, { f: 2 }), D('mauer', 0, 56, .1, 6, .9, .5, 110), D('mauer', 44, 8, 1.4, 5, .9, .5, 110)],
-  huepf: [[-6, 44, 3.4], [44, 30, 3.4], [-40, 12, 3.4], [22, 12, 3.2]], baum: 30, licht: 'rummel',
+  dinge: [D('bunker', 0, 0, .4, 4.2, 1.7, 3.4, 0, { einmal: 1 }), D('ruine', 34, 20, .5, 5.4, 5, 4, 420, { f: 0 }), D('ruine', -28, 58, .15, 6, 5.5, 4.6, 460, { f: 1 }), D('ruine', -66, 54, 1.1, 5.4, 5, 4, 420, { f: 2 }), D('ruine', 70, 8, 1.5, 5.4, 4, 4, 380, { f: 0 }),
+    D('wrack', 14, 27, .6, 1.5, .9, 2.3, 160, { f: 0 }), D('wrack', -44, 44, 2.2, 1.5, .9, 2.3, 160, { f: 1 }), D('sandwall', 24, 36, 1.1, 3.4, .75, .7, 110), D('sandwall', -12, 30, -.4, 3.4, .75, .7, 110), D('sandwall', -20, 20, 1.7, 3.4, .75, .7, 110), D('sandwall', 52, 46, .2, 3.4, .75, .7, 110), D('sandwall', -56, 28, 1.4, 3.4, .75, .7, 110),
+    rund('igel', 16, 66, 1.1, .9, 130), rund('igel', 4, 50, 1.1, .9, 130), rund('igel', 46, 28, 1.1, .9, 130), rund('igel', -8, 42, 1.1, .9, 130), rund('fass', 8, 46, .9, 1, 25, { knall: 1 }), rund('fass', -40, 40, .9, 1, 25, { knall: 1 }), rund('fass', 60, 58, .9, 1, 25, { knall: 1 }), D('container', -74, 34, .5, 1.6, 1.5, 4, 150, { f: 2 }), D('mauer', 0, 58, .1, 6, .9, .5, 110), D('mauer', 44, 8, 1.4, 5, .9, .5, 110)],
+  baum: 24, licht: 'rummel', krater: 15,
 };
-KARTEN.windpark.start = ['tornado', 'kuh', 'gewitter', 'ente', 'tornado', 'schwer']; KARTEN.kap.start = ['flut', 'ente', 'tornado', 'flut', 'kuh', 'gewitter']; KARTEN.werk.start = ['gewitter', 'schwer', 'eis', 'kuh', 'tornado']; KARTEN.alm.start = ['lawine', 'kuh', 'eis', 'lawine', 'ente', 'tornado'];
-KARTEN.windpark.huepf = [[-10, 60, 3.2]]; KARTEN.alm.huepf = [[14, 34, 3.2]];
-const HART = new Set(['riesenrad', 'karussell', 'zelt', 'bude', 'scheune', 'halle', 'huette', 'trafo', 'silo', 'kutter', 'leuchtturm', 'windrad', 'mast', 'container']);
+KARTEN.windpark.start = ['ari', 'tornado', 'jabo', 'gewitter', 'ari', 'tornado']; KARTEN.kap.start = ['flut', 'jabo', 'tornado', 'ari', 'flut', 'gewitter']; KARTEN.werk.start = ['gewitter', 'ari', 'eis', 'jabo', 'tornado']; KARTEN.alm.start = ['lawine', 'ari', 'eis', 'lawine', 'jabo', 'tornado']; KARTEN.rummel.start = ['ari', 'jabo', 'gewitter', 'ari', 'jabo', 'tornado'];
+// Kriegsspuren auf den übrigen Karten
+KARTEN.windpark.dinge.push(D('wrack', 4, 52, .9, 1.5, .9, 2.3, 160, { f: 0 }), D('wrack', -38, 12, 2.4, 1.5, .9, 2.3, 160, { f: 1 }), D('sandwall', 20, 50, .5, 3.4, .75, .7, 110), rund('igel', -20, 52, 1.1, .9, 130), rund('igel', 46, 20, 1.1, .9, 130)); KARTEN.windpark.krater = 11;
+KARTEN.kap.dinge.push(D('bunker', 30, 46, .6, 3.4, 1.5, 2.8, 420), D('wrack', -40, 46, 1.2, 1.5, .9, 2.3, 160, { f: 1 }), rund('igel', 8, 54, 1.1, .9, 130), rund('igel', -18, 52, 1.1, .9, 130)); KARTEN.kap.krater = 7;
+KARTEN.werk.dinge.push(D('wrack', -20, 44, .4, 1.5, .9, 2.3, 160, { f: 0 }), D('sandwall', 22, 14, 0, 3.4, .75, .7, 110), D('sandwall', -44, 24, 1.57, 3.4, .75, .7, 110), rund('igel', 14, 60, 1.1, .9, 130), rund('igel', -50, 74, 1.1, .9, 130)); KARTEN.werk.krater = 9;
+KARTEN.alm.dinge.push(D('wrack', 8, 54, 2, 1.5, .9, 2.3, 160, { f: 1 }), D('bunker', -40, 64, .3, 3.4, 1.5, 2.8, 420)); KARTEN.alm.krater = 9;
+const HART = new Set(['ruine', 'bunker', 'scheune', 'halle', 'huette', 'trafo', 'silo', 'kutter', 'leuchtturm', 'windrad', 'mast', 'container']);
 
 export class Karte {
   constructor(id) {
@@ -90,17 +95,30 @@ export class Karte {
       this.dinge.push(o);
     }
     for (const o of this.dinge) { o.unten = Math.min(this.hoch(o.x, o.z), HART.has(o.typ) ? 99 : this.hoch(o.x + .8, o.z), HART.has(o.typ) ? 99 : this.hoch(o.x - .8, o.z)) - .05 + (o.auf || 0); o.y = o.unten + o.hy; o.c = Math.cos(o.yaw); o.s = Math.sin(o.yaw); }
-    this.huepf = (K.huepf || []).flatMap(([x, z, r]) => [[x, z, r], [-x, -z, r]]).map(([x, z, r]) => ({ x, z, r, y: this.hoch(x, z) }));
     this.start = [[], []];
     for (let i = -2; i <= 2; i++) { this.start[0].push([i * 6, 82 + (i & 1) * 5, Math.PI]); this.start[1].push([-i * 6, -82 - (i & 1) * 5, 0]); }
+    this.bel = new Uint8Array(40000); this.lst = new Float32Array(40000); for (let j = 0; j < 200; j++) for (let i = 0; i < 200; i++) this.bel[j * 200 + i] = this.belag(i - 99.5, j - 99.5);
+    this.alt = []; { const w = zufall(41); for (let i = 0; i < (K.krater || 0) * 6 && this.alt.length < (K.krater || 0) * 2; i++) { const x = (w() - .5) * 164, z = (w() - .5) * 164, r = 2.2 + w() * 2.4; if (Math.min(Math.hypot(x, z - 84), Math.hypot(x, z + 84)) < 20 || this.hoch(x, z) < this.wasser0 + .6) continue; for (const s of [1, -1]) if (this.krater(x * s, z * s, r, .5 + w() * .25)) this.alt.push([x * s, z * s, r]); } }
     this.frei = []; const w = zufall(5); this.netz();
     for (let k = 0; k < 900 && this.frei.length < 60; k++) { const x = (w() - .5) * 170, z = (w() - .5) * 170; if (this.offen(x, z) && this.hoch(x, z) > this.wasser0 + .6 && this.steil(x, z) < .3) this.frei.push([x, z]); }
   }
   hoch(x, z) { const H = this.H, a = kl((x + G / 2) / Z, 0, N - 1.001), b = kl((z + G / 2) / Z, 0, N - 1.001), i = a | 0, j = b | 0, f = a - i, g = b - j, k = j * N + i; return f + g < 1 ? H[k] + (H[k + 1] - H[k]) * f + (H[k + N] - H[k]) * g : H[k + N + 1] + (H[k + N] - H[k + N + 1]) * (1 - f) + (H[k + 1] - H[k + N + 1]) * (1 - g); }
   // Loch in den Boden sprengen: Mulde mit Wall, höchstens 1,7 Meter tief. Nicht unter Gebäuden
   krater(x, z, r, t) {
-    if (Math.max(Math.abs(x), Math.abs(z)) > R + 6 || this.huepf.some(h => Math.hypot(h.x - x, h.z - z) < h.r + r * 1.6) || this.dinge.some(o => !o.weg && Math.hypot(o.x - x, o.z - z) < r * 1.5 + Math.max(o.hx, o.hz))) return 0; const H = this.H, H0 = this.H0 ||= H.slice(), q = r * 1.65, i0 = Math.ceil((x - q + G / 2) / Z), i1 = Math.floor((x + q + G / 2) / Z), j0 = Math.ceil((z - q + G / 2) / Z), j1 = Math.floor((z + q + G / 2) / Z);
+    if (Math.max(Math.abs(x), Math.abs(z)) > R + 6 || this.dinge.some(o => !o.weg && Math.hypot(o.x - x, o.z - z) < r * 1.5 + Math.max(o.hx, o.hz))) return 0; const H = this.H, H0 = this.H0 ||= H.slice(), q = r * 1.65, i0 = Math.ceil((x - q + G / 2) / Z), i1 = Math.floor((x + q + G / 2) / Z), j0 = Math.ceil((z - q + G / 2) / Z), j1 = Math.floor((z + q + G / 2) / Z);
     for (let j = Math.max(0, j0); j <= Math.min(N - 1, j1); j++) for (let i = Math.max(0, i0); i <= Math.min(N - 1, i1); i++) { const k = j * N + i, n = ha(i, j) - .5, d = Math.hypot(i * Z - G / 2 - x, j * Z - G / 2 - z) / r * (1 + n * .16); if (d > 1.65) continue; const h = d < 1 ? -t * (1 - d * d) * (1 + n * .5) + t * .3 * sm(.7, 1, d) : t * .3 * sm(1.65, 1, d); H[k] = kl(H[k] + h, H0[k] - 1.7, H0[k] + .65); } return 1;
+  }
+  // Harter Belag: 0 weicher Boden, 1 Beton oder Asphalt
+  belag(x, z) {
+    const d = Math.max(Math.abs(x), Math.abs(z)), str = (f, b) => { const e = .5, s = (f(x + e) - f(x - e)) / (2 * e); return Math.abs(z - f(x)) / Math.hypot(1, s) < b ? 1 : 0; }; if (d > 92) return 0;
+    if (this.id === 'werk') return d < 71 ? 1 : 0; if (this.id === 'rummel') return d < 76 && fbm(x * .035 + 4, z * .035 - 2, 3) + fbm(-x * .035 + 4, -z * .035 - 2, 3) < .2 ? 1 : 0;
+    if (this.id === 'windpark') return str(x => 30 * Math.sin(x * .033) + x * .2, 3.7); if (this.id === 'kap') { const q = (a, b) => Math.abs(a - 56) < 15 && Math.abs(b + 44) < 21; return this.hoch(x, z) > this.wasser0 + 1.2 && (q(x, z) || q(-x, -z) || str(x => -34 * Math.sin(x * .029) - x * .25, 3.6)) ? 1 : 0; } return 0;
+  }
+  hart(x, z) { const i = (x + 100) | 0, j = (z + 100) | 0; return i >= 0 && j >= 0 && i < 200 && j < 200 && this.bel[j * 200 + i] ? 1 : 0; }
+  // Last sammelt sich im Beton, bis er bricht. Gebrochene Platten sacken ab und machen den Weg holprig
+  belaste(x, z, n) {
+    const i = (x + 100) | 0, j = (z + 100) | 0, k = j * 200 + i; if (i < 0 || j < 0 || i >= 200 || j >= 200 || !this.bel[k]) return 0; const a = this.lst[k]; this.lst[k] = Math.min(2, a + n); const st = a < 1 && this.lst[k] >= 1 ? 1 : a < 1.9 && this.lst[k] >= 1.9 ? 2 : 0; if (!st) return 0;
+    if (!this.dinge.some(o => !o.weg && Math.hypot(o.x - x, o.z - z) < Math.max(o.hx, o.hz) + 1.2)) { const H = this.H, H0 = this.H0 ||= H.slice(), u = Math.round((x + G / 2) / Z), v = Math.round((z + G / 2) / Z); for (const [p, q, f] of [[0, 0, 1], [1, 0, .35], [-1, 0, .2], [0, 1, .1], [0, -1, .45]]) { const m = (v + q) * N + u + p; if (m > 0 && m < N * N) H[m] = Math.max(H0[m] - .5, H[m] - (.05 + .07 * ha(u + p, v + q)) * f * st); } } return st;
   }
   steil(x, z) { return Math.hypot(this.hoch(x + 1, z) - this.hoch(x - 1, z), this.hoch(x, z + 1) - this.hoch(x, z - 1)) / 2; }
   normale(x, z, n) { const e = .6; n.set(this.hoch(x - e, z) - this.hoch(x + e, z), 2 * e, this.hoch(x, z - e) - this.hoch(x, z + e)); return n.normalize(); }
