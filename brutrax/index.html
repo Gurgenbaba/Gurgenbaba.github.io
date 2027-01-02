@@ -17,27 +17,27 @@
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(schrift/barlow-condensed-latin-700-normal.woff2) format("woff2")}
 </style>
 <script type="importmap">{"imports":{"three":"./three/three.module.min.js","three/addons/":"./three/addons/",
-"./src/auftritt.js":"./src/auftritt.js?v=17",
-"./src/ausbau.js":"./src/ausbau.js?v=17",
-"./src/bots.js":"./src/bots.js?v=17",
-"./src/buch.js":"./src/buch.js?v=17",
-"./src/fortschritt.js":"./src/fortschritt.js?v=17",
-"./src/grafik.js":"./src/grafik.js?v=17",
-"./src/halle.js":"./src/halle.js?v=17",
-"./src/karte.js":"./src/karte.js?v=17",
-"./src/kern.js":"./src/kern.js?v=17",
-"./src/klang.js":"./src/klang.js?v=17",
-"./src/koloss.js":"./src/koloss.js?v=17",
-"./src/magie.js":"./src/magie.js?v=17",
-"./src/modelle.js":"./src/modelle.js?v=17",
-"./src/netz.js":"./src/netz.js?v=17",
-"./src/online.js":"./src/online.js?v=17",
-"./src/regeln.js":"./src/regeln.js?v=17",
-"./src/schrauber.js":"./src/schrauber.js?v=17",
-"./src/skills.js":"./src/skills.js?v=17",
-"./src/stimme.js":"./src/stimme.js?v=17",
-"./src/teile.js":"./src/teile.js?v=17",
-"./src/ton.js":"./src/ton.js?v=17"}}</script>
+"./src/auftritt.js":"./src/auftritt.js?v=18",
+"./src/ausbau.js":"./src/ausbau.js?v=18",
+"./src/bots.js":"./src/bots.js?v=18",
+"./src/buch.js":"./src/buch.js?v=18",
+"./src/fortschritt.js":"./src/fortschritt.js?v=18",
+"./src/grafik.js":"./src/grafik.js?v=18",
+"./src/halle.js":"./src/halle.js?v=18",
+"./src/karte.js":"./src/karte.js?v=18",
+"./src/kern.js":"./src/kern.js?v=18",
+"./src/klang.js":"./src/klang.js?v=18",
+"./src/koloss.js":"./src/koloss.js?v=18",
+"./src/magie.js":"./src/magie.js?v=18",
+"./src/modelle.js":"./src/modelle.js?v=18",
+"./src/netz.js":"./src/netz.js?v=18",
+"./src/online.js":"./src/online.js?v=18",
+"./src/regeln.js":"./src/regeln.js?v=18",
+"./src/schrauber.js":"./src/schrauber.js?v=18",
+"./src/skills.js":"./src/skills.js?v=18",
+"./src/stimme.js":"./src/stimme.js?v=18",
+"./src/teile.js":"./src/teile.js?v=18",
+"./src/ton.js":"./src/ton.js?v=18"}}</script>
 <style>
 :root{color-scheme:dark;--gelb:#e0a52a;--tinte:#15160f;--see:#1a1c1b;--weiss:#e9e6dc;--rot:#d8341a;--t:"Big Shoulders Display",Impact,sans-serif;--s:"Barlow Condensed","Arial Narrow",sans-serif}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;overflow:hidden;background:var(--see);color:var(--weiss);font:16px/1.4 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -87,7 +87,7 @@ body:not(.liest) #bZu{display:none}.liest .tafel,.liest #rechts,.liest #saison{d
  <button id="bZu" type="button">Zurück</button><div id="buch" hidden><div id="bI"></div></div>
  <section class="tafel"><h1>BRUTRAX</h1><div class="rang"><span id="rang"></span><i><b id="rangB"></b></i><small id="rangT"></small></div>
   <h2>Fahrzeug</h2><div id="mF"></div><div id="tF"></div><h2>Waffe</h2><div id="mW"></div><div id="tW"></div></section>
- <section id="rechts"><div class="reihe" id="mM"></div><div class="reihe" id="mS"></div><div id="mK"></div><p id="tK"></p><button class="gross" id="start" type="button">In den Einsatz</button><button class="wahl hell" id="sofort" type="button">Sofort online spielen</button><div id="steuer">In der Schrauberei baust du Teile an. WASD fahren: Die Masse braucht Zeit, früh bremsen und lenken. Der Schuss geht genau ins Fadenkreuz, Treffer ins Heck tun am meisten weh. Maus zielen, Klick feuern, Rechtsklick zoomen, Umschalt oder E für die Fähigkeit, Q für den Serienbonus, 1 und 2 für die Skills, Tab für die Tabelle. Lieber ohne Maus? In der Pause „Klassisch“ anhaken: Y und X (oder Komma und Punkt) drehen den Turm, C stellt ihn gerade, Leertaste feuert</div><nav id="fuss"><a href="../daddelbude/">Mehr Games</a><a href="https://gurgenbaba.github.io/impressum.html">Impressum</a><a href="https://gurgenbaba.github.io/datenschutz.html">Datenschutz</a></nav></section>
+ <section id="rechts"><div class="reihe" id="mM"></div><div class="reihe" id="mS"></div><div id="mK"></div><p id="tK"></p><button class="gross" id="start" type="button">In den Einsatz</button><button class="wahl hell" id="sofort" type="button">Sofort online spielen</button><div id="steuer">In der Schrauberei baust du Teile an. Maus zielt, linke Taste feuert, rechte Taste halten fährt dahin, wo du hinschaust. WASD geht auch. Die Masse braucht Zeit, früh bremsen und lenken. Der Schuss geht genau ins Fadenkreuz, Treffer ins Heck tun am meisten weh. Mausrad zoomt, Umschalt oder E für die Fähigkeit, Q für den Serienbonus, 1 und 2 für die Skills, Tab für die Tabelle</div><nav id="fuss"><a href="../daddelbude/">Mehr Games</a><a href="https://gurgenbaba.github.io/impressum.html">Impressum</a><a href="https://gurgenbaba.github.io/datenschutz.html">Datenschutz</a></nav></section>
 </main>
 <div id="fpsA" hidden></div>
 <style>
@@ -125,7 +125,7 @@ body:not(.liest) #bZu{display:none}.liest .tafel,.liest #rechts,.liest #saison{d
 #unten{left:18px;bottom:18px;width:min(330px,42vw);display:grid;gap:7px}#hp{position:relative;height:40px;background:rgba(20,21,18,.8);overflow:hidden}#hp b,#kr b{position:absolute;inset:0;background:var(--gelb);transform-origin:left}#hp.knapp b{background:var(--rot)}#hpT{position:absolute;left:12px;font:900 32px/40px var(--t);color:var(--tinte);mix-blend-mode:normal}#hp.knapp #hpT{color:#fff}#kr{position:relative;height:26px;background:rgba(20,21,18,.8);overflow:hidden}#kr b{background:#58737a}#kr.voll b{background:#e9e6da}#krT{position:absolute;left:12px;font:700 17px/26px var(--s)}#kr.voll #krT{color:var(--tinte)}#boni{font:700 20px var(--s);color:var(--gelb);text-shadow:0 1px 6px #000;white-space:pre-wrap;min-height:26px}
 #tot{inset:auto 0 24% 0;text-align:center;font:900 44px var(--t);text-shadow:0 2px 14px #000}#tafel{left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,21,18,.92);padding:16px 20px}
 table{border-collapse:collapse;font:600 18px var(--s);width:100%}th,td{padding:2px 12px;text-align:right}th:first-child,td:first-child{text-align:left}th{font-weight:500;opacity:.75}.ich{background:var(--gelb);color:var(--tinte)}.t0 td:first-child{color:#6fe0d0}.t1 td:first-child{color:#ff8a72}
-button,a,input,label{touch-action:manipulation}.tipp .nurpc{display:none!important}.nurtipp{display:none!important}.tipp .nurtipp{display:grid!important}.tipp #nav button,.tipp .bahn *{touch-action:pan-x pan-y}.touch{display:none}.tipp .touch{display:grid}#kF,#kK,#kB_,#kP{pointer-events:auto;border-radius:50%;place-content:center;font:700 19px var(--s);touch-action:none}#kF{right:26px;bottom:34px;width:104px;height:104px;background:rgba(224,69,42,.86);color:#fff}#kK{right:140px;bottom:22px;width:74px;height:74px;background:radial-gradient(circle,rgba(20,21,18,.88) 60%,transparent 61%),conic-gradient(var(--gelb) var(--v,0deg),rgba(255,255,255,.2) 0)}#kB_{right:44px;bottom:152px;width:74px;height:74px;background:var(--gelb);color:var(--tinte);visibility:hidden;font-size:17px!important}#kB_.da{visibility:visible}#kP{top:74px;left:50%;margin-left:-22px;width:44px;height:44px;background:rgba(20,21,18,.7)}#st{width:120px;height:120px;margin:-60px;border-radius:50%;border:3px solid rgba(255,255,255,.4);opacity:0;place-content:center}#stK{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.65)}
+button,a,input,label{touch-action:manipulation}.nurtipp{display:none!important}.tipp .nurtipp{display:grid!important}.tipp #nav button,.tipp .bahn *{touch-action:pan-x pan-y}.touch{display:none}.tipp .touch{display:grid}#kF,#kK,#kB_,#kP{pointer-events:auto;border-radius:50%;place-content:center;font:700 19px var(--s);touch-action:none}#kF{right:26px;bottom:34px;width:104px;height:104px;background:rgba(224,69,42,.86);color:#fff}#kK{right:140px;bottom:22px;width:74px;height:74px;background:radial-gradient(circle,rgba(20,21,18,.88) 60%,transparent 61%),conic-gradient(var(--gelb) var(--v,0deg),rgba(255,255,255,.2) 0)}#kB_{right:44px;bottom:152px;width:74px;height:74px;background:var(--gelb);color:var(--tinte);visibility:hidden;font-size:17px!important}#kB_.da{visibility:visible}#kP{top:74px;left:50%;margin-left:-22px;width:44px;height:44px;background:rgba(20,21,18,.7)}#st{width:120px;height:120px;margin:-60px;border-radius:50%;border:3px solid rgba(255,255,255,.4);opacity:0;place-content:center}#stK{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.65)}
 @media(max-width:700px){#kopf{grid-template-columns:52px 72px 52px;font-size:28px;line-height:40px;left:auto;right:18px;transform:none}#zeit{font-size:22px;line-height:40px}#stufe{font-size:32px}#wx i{width:80px}#feed{top:196px}#funk{max-width:200px;font-size:16px}#unten{bottom:auto;top:auto;bottom:160px;width:150px}}
 @media(max-width:560px){.duell{grid-template-columns:minmax(0,1fr);gap:4px;align-content:center}.vs{text-align:center;font-size:60px}.vk{height:44px}.vk .foto{margin-top:-4px}.t1 h3{text-align:left}.vt{gap:4px}.vt h3{font-size:24px}.alle .vk{height:56px}.alle .vk b{font-size:15px}.alle .vk small{font-size:12px}#eB{font-size:18px}}
 @media(max-height:520px){#funk{top:74px;max-width:260px;font-size:16px}#feed{top:172px;font-size:15px}#unten{left:50%;transform:translateX(-50%);width:230px;bottom:8px;gap:4px}#hp{height:28px}#hpT{font-size:24px;line-height:28px}#kr{display:none}#kopf{font-size:28px;line-height:38px}#zeit{line-height:38px}}
@@ -158,8 +158,8 @@ button,a,input,label{touch-action:manipulation}.tipp .nurpc{display:none!importa
 <div id="vor" hidden><div class="vkopf"><b>BRUTRAX</b><span id="vK"></span><span id="vM"></span></div><div id="vF"></div></div>
 <div id="zaehler" hidden></div>
 <div id="wdh" hidden><b>Letzter Abschuss</b><span><strong id="wN_"></strong> gegen <strong id="wO"></strong></span></div>
-<div id="pause" class="deckel" hidden><div class="karte"><h2>Feuerpause</h2><label>Geräusche<input id="oT" type="range" min="0" max="1" step=".05"></label><label>Musik<input id="oM" type="range" min="0" max="1" step=".05"></label><label>Maus-Tempo<input id="oS" type="range" min=".3" max="2.5" step=".1"></label><label>Grafik (links: automatisch)<input id="oG" type="range" min="-1" max="3" step="1"></label><label class="nurpc">Klassisch: alles auf der Tastatur<input id="oK" type="checkbox"></label><label class="nurtipp">Einfache Steuerung<input id="oE" type="checkbox"></label><label class="nurtipp">Automatisch feuern<input id="oA" type="checkbox"></label><label>Bildrate anzeigen<input id="oF" type="checkbox"></label><label>Weniger Wackeln und Blitzen<input id="oR" type="checkbox"></label><button class="gross" id="weiter" type="button">Weiter</button><button class="neben" id="raus" type="button">Einsatz abbrechen</button></div></div>
+<div id="pause" class="deckel" hidden><div class="karte"><h2>Feuerpause</h2><label>Geräusche<input id="oT" type="range" min="0" max="1" step=".05"></label><label>Musik<input id="oM" type="range" min="0" max="1" step=".05"></label><label>Maus-Tempo<input id="oS" type="range" min=".3" max="2.5" step=".1"></label><label>Grafik (links: automatisch)<input id="oG" type="range" min="-1" max="3" step="1"></label><label class="nurtipp">Einfache Steuerung<input id="oE" type="checkbox"></label><label class="nurtipp">Automatisch feuern<input id="oA" type="checkbox"></label><label>Bildrate anzeigen<input id="oF" type="checkbox"></label><label>Weniger Wackeln und Blitzen<input id="oR" type="checkbox"></label><button class="gross" id="weiter" type="button">Weiter</button><button class="neben" id="raus" type="button">Einsatz abbrechen</button></div></div>
 <div id="ende" class="deckel" hidden><div class="karte"><h2 id="eT"></h2><p id="eS"></p><div id="eP"></div><div id="eB"></div><div id="eW"></div><div id="eL"></div><button class="gross" id="nochmal" type="button">Nächster Einsatz</button><button class="neben" id="zurueck" type="button">In die Werkstatt</button></div></div>
-<script type="module" src="./src/spiel.js?v=17"></script>
+<script type="module" src="./src/spiel.js?v=18"></script>
 <script src="../daddelbude/album.js" defer></script>
 </body></html>
