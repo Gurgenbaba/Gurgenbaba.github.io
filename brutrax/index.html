@@ -17,30 +17,30 @@
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(schrift/barlow-condensed-latin-700-normal.woff2) format("woff2")}
 </style>
 <script type="importmap">{"imports":{"three":"./three/three.module.min.js","three/addons/":"./three/addons/",
-"./src/auftritt.js":"./src/auftritt.js?v=11",
-"./src/ausbau.js":"./src/ausbau.js?v=11",
-"./src/bots.js":"./src/bots.js?v=11",
-"./src/buch.js":"./src/buch.js?v=11",
-"./src/fortschritt.js":"./src/fortschritt.js?v=11",
-"./src/grafik.js":"./src/grafik.js?v=11",
-"./src/halle.js":"./src/halle.js?v=11",
-"./src/karte.js":"./src/karte.js?v=11",
-"./src/kern.js":"./src/kern.js?v=11",
-"./src/klang.js":"./src/klang.js?v=11",
-"./src/koloss.js":"./src/koloss.js?v=11",
-"./src/modelle.js":"./src/modelle.js?v=11",
-"./src/netz.js":"./src/netz.js?v=11",
-"./src/online.js":"./src/online.js?v=11",
-"./src/regeln.js":"./src/regeln.js?v=11",
-"./src/schrauber.js":"./src/schrauber.js?v=11",
-"./src/stimme.js":"./src/stimme.js?v=11",
-"./src/teile.js":"./src/teile.js?v=11",
-"./src/ton.js":"./src/ton.js?v=11"}}</script>
+"./src/auftritt.js":"./src/auftritt.js?v=12",
+"./src/ausbau.js":"./src/ausbau.js?v=12",
+"./src/bots.js":"./src/bots.js?v=12",
+"./src/buch.js":"./src/buch.js?v=12",
+"./src/fortschritt.js":"./src/fortschritt.js?v=12",
+"./src/grafik.js":"./src/grafik.js?v=12",
+"./src/halle.js":"./src/halle.js?v=12",
+"./src/karte.js":"./src/karte.js?v=12",
+"./src/kern.js":"./src/kern.js?v=12",
+"./src/klang.js":"./src/klang.js?v=12",
+"./src/koloss.js":"./src/koloss.js?v=12",
+"./src/modelle.js":"./src/modelle.js?v=12",
+"./src/netz.js":"./src/netz.js?v=12",
+"./src/online.js":"./src/online.js?v=12",
+"./src/regeln.js":"./src/regeln.js?v=12",
+"./src/schrauber.js":"./src/schrauber.js?v=12",
+"./src/stimme.js":"./src/stimme.js?v=12",
+"./src/teile.js":"./src/teile.js?v=12",
+"./src/ton.js":"./src/ton.js?v=12"}}</script>
 <style>
 :root{color-scheme:dark;--gelb:#e0a52a;--tinte:#15160f;--see:#1a1c1b;--weiss:#e9e6dc;--rot:#d8341a;--t:"Big Shoulders Display",Impact,sans-serif;--s:"Barlow Condensed","Arial Narrow",sans-serif}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;overflow:hidden;background:var(--see);color:var(--weiss);font:16px/1.4 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
 [hidden]{display:none!important}canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#ov{pointer-events:none}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0}:focus-visible{outline:3px solid #fff;outline-offset:2px}.sr{position:absolute;clip-path:inset(50%)}
-#lade{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:#ff3b14;color:#120706;z-index:9;padding:24px}#lade b{font:900 clamp(74px,19vw,260px)/.82 var(--t);transform:skewX(-10deg);position:relative}#lade b::after{content:"";position:absolute;left:-3%;right:-3%;top:47%;height:.045em;background:#ff3b14;transform:rotate(-2.2deg)}#lade.fertig{cursor:pointer}#lade.fertig span{font-size:26px;animation:pu 1.1s infinite alternate}@keyframes pu{to{opacity:.45}}#lade span{font:600 20px var(--s)}
+#lade{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:linear-gradient(#ff3b14,#ff3b14);/* Verlauf statt Farbe, sonst färbt Safari seine Leisten rot */color:#120706;z-index:9;padding:24px}#lade b{font:900 clamp(74px,19vw,260px)/.82 var(--t);transform:skewX(-10deg);position:relative}#lade b::after{content:"";position:absolute;left:-3%;right:-3%;top:47%;height:.045em;background:#ff3b14;transform:rotate(-2.2deg)}#lade.fertig{cursor:pointer}#lade.fertig span{font-size:26px;animation:pu 1.1s infinite alternate}@keyframes pu{to{opacity:.45}}#lade span{font:600 20px var(--s)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <canvas id="bild"></canvas><canvas id="ov"></canvas>
@@ -133,7 +133,7 @@ button,a,input,label{touch-action:manipulation}.nurtipp{display:none!important}.
 @media(max-height:520px){#chef{top:112px;width:200px;grid-template-columns:1fr}#chef span{display:none}#chefG{grid-column:1}#funk{max-width:210px}#hilfe{top:170px;max-width:230px}#steuer{display:none}#mM{flex-wrap:nowrap}#mM .wahl{font-size:14px;padding-left:8px;padding-right:8px}}
 /* Handy: nur das Nötige, und nichts unter den Daumen */
 .tipp #fahrt,.tipp #kr,.tipp #schad{display:none}.tipp #hp{height:28px}.tipp #hpT{font-size:23px;line-height:28px}.tipp #boni{font-size:16px;min-height:0}.tipp #hilfe small{display:none}
-@media(orientation:portrait){.tipp #unten{top:70px;bottom:auto;left:18px;width:146px;gap:4px}.tipp #boni{order:9}.tipp #funk{top:134px;max-width:200px}.tipp #hilfe{top:196px;max-width:72vw}.tipp #gross{top:31%}.tipp #gA{font-size:min(9vw,44px)}.tipp #gB{font-size:17px;padding:0 20px}.tipp #chef{top:112px;left:18px;width:calc(100vw - 160px);transform:none}.tipp #kopf small{font-size:12px;white-space:nowrap}}
+@media(orientation:portrait){.tipp #unten{top:70px;bottom:auto;left:18px;width:146px;gap:4px}.tipp #boni{order:9}.tipp #funk{top:134px;max-width:200px}.tipp #hilfe{top:214px;max-width:76vw}.tipp #gross{top:268px}.tipp #feed{max-height:62px;overflow:hidden}.tipp #gA{font-size:min(9vw,44px)}.tipp #gB{font-size:17px;padding:0 20px}.tipp #chef{top:112px;left:18px;width:calc(100vw - 160px);transform:none}.tipp #kopf small{font-size:12px;white-space:nowrap}}
 @media(orientation:landscape){.tipp #feed{top:74px;right:134px;font-size:13px}.tipp #hilfe{top:128px;max-width:290px}.tipp #gA{font-size:38px}.tipp #gross{top:30%}}
 #fahrt{white-space:nowrap}@media(max-width:700px){#fahrt{gap:8px}#fahrt b{font-size:26px;min-width:84px}}
 </style>
@@ -147,6 +147,6 @@ button,a,input,label{touch-action:manipulation}.nurtipp{display:none!important}.
 <div id="wdh" hidden><b>Letzter Abschuss</b><span><strong id="wN_"></strong> gegen <strong id="wO"></strong></span></div>
 <div id="pause" class="deckel" hidden><div class="karte"><h2>Feuerpause</h2><label>Geräusche<input id="oT" type="range" min="0" max="1" step=".05"></label><label>Musik<input id="oM" type="range" min="0" max="1" step=".05"></label><label>Maus-Tempo<input id="oS" type="range" min=".3" max="2.5" step=".1"></label><label>Grafik (links: automatisch)<input id="oG" type="range" min="-1" max="3" step="1"></label><label class="nurtipp">Einfache Steuerung<input id="oE" type="checkbox"></label><label class="nurtipp">Automatisch feuern<input id="oA" type="checkbox"></label><label>Bildrate anzeigen<input id="oF" type="checkbox"></label><label>Weniger Wackeln und Blitzen<input id="oR" type="checkbox"></label><button class="gross" id="weiter" type="button">Weiter</button><button class="neben" id="raus" type="button">Einsatz abbrechen</button></div></div>
 <div id="ende" class="deckel" hidden><div class="karte"><h2 id="eT"></h2><p id="eS"></p><div id="eP"></div><div id="eB"></div><div id="eW"></div><div id="eL"></div><button class="gross" id="nochmal" type="button">Nächster Einsatz</button><button class="neben" id="zurueck" type="button">In die Werkstatt</button></div></div>
-<script type="module" src="./src/spiel.js?v=11"></script>
+<script type="module" src="./src/spiel.js?v=12"></script>
 <script src="../daddelbude/album.js" defer></script>
 </body></html>

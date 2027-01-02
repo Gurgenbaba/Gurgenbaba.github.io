@@ -3,9 +3,9 @@ import { Vector3 as V, Quaternion as Q } from 'three';
 import { Kern, Panzer, DT } from './kern.js';
 import { geschuetze } from './koloss.js';
 const r2 = x => Math.round(x * 100), r3 = x => Math.round(x * 1000), r4 = x => Math.round(x * 10000), kl = (x, a, b) => x < a ? a : x > b ? b : x, wi = a => Math.atan2(Math.sin(a), Math.cos(a)), a1 = new V(), a2 = new V(), q1 = new Q(), q2 = new Q(), OB = new V(0, 1, 0);
-const FL = ['schild', 'schutz', 'wumms', 'turbo', 'nebel', 'schirm', 'emp', 'brand'], DU = ['lade', 'hitze', 'heiss', 'cd', 'wumms', 'turbo', 'nebel', 'macht', 'schild', 'schutz', 'auf', 'emp', 'tot', 'platte'];
+const FL = ['schild', 'schutz', 'wumms', 'turbo', 'nebel', 'schirm', 'emp', 'brand'], DU = ['lade', 'hitze', 'heiss', 'cd', 'wumms', 'turbo', 'nebel', 'macht', 'schild', 'schutz', 'auf', 'emp', 'tot', 'platte', 'pt'];
 // Nur gleiche Fassungen dürfen zusammen spielen. Bei Änderungen an Werten oder Paketen hochzählen
-export const NETZ = 1;
+export const NETZ = 2;
 // ---------- Server: einpacken ----------
 function wert(K, v, e) {
   if (v == null || typeof v === 'string' || typeof v === 'boolean') return v; if (typeof v === 'number') return Math.round(v * 1000) / 1000; if (v.isVector3) return { V: [r2(v.x), r2(v.y), r2(v.z)] }; if (v instanceof Panzer) return { P: v.id };
@@ -18,14 +18,14 @@ export class Packer {
   sammle() { for (const e of this.K.ev) { if (e.a === 'krater' && e.ok) { this.krater.push([r2(e.x), r2(e.z), r2(e.r), r2(e.tf)]); if (this.krater.length > 500) this.krater.shift(); } const o = {}; for (const k in e) { const w = k === 'a' ? e.a : wert(this.K, e[k], e); if (w !== undefined) o[k] = w; } if (ALLEIN.has(e.a)) o.nur = e.p?.id; this.ev.push(o); } this.K.ev.length = 0; }
   panzer(p) { const f = FL.reduce((s, k, i) => s | ((k === 'brand' ? p.brand : p[k] > 0) ? 1 << i : 0), 0) | (p.ein.feuer ? 256 : 0) | (p.auf > 0 ? 512 : 0) | (p.kt[0] > 0 ? 1024 : 0) | (p.kt[1] > 0 ? 2048 : 0) | (p.draussen && this.K.t - p.draussen < .2 ? 4096 : 0) | (p.tot ? 8192 : 0) | (p.wut ? 16384 : 0); if (p.tot) return [f]; return [f, r2(p.p.x), r2(p.p.y), r2(p.p.z), r4(p.q.x), r4(p.q.y), r4(p.q.z), r4(p.q.w), r2(p.v.x), r2(p.v.y), r2(p.v.z), r2(p.w.x), r2(p.w.y), r2(p.w.z), r3(p.turm), r3(p.nick), r2(p.ks[0]), r2(p.ks[1]), Math.round(p.hp * 10)]; }
   neben(p) { return [p.kills, p.tode, p.schaden | 0, p.platte | 0, p.st | 0, p.bonus | 0, p.serie | 0, p.platz > 0 ? p.platz : 0, p.bot ? 1 : 0, p.zug ? p.zug.an ? p.zug.an.id : -2 : -1, p.zug && !p.zug.an ? [r2(p.zug.m.x), r2(p.zug.m.y), r2(p.zug.m.z)] : 0]; }
-  du(p) { return [...DU.map(k => r2(p[k] > 1e6 ? 1e6 : p[k] || 0)), r2(p.kt[0]), r2(p.kt[1]), r2(p.kh[0]), r2(p.kh[1]), ...['motor', 'turm', 'lade'].map(k => r2(p.mo[k].t))]; }
+  du(p) { return [...DU.map(k => r2(p[k] > 1e6 ? 1e6 : p[k] || 0)), r2(p.kt[0]), r2(p.kt[1]), r2(p.kh[0]), r2(p.kh[1]), ...['motor', 'turm', 'lade'].map(k => r2(p.mo[k].t)), p.pa ? p.pa.id : -1]; }
   schuss(b) { return [b.id, b.w, b.von.id, r2(b.p.x), r2(b.p.y), r2(b.p.z), r2(b.v.x), r2(b.v.y), r2(b.v.z), b.W.g, b.fest ? 1 : 0, b.rest ? r2(b.rest) : 0]; }
   // voll: alles, auch was sich nicht geändert hat, für neue Mitspieler
   bild(voll) {
     const K = this.K, o = { a: 's', t: Math.round(K.t * 1000), p: K.pz.map(p => this.panzer(p)) }, neu = (k, v) => { const s = JSON.stringify(v); if (voll || this.alt[k] !== s) { o[k] = v; if (!voll) this.alt[k] = s; } };
     const x = {}; K.pz.forEach((p, i) => { const n = this.neben(p), s = JSON.stringify(n); if (voll || this.x[i] !== s) { x[i] = n; if (!voll) this.x[i] = s; } }); if (Object.keys(x).length) o.x = x;
     if (voll) { o.s = K.schuss.map(b => this.schuss(b)); o.ab = K.pz.map(p => p.tl.map((t, i) => t.ab ? i : -1).filter(i => i >= 0)); o.kr = this.krater; } else {
-      const jetzt = new Map(), s = [], u = [], w = []; for (const b of K.schuss) { const m = `${b.pr}|${b.fest ? 1 : 0}`; jetzt.set(b.id, m); const a = this.da.get(b.id); if (a === undefined) s.push(this.schuss(b)); else if (a !== m || b.fx?.lenk) u.push(this.schuss(b)); } for (const i of this.da.keys()) if (!jetzt.has(i)) w.push(i); this.da = jetzt; if (s.length) o.s = s; if (u.length) o.u = u; if (w.length) o.w = w; if (this.ev.length) { o.e = this.ev; this.ev = []; }
+      const jetzt = new Map(), s = [], u = [], w = []; for (const b of K.schuss) { const m = `${b.pr}|${b.fest ? 1 : 0}`; jetzt.set(b.id, m); const a = this.da.get(b.id); if (a === undefined) s.push(this.schuss(b)); else if (a !== m || b.zl) u.push(this.schuss(b)); } for (const i of this.da.keys()) if (!jetzt.has(i)) w.push(i); this.da = jetzt; if (s.length) o.s = s; if (u.length) o.u = u; if (w.length) o.w = w; if (this.ev.length) { o.e = this.ev; this.ev = []; }
     }
     const Z = K.zone, T = K.tornado, L = K.law, J = K.jagd; neu('g', [...K.punkte, r2(K.wasser), K.stufe, K.glatt, K.lage, Math.ceil(K.naechst), K.lebend || 0, J ? J.leben : 0, J ? J.sieg : 0, J && J.kommt > 0 ? 1 : 0]); neu('zo', Z ? [Z.x, Z.z, Z.r, Z.nx, Z.nz, Z.nr, Z.t].map(r2).concat(Z.zu) : 0); neu('to', T ? [r2(T.x), r2(T.y), r2(T.z)] : 0); neu('la', L ? [L.r, r2(L.s)] : 0);
     neu('bl', K.blitze.map(b => [r2(b.x), r2(b.z), r2(b.t), r2(b.rad)])); neu('ki', K.kisten.map(c => [c.id, c.typ, r2(c.x), r2(c.y), r2(c.z), c.hoch > 0 ? 1 : 0])); neu('mi', K.minen.map(m => [m.id, r2(m.x), r2(m.y), r2(m.z), m.von.id, m.s > 0 ? 1 : 0])); neu('gl', K.glut.map(g => [r2(g.x), r2(g.y), r2(g.z), r2(g.r), Math.ceil(g.t)])); neu('ja', K.jabos.map(j => [j.id, r2(j.zx), r2(j.zz), r3(j.r), Math.round(j.t * 4) / 4]));
@@ -53,7 +53,7 @@ export class NetzKern extends Kern {
       if (p.tot || !p.S_) { p.tot = 0; p.p.copy(s.p); p.q.copy(s.q); p.v.copy(s.v); p.w.copy(s.w); p.ks[0] = s.ks[0]; p.ks[1] = s.ks[1]; p.pp = null; if (!l) this.hist.length = 0; } p.S_ = s;
       if (!l) this.richten(p, s); });
     for (const i in o.x || {}) { const p = this.P(+i), n = o.x[i]; if (!p) continue; [p.kills, p.tode, p.schaden, , p.st, p.bonus, p.serie] = n; if (this.vonS[i]) p.platte = n[3]; p.platz = n[7] || undefined; p.bot = !!n[8]; p.zug = n[9] === -1 ? null : n[9] === -2 ? { m: new V(...n[10].map(c)), t: 1 } : { an: this.P(n[9]), t: 1 }; }
-    if (o.du) { const p = this.pz[0], d = o.du; DU.forEach((k, i) => { p[k] = c(d[i]); }); const j = DU.length; p.kt[0] = c(d[j]); p.kt[1] = c(d[j + 1]); p.kh[0] = c(d[j + 2]); p.kh[1] = c(d[j + 3]); ['motor', 'turm', 'lade'].forEach((k, i) => { p.mo[k].t = c(d[j + 4 + i]); }); }
+    if (o.du) { const p = this.pz[0], d = o.du; DU.forEach((k, i) => { p[k] = c(d[i]); }); const j = DU.length; p.kt[0] = c(d[j]); p.kt[1] = c(d[j + 1]); p.kh[0] = c(d[j + 2]); p.kh[1] = c(d[j + 3]); ['motor', 'turm', 'lade'].forEach((k, i) => { p.mo[k].t = c(d[j + 4 + i]); }); p.pa = d[j + 7] >= 0 ? this.P(d[j + 7]) : null; }
     for (const a of o.s || []) this.schuss.push(this.kugel(a)); for (const a of o.u || []) { const b = this.schuss.find(b => b.id === a[0]), n = this.kugel(a); if (b) Object.assign(b, { p: n.p, v: n.v, fest: n.fest, rest: n.rest }); } if (o.w) { const W = new Set(o.w); this.schuss = this.schuss.filter(b => !W.has(b.id)); }
     if (o.ab) o.ab.forEach((L, i) => { const p = this.P(i); for (const k of L) if (p.tl[k]) p.tl[k].ab = 1; p.zaehlT(); });
     if (o.g) { const g = o.g; this.punkte = this.dreh ? [g[1], g[0]] : [g[0], g[1]]; this.wasserS = c(g[2]); [, , , this.stufe, this.glatt, this.lage, this.naechst, this.lebend] = g; if (this.jagd) { this.jagd.leben = g[8]; this.jagd.sieg = g[9]; if (!g[10]) this.jagd.kommt = 0; } }

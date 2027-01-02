@@ -14,7 +14,7 @@ export const EFFEKT = {
   quer: { name: 'Querschläger', text: 'Geschosse prallen bis zu dreimal ab', f: 0xffd070 },
   rad: { name: 'Große Ladung', text: '25 % größerer Explosionsradius', f: 0xff8a3a },
   glut: { name: 'Glutfeld', text: 'Der Boden brennt am Einschlag vier Sekunden weiter', f: 0xff4a10 },
-  lenk: { name: 'Suchkopf', text: 'Geschosse ziehen auf Gegner in der Nähe', f: 0xb0ff8a },
+  lenk: { name: 'Suchkopf', text: 'Erfasst Gegner fast doppelt so schnell. Die Flak lernt damit das Lenken', f: 0xb0ff8a },
   kuehl: { name: 'Wassermantel', text: 'Überhitzt 30 % später', f: 0x8ad0ff },
   weit: { name: 'Langer Lauf', text: 'Geschosse fliegen 20 % schneller und weiter', f: 0xd8e0ff },
   krit: { name: 'Präzisionslauf', text: 'Jeder sechste Treffer macht doppelten Schaden', f: 0xff3a5a },

@@ -4,7 +4,9 @@ import { Karte, R, zufall } from './karte.js';
 import { FAHR, WAFFE, SCHWER, TEIL, MODUL, PANZERUNG, KOLOSS } from './regeln.js';
 import { denke } from './bots.js';
 import { CREW } from './ausbau.js';
-import { laufe, kommt } from './koloss.js';
+import { laufe, kommt, geschuetze, weltOrt } from './koloss.js';
+// Lenkwaffen: So viele Sekunden muss das Fadenkreuz auf dem Gegner bleiben, bis er erfasst ist
+export const PEIL = { rak: 1.4, blitz: 1.6 }, peilZeit = p => p.koloss ? 0 : p.waffe === 'rak' ? PEIL.rak * (p.fx.lenk ? .55 : 1) : p.waffe === 'zwil' ? p.fx.lenk ? 1.1 : 0 : PEIL[p.waffe] || 0;
 export const DT = 1 / 60, GRAV = 21;
 const kl = (x, a, b) => x < a ? a : x > b ? b : x, wi = a => Math.atan2(Math.sin(a), Math.cos(a));
 const a1 = new V(), a2 = new V(), a3 = new V(), a4 = new V(), a5 = new V(), a6 = new V(), n0 = new V(), b1 = new V(), b2 = new V(), XA = new V(1, 0, 0), q2 = new Q(), q1 = new Q(), OBEN = new V(0, 1, 0);
@@ -14,7 +16,7 @@ const MG = { dmg: .75, rad: 0, v: 130, g: 2 };
 const WEICH = new Set(['scheune', 'huette', 'holz', 'wagen', 'ballen']);
 export class Panzer {
   // Wirkung der Teile, die noch dran sind
-  modulNeu() { for (const k in this.mo) Object.assign(this.mo[k], { hp: this.mo[k].m, t: 0, i: 0, von: null }); this.ks[0] = this.ks[1] = 0; this.auf = this.dz = this.emp = this.kfest = this.seit_ = 0; this.brand = null; this.rep = 0; this.rest = 0; this.faul = 0; this.gang = 1; this.schalt = this.sk = this.last = this.pf = 0; }
+  modulNeu() { for (const k in this.mo) Object.assign(this.mo[k], { hp: this.mo[k].m, t: 0, i: 0, von: null }); this.ks[0] = this.ks[1] = 0; this.pt = this.pv = 0; this.pa = this.ps = null; this.auf = this.dz = this.emp = this.kfest = this.seit_ = 0; this.brand = null; this.rep = 0; this.rest = 0; this.faul = 0; this.gang = 1; this.schalt = this.sk = this.last = this.pf = 0; }
   setzT(L) { this.tl = L.filter(t => TEIL[t.i]).map(t => ({ ...t, T: TEIL[t.i], hp: TEIL[t.i].hp, ab: 0 })); this.zaehlT(); }
   zaehlT() { const n = this.n = { ersatz: 0, flick: 0, stachel: 0, duese: 0, ableiter: 0, mg: 0, optik: 0, lader: 0 }; for (const t of this.tl) if (!t.ab && t.i in n && n[t.i] < t.T.max) n[t.i]++; }
   constructor(o, i) {
@@ -120,7 +122,7 @@ export class Kern {
       if (p.bot && !this.ende) denke(this, p, dt);
       for (const s of [0, 1]) { if (p.kt[s] > 0) { p.kt[s] -= dt * (1 + .3 * p.n.ersatz + .3 * (p.crew.petrov || 0)) * (p.v.lengthSq() < 4 ? 1.5 : 1); if (p.kt[s] <= 0) { p.kt[s] = 0; p.kh[s] = p.khM; p.ki[s] = 6; this.melde('ganz', { p, s, x: p.p.x, y: p.p.y, z: p.p.z }); } } else { if (p.ki[s] > 0) p.ki[s] -= dt; if (p.kh[s] < p.khM && this.t - (p.lt || -9) > 3) p.kh[s] = Math.min(p.khM, p.kh[s] + 5 * dt); } } if (p.n.flick && this.t - (p.lt || -9) > 5 && p.hp < p.F.hp) p.hp = Math.min(p.F.hp, p.hp + 1.6 * p.n.flick * dt); if (p.rep > 0) { p.rep -= dt; p.hp = Math.min(p.F.hp, p.hp + 13 * dt); }
       for (const k of ['schutz', 'schild', 'wumms', 'turbo', 'cd', 'lade', 'nebel']) if (p[k] > 0) p[k] -= dt;
-      this.module(p, dt); if (p.tot) continue; this.kraft(p); for (let i = 0; i < 2; i++) this.fahre(p, dt / 2); this.turm(p, dt); this.feuer(p, dt); this.gewicht(p);
+      this.module(p, dt); if (p.tot) continue; this.kraft(p); for (let i = 0; i < 2; i++) this.fahre(p, dt / 2); this.turm(p, dt); this.peile(p, dt); this.feuer(p, dt); this.gewicht(p);
       if (p.p.y + .5 < this.wasser) { p.tief = (p.tief || 0) + dt; if (p.p.y + 1.1 < this.wasser) this.treff(p, null, 13 * dt, 'wasser'); } else p.tief = 0;
       if (p.macht > 0) { p.macht -= dt; p.mt = (p.mt || 0) - dt; if (p.mt <= 0) { p.mt = 1.5; let b, bd = 1e9; for (const o of this.pz) if (!o.tot && this.feind(p, o)) { const d = o.p.distanceTo(p.p); if (d < bd) { bd = d; b = o; } } if (b) this.blitze.push({ x: b.p.x + b.v.x * .5, z: b.p.z + b.v.z * .5, t: .8, dmg: 30, rad: 5.5, von: p, art: 'ari' }); } }
     }
@@ -208,11 +210,20 @@ export class Kern {
     p.turm = y; p.nick = kl(n, -.8, 1.3); } p.dt = Math.abs(wi(p.turm - alt)) / dt;
     const cn = Math.cos(p.nick); p.rohr.set(Math.sin(p.turm) * cn, Math.sin(p.nick), Math.cos(p.turm) * cn).applyQuaternion(p.q); p.muend.copy(o).addScaledVector(p.rohr, p.koloss ? 2.75 * g : Math.min((LANG[p.waffe] || 2.75) * g, Math.max(.9 * g, o.distanceTo(p.ein.ziel) - .6)));
   }
+  // Wo eine Rakete hin soll. Beim Brutrax ist das sein nächstes Geschütz
+  peilOrt(z, von, o) { o.copy(z.p); o.y += .5 * z.g; if (z.koloss) { let m = 1e9; for (const t of geschuetze(z)) if (!t.ab) { weltOrt(this, z, t, a5); const d = a5.distanceTo(von); if (d < m) { m = d; o.copy(a5); } } o.y += .8; } return o; }
+  // Anpeilen: Nur wer das Fadenkreuz lange genug auf dem Gegner hält, hat ihn erfasst. Nebel und Deckung brechen ab
+  peile(p, dt) {
+    const zeit = peilZeit(p); if (!zeit || this.ende) { p.pt = 0; p.pa = null; return; } const o = a3.copy(p.p); o.y += 1.1 * p.g; const r = a4.copy(p.ein.ziel).sub(o).normalize();
+    const im = (z, w) => { if (z.tot || z.nebel > 0 || z.schutz > 0) return 9; this.peilOrt(z, p.p, a6).sub(o); const d = a6.length(); if (d > 100 || d < 4) return 9; const a = Math.acos(kl(a6.dot(r) / d, -1, 1)); if (a > w + (z.koloss ? 5 : 2) / d) return 9; return this.k.sicht(o.x, o.y, o.z, z.p.x, z.p.y + (z.koloss ? 4 : .9), z.p.z) ? a : 9; };
+    if (p.pa) { if (im(p.pa, p.pt >= 1 ? .13 : .05) < 9) { p.pv = 0; if (p.pt < 1) { p.pt = Math.min(1, p.pt + dt / zeit); if (p.pt >= 1) this.melde('erfasst', { p: p.pa, von: p, x: p.pa.p.x, y: p.pa.p.y, z: p.pa.p.z }); } } else if ((p.pv += dt) > .45 || p.pa.tot || p.pa.nebel > 0) { p.pa = null; p.pt = 0; } return; }
+    p.pt = p.pv = 0; let m = 9; for (const z of this.pz) if (z !== p && this.feind(p, z)) { const a = im(z, .03); if (a < m) { m = a; p.pa = z; } }
+  }
   feuer(p, dt) {
     const W = p.W, w = p.waffe; if (W.hitze) { if (p.heiss > 0) p.heiss -= dt; p.hitze = Math.max(0, p.hitze - (p.ein.feuer && p.heiss <= 0 ? 0 : .5) * dt); }
     if (p.n.mg && !this.ende) this.dachMG(p, dt); if (p.dz > 0 && (p.dz -= dt) <= 0 && !this.ende) this.abschuss(p, .3);
     if (W.auf) { if (p.ein.feuer && p.lade <= 0 && !this.ende) { if (!p.auf) this.melde('lade_', { p, x: p.p.x, y: p.p.y, z: p.p.z }); p.auf += dt; if (p.auf < W.auf) return; p.auf = 0; } else { p.auf = Math.max(0, p.auf - dt * 2); return; } }
-    if (p.rest > 0) { if ((p.rt -= dt) > 0) return; p.rest--; p.rt = W.takt; } else { if (!p.ein.feuer || p.lade > 0 || p.heiss > 0 || this.ende) return; p.lade = W.lade * (1 - .04 * p.n.lader) * (p.crew.haas && p.hp < p.F.hp * .4 ? 1 - .14 * p.crew.haas : 1); p.erst = p.crew.okafor && this.t - p.seit_ > 5 ? 1 + .25 * p.crew.okafor : 1; p.seit_ = this.t; if (W.salve) { p.rest = W.salve - 1; p.rt = W.takt; } } p.schutz = 0; if (p.nebel > 0) p.nebel = Math.min(p.nebel, .4); if (W.hitze) { p.hitze += W.hitze; if (p.hitze >= 1) { p.heiss = 1.8; this.melde('heiss', { p }); } }
+    if (p.rest > 0) { if ((p.rt -= dt) > 0) return; p.rest--; p.rt = W.takt; } else { if (!p.ein.feuer || p.lade > 0 || p.heiss > 0 || this.ende) return; p.ps = p.pt >= 1 ? p.pa : null; if (p.waffe !== 'zwil') { p.pt = 0; p.pa = null; } p.lade = W.lade * (1 - .04 * p.n.lader) * (p.crew.haas && p.hp < p.F.hp * .4 ? 1 - .14 * p.crew.haas : 1); p.erst = p.crew.okafor && this.t - p.seit_ > 5 ? 1 + .25 * p.crew.okafor : 1; p.seit_ = this.t; if (W.salve) { p.rest = W.salve - 1; p.rt = W.takt; } } p.schutz = 0; if (p.nebel > 0) p.nebel = Math.min(p.nebel, .4); if (W.hitze) { p.hitze += W.hitze; if (p.hitze >= 1) { p.heiss = 1.8; this.melde('heiss', { p }); } }
     this.abschuss(p, 1); if (p.fx.dopp) p.dz = .16;
   }
   abschuss(p, fak) {
@@ -227,7 +238,7 @@ export class Kern {
       for (const o of this.k.dinge) if (!o.weg && o.max) { a1.set(o.x - m.x, 0, o.z - m.z); const d = a1.length(); if (d < 13 + o.hx && a1.normalize().dot(r) > .75) this.kratz(o, 26, p); } return;
     }
     const v = r.clone(); if (w === 'hagel') { v.x += (this.w() - .5) * .032; v.y += (this.w() - .5) * .024; v.z += (this.w() - .5) * .032; v.normalize(); } if (w === 'rak' || fak < 1) { const e = w === 'rak' ? .026 : .012, x = this.w() * 6.283, q = Math.sqrt(this.w()) * e; a1.set(-r.z, 0, r.x).normalize(); a2.crossVectors(a1, r); v.addScaledVector(a1, Math.cos(x) * q).addScaledVector(a2, Math.sin(x) * q).normalize(); } v.multiplyScalar(W.v * (1 + .07 * p.n.optik)); const ab = m.clone(); if (w === 'zwil') { p.seite = -(p.seite || 1); a1.set(-r.z, 0, r.x).normalize(); ab.addScaledVector(a1, p.seite * .2 * p.g); }
-    this.schuss.push({ id: ++this.nr, w, W, von: p, p: ab, v, t: 0, pr: 0, fx: p.fx, erst: p.erst });
+    const zl = p.ps && !p.ps.tot ? p.ps : null; if (zl && w === 'rak') { const s = v.length(); v.y += s * .5; v.setLength(s); } this.schuss.push({ id: ++this.nr, w, W: zl ? { ...W, g: 0, dmg: W.dmg * (w === 'rak' ? .74 : 1) } : W, von: p, p: ab, v, t: 0, pr: 0, fx: p.fx, erst: p.erst, zl, zh: w === 'rak' ? 1 : 0 });
   }
   // Schienengeschütz: eine gerade Linie durch alles, was im Weg steht
   strahl(p, W) {
@@ -269,7 +280,8 @@ export class Kern {
         if (b.t > 3.3 || this.k.triff(b.p.x, b.p.y, b.p.z)) { this.einschlag(b, null, null); } continue;
       }
       if (b.t > (b.w === 'haken' ? .56 * (b.von.weite || 1) : 3)) { b.weg = 1; continue; } b.v.y -= W.g * dt; if (this.tornado) { const T = this.tornado, dx = T.x - b.p.x, dz = T.z - b.p.z, d = Math.hypot(dx, dz); if (d < 16) { b.v.x += -dz / d * 90 * dt; b.v.z += dx / d * 90 * dt; } }
-      if (b.fx?.lenk && b.t > .08) { let z = null, m = 46; const s = b.v.length(); for (const p of this.pz) if (!p.tot && this.feind(b.von, p) && !(p.nebel > 0)) { a1.copy(p.p).sub(b.p); const d = a1.length(); if (d < m && a1.dot(b.v) / d / s > .9) { m = d; z = p; } } if (z) { a1.copy(z.p).sub(b.p).normalize(); a1.y += .02; b.v.multiplyScalar(1 / s).lerp(a1, Math.min(1, 3.4 * dt)).normalize().multiplyScalar(s); } }
+      // Lenken: Raketen steigen erst und stoßen dann von oben aufs Dach
+      if (b.zl && b.t > .08) { const z = b.zl; if (z.tot || z.nebel > 0) b.zl = null; else { const s = b.v.length(); this.peilOrt(z, b.p, a1).addScaledVector(z.v, Math.min(.5, z.p.distanceTo(b.p) / s * .5)).sub(b.p); const L = Math.hypot(a1.x, a1.z); if (b.zh && L > 13) a1.y += Math.min(13, L * .38); else b.zh = 0; b.v.multiplyScalar(1 / s).lerp(a1.normalize(), Math.min(1, (b.zh ? 4 : 8) * dt)).normalize().multiplyScalar(s); } }
       const L = b.v.length() * dt, n = Math.ceil(L / .7); const alt = a4.copy(b.p);
       schritte: for (let i = 0; i < n; i++) {
         b.p.addScaledVector(b.v, dt / n);
