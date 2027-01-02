@@ -1,8 +1,8 @@
 // Das Klohaus: Stockwerke, Kabinen, Rohre, Kessel auf dem Dach, Kasse
 import * as THREE from 'three';
-import {Satz,Kleber,m,rund,bildTex} from './bau.js?v=5';
-import {LED} from './texte.js?v=5';
-import {FH,SOCKEL,ZS,ZT,ZG,RX,AX,WX,KX,ZQ,kabX,kabY} from './kern.js?v=5';
+import {Satz,Kleber,m,rund,bildTex} from './bau.js?v=6';
+import {LED} from './texte.js?v=6';
+import {FH,SOCKEL,ZS,ZT,ZG,RX,AX,WX,KX,ZQ,kabX,kabY} from './kern.js?v=6';
 const P=Math.PI;
 /* Kachelfarben je Standort: Grund, Fuge, Muster, zweite Musterfarbe */
 const KACHEL=[['#e8c9a0','#b98d5c','#c46a2b','#7a4a22','blume'],['#b9cfae','#7f9a76','#3f7a52','#e9dfb0','rand'],['#f1b9c6','#c07d90','#e0457b','#7a2b6a','blume'],['#e9ecef','#aab4be','#2f77b8','#e0503a','schach'],['#f6dc8a','#c9a33e','#d8432f','#3f7fb0','karo'],['#cfe0ee','#8ba3bd','#2c4f8f','#d9a93a','ritter'],['#d8dde6','#98a2b3','#5a6b8c','#56d0d8','sechs'],['#6e2a26','#35100f','#e0662a','#ffb03a','karo']];
@@ -20,7 +20,7 @@ export const SCHUESSEL=[['Blecheimer','#8f9aa3',.7,.45,'#d19a5a'],['Porzellan','
 export const stufe=(l,a)=>a.filter(x=>l>=x).length;
 export class Haus{
  constructor(sz){this.sz=sz;const g=this.g=new THREE.Group();sz.add(g);const S=(n,geo,mat,max,a,b)=>this.s[n]=new Satz(g,geo,mat,max,a,b);this.s={};
-  const std=o=>new THREE.MeshStandardMaterial(o);this.keramik=std({roughness:.12});this.sitzM=std({roughness:.3});const holz=this.holz=std({roughness:.5}),met=std({roughness:.28,metalness:.95}),matt=std({roughness:.9}),nass=std({roughness:.12,metalness:0}),hell=new THREE.MeshBasicMaterial();this.hell=hell;
+  const std=o=>new THREE.MeshStandardMaterial(o);this.keramik=std({roughness:.12});this.sitzM=std({roughness:.3});const holz=this.holz=std({roughness:.5}),met=std({roughness:.28,metalness:.95}),matt=std({roughness:.9}),nass=std({roughness:.2,metalness:0}),hell=new THREE.MeshBasicMaterial();this.hell=hell;
   const lathe=(a,n=24)=>new THREE.LatheGeometry(a.map(p=>new THREE.Vector2(...p)),n);
   {const k=new Kleber().add(lathe([[0,0],[.17,0],[.18,.03],[.125,.1],[.135,.2],[.24,.33],[.262,.38],[.255,.4],[.215,.4],[.2,.34],[.12,.22],[0,.2]]),0xffffff,0,0,.06,0,0,0,.92,1,1.18).add(rund(.46,.36,.2,.06),0xffffff,0,.62,-.3).add(rund(.5,.06,.24,.025),0xffffff,0,.825,-.3).k(.2,.3,.2,0xffffff,0,.25,-.24);S('topf',k.geo(),this.keramik,20)}
   {const t=new THREE.TorusGeometry(.2,.045,10,26).rotateX(P/2);t.scale(.95,.6,1.2);const d=new THREE.CylinderGeometry(.24,.24,.03,24);d.scale(.95,1,1.15);S('sitz',new Kleber().add(t,0xffffff,0,.415,.06).add(d,0xffffff,0,.68,-.17,P/2-.12).geo(),this.sitzM,20)}
@@ -31,7 +31,7 @@ export class Haus{
   S('herz',(()=>{const s=new THREE.Shape();s.moveTo(0,-.09);s.bezierCurveTo(-.15,.02,-.08,.13,0,.05);s.bezierCurveTo(.08,.13,.15,.02,0,-.09);return new THREE.ExtrudeGeometry(s,{depth:.012,bevelEnabled:false})})(),hell,20,false,false);
   S('lampe',new THREE.SphereGeometry(.06,12,8),hell,80,false,false);S('rolle',new Kleber().z(.1,.1,.15,0xffffff,0,0,0,0,0,P/2,18).geo(),matt,20);S('kern',new THREE.CylinderGeometry(.035,.035,.17,10).rotateZ(P/2),matt,20);
   {const k=new Kleber();for(let i=0;i<7;i++){const a=i*2.4,r=.05+.025*i;k.b(.1,0xffffff,Math.cos(a)*r,0,Math.sin(a)*r,.6+.5*((i*37)%10)/10,.16,.6+.5*((i*53)%10)/10,8)}S('fleck',k.geo(),nass,200,false)}
-  S('haufen',new Kleber().add(new THREE.TorusGeometry(.11,.06,10,18).rotateX(P/2),0xffffff,0,.05,0).add(new THREE.TorusGeometry(.07,.05,10,16).rotateX(P/2),0xffffff,0,.13,0).b(.055,0xffffff,0,.2,0,1,1.3,1).geo(),nass,40);
+  S('haufen',new Kleber().add(new THREE.TorusGeometry(.11,.06,10,18).rotateX(P/2),0xffffff,0,.05,0).add(new THREE.TorusGeometry(.07,.05,10,16).rotateX(P/2),0xffffff,0,.13,0).b(.055,0xffffff,0,.2,0,1,1.3,1).geo(),nass,150);
   S('fliege',new THREE.SphereGeometry(.018,6,5),matt,80,false,false);S('wasser',new THREE.CylinderGeometry(.2,.2,.01,20),std({roughness:.03,metalness:.1}),20,false);
   S('geschenk',new Kleber().add(rund(.26,.2,.2,.03),0xffffff).k(.05,.21,.21,0xffe14a,0,0,0).b(.06,0xffe14a,-.05,.13,0,1.2,.7,.6).b(.06,0xffe14a,.05,.13,0,1.2,.7,.6).geo(),this.sitzM,20);
   // Stockwerksteile
@@ -78,11 +78,12 @@ export class Haus{
   for(const x of [AX,RX]){const o=x===RX?0:1;for(let f=0;f<st;f++){const y=f?SOCKEL+(f-1)*FH:0,hh=f?FH:SOCKEL;if(!o||f>0){if(!(o&&f===0))s.rohr.auf(m(null,x,y+(f?hh/2+.95:hh/2),ZG,0,0,0,1,f?hh-1.95:hh,1),'#fff')}s.ring.auf(m(null,x,SOCKEL+f*FH+.03,ZG),'#e0a85c');if(f<st-1)s.ring.auf(m(null,x,SOCKEL+f*FH+1.95,ZG),'#e0a85c');s.loch.auf(m(null,x,SOCKEL+f*FH+.012,ZG),'#241a14')}s.ring.auf(m(null,x,.05,x===RX?ZG:1.35),'#e0a85c')}
   // Kabinen
   for(const k of kern.kab){const x=kabX(k.i),y=kabY(k.i),e=k.neu,j=e<1?Math.max(.01,1+Math.sin(e*9)*Math.exp(-e*5)*.5-Math.exp(-e*9)):1,E=m(null,x,y,0,0,0,0,j),c=k.i%4,frei=kern.frei(k);
-   if(c===0)s.wand.auf(m(E,-.8,0,ZT-.78),this.fw);s.wand.auf(m(E,.8,0,ZT-.78),this.fw);s.pfosten.auf(m(E,0,0,ZT),this.fw);const wt=k.gast&&k.gast.st==='sitz'&&!k.gast.hock?Math.sin(t*42+k.i)*.015:0;s.tuer.auf(m(E,-.5,.62,ZT+.03,0,-k.tuer*1.95+wt),this.ft);if(k.tuer<.5)s.herz.auf(m(E,.02,.8,ZT+.065,0,0,0,1),'#3a1d12');
+   if(c===0)s.wand.auf(m(E,-.8,0,ZT-.78),this.fw);s.wand.auf(m(E,.8,0,ZT-.78),this.fw);s.pfosten.auf(m(E,0,0,ZT),this.fw);const wt=k.gast&&k.gast.st==='sitz'&&!k.gast.hock?Math.sin(t*42+k.i)*.015:0;if(!(k.kokel>3))s.tuer.auf(m(E,-.5,.62,ZT+.03,0,-k.tuer*1.95+wt),this.ft);if(k.tuer<.5&&!(k.kokel>3))s.herz.auf(m(E,.02,.8,ZT+.065,0,0,0,1),'#3a1d12');
    s.lampe.auf(m(E,0,1.86,ZT+.05),k.gast?'#ff3a20':frei?'#58e04a':'#ffb020',k.gast||!frei?2.2:1.9);
    if(!k.kaputt){s.topf.auf(m(E,0,0,ZS-.33));s.sitz.auf(m(E,0,0,ZS-.33),q[4]);s.knopf.auf(m(E,0,.87,ZS-.63));s.wasser.auf(m(E,0,.29+(k.zu?.1:0),ZS-.27),k.zu||k.dreck>.6?'#6b4a1c':'#8fd0e8')}else{s.topf.auf(m(E,.15,.05,ZS-.2,.5,.6,.7));for(let i=0;i<3;i++)s.haufen.auf(m(E,-.3+i*.3,0,-.9+i*.15,0,i,0,1.2),'#5d4020')}
    const pa=kern.lab('butler')?1:k.papier/kern.papMax;s.kern.auf(m(E,.68,.78,-.95),'#b98a52');if(k.papier>0)s.rolle.auf(m(E,.68,.78,-.95,0,0,0,1,.5+.75*pa,.5+.75*pa),kern.lab('nerz')?'#ffc83a':'#fff');
    const d=k.dreck;if(d>.12){const g=(d-.05)*1.15,f='#6a4a1e';s.fleck.auf(m(E,-.35,.02,-.45,0,1,0,g*1.5),f);if(d>.3)s.fleck.auf(m(E,.4,.02,-.75,0,2.4,0,g*1.35),f);if(d>.45){s.fleck.auf(m(E,.1,1.15,-1.985,P/2,.4,0,g*1.2),f);s.haufen.auf(m(E,.45,0,-.5,0,k.i,0,g*1.05),'#5d4020')}if(d>.65){s.fleck.auf(m(E,-.5,.65,ZT-.02,-P/2,2,0,g*.8),f);s.fleck.auf(m(E,-.05,.02,.15,0,3,0,g*1.5),f);s.haufen.auf(m(E,-.42,0,-.35,0,2,0,g*.9),'#6b4a24')}if(d>.55)for(let i=0;i<4;i++)s.fliege.auf(m(E,Math.sin(t*3.1+i*2+k.i)*.5,.8+Math.sin(t*4.3+i*1.7)*.35,-.5+Math.cos(t*2.7+i*2.3+k.i)*.4),'#141414')}
+   if(k.turm){const q=k.turm*(.55+.09*Math.min(5,k.zu));for(let i=0;i<5;i++)s.haufen.auf(m(E,Math.sin(t*2+i)*.02,.3+i*.42*q,ZS+.35,0,i*1.3+t*.4,0,(3.1-i*.5)*q),i%2?'#7a5426':'#6b4a20')}if(k.kokel>0)for(let i=0;i<3;i++)s.fleck.auf(m(E,-.3+i*.3,1.1+i*.2,-1.98,P/2,i,0,1.6*Math.min(1,k.kokel)),'#1a1410');
    if(k.fund)s.geschenk.auf(m(E,0,.75+Math.sin(t*4)*.08,.15,0,t*2),'#ff4f8a')}
   // Abwasser
   for(let f=0;f<st;f++){const y=SOCKEL+f*FH-.32;if(f===0&&0)continue;const n=Math.min(4,kern.kab.length-f*4);s.fall.auf(m(null,mx-.02,y,1.36,0,0,P/2,1,B-.1,1),'#fff');for(let i=0;i<=n;i++)s.muffe.auf(m(null,-3.1+i*1.6,y,1.36,0,P/2),'#e0a85c')}

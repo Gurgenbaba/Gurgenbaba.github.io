@@ -31,7 +31,7 @@ export const ORTE=[
 export const RANG=['Klomann','Bürstenschwinger','Brillenputzer','Spülmeister','Schüsselvogt','Abortfürst','Kanalgraf','Pottentat','Pottentat von Welt','Pottentat des Universums'];
 /* Ausbau. b = Grundpreis, w = Preissteigerung */
 export const UP=[
- {id:'kab',n:'Kabinen',b:20,w:3.3,max:18,t:'Noch eine Kabine. Ab der fünften wächst ein Stockwerk.'},
+ {id:'kab',n:'Kabinen',b:30,w:2.55,max:16,t:'Noch eine Kabine. Nach jeder vierten wächst ein Stockwerk.'},
  {id:'schu',n:'Schüssel',b:6,w:1.24,t:'Mehr Glanz, höherer Eintritt.'},
  {id:'werb',n:'Werbung',b:15,w:1.36,max:60,t:'Mehr Leute, die müssen. Oder denken, sie müssen.'},
  {id:'pap',n:'Papier',b:30,w:1.32,t:'Hält länger und kratzt weniger.'},
@@ -40,11 +40,35 @@ export const UP=[
  {id:'auto',n:'Automat',b:400,w:1.33,t:'Kaugummi, Kamm, Reue. Jeder kauft was.'}
 ];
 export const PERS=[
- {id:'putz',n:'Wischmopp-Willi',b:110,w:1.55,max:60,t:'Putzt Kabinen und füllt Papier nach.'},
+ {id:'putz',n:'Wischmopp-Willi',b:60,w:1.5,max:60,t:'Putzt Kabinen und füllt Papier nach.'},
  {id:'rohr',n:'Rohr-Rita',b:350,w:1.62,max:50,t:'Macht Rohre frei und Schüsseln heil.'},
  {id:'tuer',n:'Tür-Detlef',b:800,w:1.7,max:40,t:'Klopft Hocker raus und riecht Spione.'}
 ];
-export const ALLE=[...UP,...PERS];
+/* Imbiss: das Gericht bestimmt, was hinten rauskommt. s = Gewichte der Schissarten, c = Häufigkeit */
+export const SCHARF={id:'scharf',n:'Schärfe',b:40,w:1.5,max:25,t:'Mehr Unfälle, und jeder zahlt besser. Dafür brauchst du mehr Putzkräfte.'};
+export const GERICHT=[
+ {id:'eintopf',n:'Eintopf von gestern',o:0,c:1,s:{strahl:3,sprueh:3,scharf:2,kanone:2,eis:1},t:'Von allem etwas. Man weiß nie.'},
+ {id:'tee',n:'Kamillentee',o:0,c:0,s:{},t:'Ruhe im Haus. Ruf wächst 20 % schneller.'},
+ {id:'bohnen',n:'Bohnen-Triathlon',o:0,c:1.15,s:{strahl:10,kanone:1},t:'Kackstrahl! Gäste heben ab und fliegen ums Haus.'},
+ {id:'chili',n:'Chili „Notaufnahme“',o:0,c:1.15,s:{scharf:10,strahl:1},t:'Scharfer Schiss! Mit Feuer durchs Dach. Zahlt am besten.'},
+ {id:'muschel',n:'Muschelbüfett, Dienstag',o:1,c:1.5,s:{sprueh:10,strahl:1},t:'Sprühschiss! Trifft auch die Nachbarn. Und die Kamera.'},
+ {id:'kohl',n:'Kohl am Stück',o:1,c:1.15,s:{kanone:10,eis:1},t:'Kanonenschiss! Räumt die Schlange ab wie Kegel.'},
+ {id:'softeis',n:'Softeis ohne Ende',o:2,c:1,s:{eis:10,sprueh:1},t:'Softeis-Turm! Muss weggepömpelt werden, zahlt dreifach.'},
+ {id:'gold',n:'Steak mit Blattgold',o:4,c:.7,s:{gold:5,scharf:3},t:'Goldschiss! Selten, aber glänzt.'},
+ {id:'alles',n:'All you can scheiß',o:3,c:2,s:{strahl:4,scharf:4,sprueh:4,kanone:4,eis:2,gold:1},t:'Doppelt so oft. Alles. Gleichzeitig. Viel Glück.'}
+];
+/* w = Wert in Eintritten */
+export const SCHISS={strahl:{n:'KACKSTRAHL!',w:7},scharf:{n:'SCHARFER SCHISS!',w:10},sprueh:{n:'SPRÜHSCHISS!',w:5},kanone:{n:'KANONENSCHISS!',w:6},eis:{n:'SOFTEIS!',w:12},gold:{n:'GOLDSCHISS!',w:40}};
+/* Führungsetage: einmal eingestellt, für immer da, auch nach dem Neustart. Jeder lässt sich abschalten */
+export const AUTO=[
+ {id:'einkauf',n:'Einkäufer Egon',o:0,k:50,t:'Kauft Ausbau von allein.'},{id:'kessel',n:'Kesselwart Kuno',o:0,k:90,t:'Zieht die Große Spülung von allein.'},
+ {id:'personal',n:'Personalchefin Petra',o:0,k:130,t:'Stellt Leute ein und befördert sie.'},{id:'sitzung',n:'Sitzungsleiter Siggi',o:1,k:30,t:'Betreut Endgegner auf der Schüssel.'},
+ {id:'labor',n:'Professor Pipette',o:1,k:45,t:'Forscht durch, ohne Mittagspause.'},{id:'fies',n:'Fiesling Fiete',o:1,k:70,t:'Fährt fiese Touren gegen Kloria.'},
+ {id:'sammel',n:'Sammler Sammy',o:1,k:110,t:'Holt Päckchen, Koffer und Ballons. Haut auf Arschteroiden.'},{id:'witz',n:'Pointen-Paul',o:2,k:50,t:'Erzählt Mannis Witze. Noch schlechter.'},
+ {id:'preis',n:'Preisschild-Nora',o:2,k:90,t:'Billig, bis der Ruf voll ist. Danach frech.'},{id:'filial',n:'Filialleiter Fritz',o:2,k:160,t:'Baut die Filialen aus.'},
+ {id:'vip',n:'Concierge Jacques',o:3,k:70,t:'Erfüllt Stammgästen den Wunsch.'},{id:'duell',n:'Stellvertreter Steffen',o:3,k:250,t:'Kämpft gegen Kloria und zieht von allein um.'}
+];
+export const ALLE=[...UP,...PERS,SCHARF];
 /* Labor. o = ab Standort, k = Preis in Grundpreisen des Standorts, d = Dauer */
 export const LAB=[
  {id:'duft',n:'Duftspüler „Alpenfurz“',o:0,k:600,d:20,t:'Ruf wächst 15 % schneller.'},
@@ -90,13 +114,13 @@ export const WUNSCH=['sauber','papier','schnell','druck','spuel','klopf'];
 export const PREIS=[['Billig',.6,1.5,1.2],['Normal',1,1,1],['Frech',1.6,.6,.85],['Wucher',2.6,.22,.62]];
 export const BOSS=['chili','bohne','kohl','pflaume','kaese','gulasch'];
 
-export const frisch=()=>({v:1,geld:0,lauf:0,all:0,ort:0,ruf:0,up:{},lab:{},labz:null,preis:1,pump:0,traum:{},fund:{},orden:{},z:{},kess:0,fil:0,eps:0,auf:[],cd:{},gaeste:0,spuel:0,putz:0,duelle:0,ortMax:0,bosse:0,spione:0,gross:0,neustart:0,rolle:0,deko:{},stamm:{},filn:[],witz:{},pup:.5,stu:0,t:Date.now(),laut:.7,mus:.5,menge:1,g:0,start:0});
+export const frisch=()=>({v:1,geld:0,lauf:0,all:0,ort:0,ruf:0,up:{},lab:{},labz:null,preis:1,pump:0,traum:{},fund:{},orden:{},z:{},kess:0,fil:0,eps:0,auf:[],cd:{},gaeste:0,spuel:0,putz:0,duelle:0,ortMax:0,bosse:0,spione:0,gross:0,neustart:0,rolle:0,deko:{},stamm:{},filn:[],witz:{},pup:.5,auto:{},aus:{},autoK:95,autoG:.5,gericht:'eintopf',stu:0,t:Date.now(),laut:.7,mus:.5,menge:1,g:0,start:0});
 
 export class Kern{
  constructor(S){this.S=S;this.ev=[];this.neuerOrt(!S.start)}
  get ort(){return ORTE[this.S.ort%8]}
  get runde(){return this.S.ort>>3}
- sag(art,d={}){this.ev.push({art,...d});if(this.ev.length>300)this.ev.shift()}
+ sag(art,d={}){if(this.stumm&&(art==='kauf'||art==='filiale')&&d.id!=='kab')return;this.ev.push({art,...d});if(this.ev.length>300)this.ev.shift()}
  l(id){return this.S.up[id]||0}
  lab(id){return !!this.S.lab[id]}
  d(id){return !!this.S.deko[id]}
@@ -111,19 +135,19 @@ export class Kern{
  grund(id){return id==='kab'?this.tr('kabi')*2:['putz','rohr','tuer'].includes(id)?this.tr('team')*4:0}
  maxKauf(u,geld=this.S.geld){let n=0;while(n<200&&(!u.max||this.l(u.id)+n<u.max)&&this.preisVon(u,n+1)<=geld)n++;return n}
  kauf(id,n=1){const u=ALLE.find(x=>x.id===id);if(u.max)n=min(n,u.max-this.l(id));if(n<1)return 0;const p=this.preisVon(u,n);if(this.S.geld<p)return 0;const vor=meil(this.l(id));this.S.geld-=p;this.S.up[id]=this.l(id)+n;this.S.z.kauf=(this.S.z.kauf||0)+n;if(id==='kab')this.kabinen();this.team();this.sag('kauf',{id,n});if(meil(this.l(id))>vor&&!u.max)this.sag('meil',{id,l:this.l(id)});return n}
- kabinen(){const n=min(20,2+this.l('kab'));while(this.kab.length<n)this.kab.push({dreck:0,papier:this.papMax,zu:0,kaputt:0,gast:null,res:null,tuer:0,fund:null,neu:0,i:this.kab.length,bombe:0})}
+ kabinen(){const n=min(20,4+this.l('kab'));while(this.kab.length<n)this.kab.push({dreck:0,papier:this.papMax,zu:0,kaputt:0,gast:null,res:null,tuer:0,fund:null,neu:0,i:this.kab.length,bombe:0})}
  get papMax(){return 8+Math.floor(this.l('pap')*.5)}
  get stock(){return Math.ceil(this.kab.length/4)}
  team(){const z=(id,s)=>{const l=this.l(id);return l?1+s.filter(x=>l>=x).length:0};const soll={putz:z('putz',[8,18,32,48]),rohr:z('rohr',[14,34]),tuer:z('tuer',[18])};for(const a in soll)while(this.pers.filter(p=>p.art===a).length<soll[a])this.pers.push({art:a,x:RX,y:SOCKEL,z:ZG,weg:[],st:'frei',t:0,kab:-1,ry:0,geh:0,id:this.nid++,rast:-3.3+R()*6})}
- neuerOrt(voll=true){const S=this.S;this.nid=this.nid||1;if(voll){S.up={};S.ruf=0;S.kess=0;if(this.tr('kabi'))S.up.kab=min(18,this.tr('kabi')*2);if(this.tr('team'))for(const p of PERS)S.up[p.id]=this.tr('team')*4;S.geld+=(S.ort?60:0)*this.kost()*10**min(4,this.tr('start'));S.start=1;S.g=0}
-  this.kab=[];this.gaeste=[];this.pers=[];this.kabinen();this.team();this.tN=1;this.tK=0;this.tSpion=60;this.tKeim=130;this.krit=0;this.rausch=0;this.disco=0;this.tDisco=70;this.zulauf=0;this.bossN=26;this.boss=null;this.duell=false;this.zahl=[];this.zeit=0;this.wieder=0;this.tVip=45;this.vipG=null;this.tOrt=75;for(const k of ['dopp','hetz','matsch','schwebe','koch'])this[k]=0;this.schub=0;this.tSchub=0}
+ neuerOrt(voll=true){const S=this.S;this.nid=this.nid||1;if(voll){S.up={};S.ruf=0;S.kess=0;if(this.tr('kabi'))S.up.kab=min(16,this.tr('kabi')*2);if(this.tr('team'))for(const p of PERS)S.up[p.id]=this.tr('team')*4;S.geld+=(S.ort?150:0)*this.kost()*10**min(4,this.tr('start'));S.start=1;S.g=0}
+  this.kab=[];this.gaeste=[];this.pers=[];this.kabinen();this.team();this.tN=1;this.tK=0;this.tSpion=60;this.tKeim=130;this.krit=0;this.rausch=0;this.disco=0;this.tDisco=70;this.zulauf=0;this.bossN=26;this.boss=null;this.duell=false;this.zahl=[];this.zeit=0;this.wieder=0;this.tVip=45;this.vipG=null;this.tOrt=75;this.kugeln=[];this.kette=0;this.tKette=0;this.tAster=0;this.nach=[];this.tAuto=1;this.tStern=150;this.stern=0;for(const k of ['dopp','hetz','matsch','schwebe','koch'])this[k]=0;this.schub=0;this.tSchub=0}
  /* Wert eines Gastes */
  faktor(){const S=this.S,an=o=>Object.keys(o).length;return (1+.15*S.pump)*(1+.6*this.tr('gold'))*(1+.03*an(S.fund))*(1+.02*an(S.orden))*(1+.02*an(S.stamm))*(1+.005*an(S.witz||{}))*(this.d('neon')?1.2:1)*(this.d('kron')?1.25:1)*(this.bonus||1)*(this.lab('schall')?1.25:1)*(this.lab('heiz')?1.4:1)*(this.lab('nerz')?1.6:1)*(this.lab('thron')?3:1)}
  basis(){const l=i=>this.l(i);return this.wert()*(1+.25*l('schu'))*2**meil(l('schu'))*(1+.05*l('pap'))*1.15**meil(l('pap'))*(1+.07*l('bril'))*1.2**meil(l('bril'))*(1+.08*l('auto'))*1.25**meil(l('auto'))*this.faktor()}
  eintritt(){return this.basis()*PREIS[this.S.preis][1]*(this.rausch>0?2:1)*(this.disco>0?2:1)*(this.dopp>0?2:1)}
  /* Gäste pro Sekunde */
- andrang(){return min(2.6,.3*(1+.11*this.l('werb')))*PREIS[this.S.preis][3]*(this.ort.andrang||1)*(1+.2*this.tr('andrang'))*(this.zulauf>0?1.9:1)*(this.d('laser')?1.15:1)*(this.d('zepp')?1.1:1)}
- get rufZiel(){return Math.round(45+85*this.S.ort+18*this.S.ort**2)}
+ andrang(){return min(3,.42*(1+.11*this.l('werb')))*PREIS[this.S.preis][3]*(this.ort.andrang||1)*(1+.2*this.tr('andrang'))*(this.zulauf>0?1.9:1)*(this.d('laser')?1.15:1)*(this.d('zepp')?1.1:1)}
+ get rufZiel(){return Math.round(60+105*this.S.ort+20*this.S.ort**2)}
  rufPlus(n){if(this.duell)return;const S=this.S,v=S.ruf;S.ruf=max(0,min(this.rufZiel,S.ruf+n));if(v<this.rufZiel&&S.ruf>=this.rufZiel)this.sag('bereit')}
  rein(n,x,y,z,art='geld'){const S=this.S;S.geld+=n;S.lauf+=n;S.all+=n;if(art!=='gross')this.summe=(this.summe||0)+n;this.sag(art,{n,x,y,z})}
  sek(n){return max(S0(this)*n,this.basis()*n*.25)}
@@ -146,18 +170,22 @@ export class Kern{
    this.tOrt-=dt;if(this.tOrt<0){this.tOrt=120+R()*50;this.ortsding()}
    if(this.schub>0&&(this.tSchub-=dt)<0){this.tSchub=.4;this.schub--;this.ortsgast()}
    if(this.matsch>0)for(const k of this.kab)if(!k.gast)k.dreck=min(1,k.dreck+dt*.035);if(this.koch>0)S.kess=min(100,S.kess+dt*9);
+   this.tStern-=dt;if(this.tStern<0){this.tStern=240+R()*90;if(S.g>30&&!this.stern){this.stern=1;this.sag('stern')}}
    this.tKeim-=dt;if(this.tKeim<0){this.tKeim=170+R()*60;this.keim()}
    if(S.g>=this.bossN&&!this.boss&&q.length){this.bossN=S.g+42+(R()*12|0);this.bossRein()}}
   // Kasse
   this.tK-=dt;q.forEach((g,i)=>{g.slot=i;if(g.st==='warte'||g.st==='an'){const x=KX-.55-i*.56;if(g.st==='warte'&&(Math.abs(g.zx-x)>.01)){g.zx=x;g.weg=[{x,y:0,z:ZQ}]}}});
   const v=q[0];if(v&&v.st==='warte'&&!v.weg.length&&this.tK<0&&!this.duell){const k=this.best();if(k){this.tK=.32;this.zahlt(v,k)}}
+  // Geht gar keine Kabine mehr, packt Manni selbst an
+  if(!this.duell&&!this.kab.some(k=>this.frei(k)||k.gast||k.res)){this.tNot=(this.tNot||0)+dt;if(this.tNot>6){this.tNot=2;const k=this.kab.find(k=>!k.zu&&!k.kaputt)||this.kab[0];k.zu=k.kaputt=0;k.dreck=0;k.papier=max(k.papier,4);this.sag('not',{k})}}else this.tNot=0;
+  this.chaos(dt);this.tAuto-=dt;if(this.tAuto<0){this.tAuto=.6;if(!this.duell)this.chef()}
   for(const g of this.gaeste)this.gast(g,dt);this.gaeste=this.gaeste.filter(g=>g.st!=='weg');
   for(const p of this.pers)this.arbeit(p,dt);
-  for(const k of this.kab){k.neu=min(1,k.neu+dt*1.6);const auf=k.gast&&(k.gast.st==='sitz'||k.gast.st==='bombe')?0:1;k.tuer+=(auf-k.tuer)*min(1,dt*9);if(k.fund){k.fund.t-=dt;if(k.fund.t<0)k.fund=null}}
+  for(const k of this.kab){k.neu=min(1,k.neu+dt*1.6);const auf=k.gast&&(k.gast.st==='sitz'||k.gast.st==='bombe')?0:1;if(k.kokel>0||k.turm)k.tuer=1;k.tuer+=(auf-k.tuer)*min(1,dt*9);if(k.fund){k.fund.t-=dt;if(k.fund.t<0)k.fund=null}}
   // Einnahmen je Sekunde
   this.tS=(this.tS||0)+dt;if(this.duell)this.tS=this.summe=0;if(this.tS>1){const e=(this.summe||0)/this.tS;S.eps+=(e-S.eps)*(1-Math.exp(-this.tS/18));this.summe=0;this.tS=0}
  }
- ortsgast(){const a=Object.entries(this.ort.g),s=a.reduce((x,y)=>x+y[1],0);let r=R()*s,art='normal';for(const[k,w]of a){r-=w;if(r<0){art=k;break}}const g=this.neuGast(art);if(this.schub>0)g.x=-9;g.platz=this.zeit;this.stell(g);return g}
+ ortsgast(){const a=Object.entries(this.ort.g),s=a.reduce((x,y)=>x+y[1],0);let r=R()*s,art='normal';for(const[k,w]of a){r-=w;if(r<0){art=k;break}}const g=this.neuGast(art);if(this.schub>0&&this.S.ort%8===0)g.x=-9;g.platz=this.zeit;this.stell(g);return g}
  vorn(g){const q=this.schlange().filter(x=>x!==g);g.platz=q.length?q[0].platz-.01:this.zeit;this.stell(g)}
  /* Stammgast mit Wunsch. Erfüllt = Goldrolle */
  vip(){const S=this.S,l=this.vips||[];if(!l.length)return;let f=l.map((_,i)=>i).filter(i=>l[i].w!=='spuel'||S.kess>50);const neu=f.filter(i=>!S.stamm[i]);if(neu.length&&R()<.75)f=neu;const i=f[R()*f.length|0],g=this.neuGast('vip');g.vip=l[i];g.vi=i;g.ok=0;g.druck=.2;this.vipG=g;this.vorn(g);this.sag('vip',{g})}
@@ -174,7 +202,8 @@ export class Kern{
  lauf(g,dt,v){let r=v*dt;g.rohr=0;while(r>0&&g.weg.length){const w=g.weg[0],sp=w.rohr?5:1,dx=w.x-g.x,dy=w.y-g.y,dz=w.z-g.z,d=Math.hypot(dx,dy,dz);if(w.rohr)g.rohr=1;if(d<=r*sp){g.x=w.x;g.y=w.y;g.z=w.z;r-=d/sp;if(w.f)g.st=w.f;g.weg.shift()}else{g.x+=dx/d*r*sp;g.y+=dy/d*r*sp;g.z+=dz/d*r*sp;if(!w.rohr&&d>.02)g.zry=Math.atan2(dx,dz);r=0}}
   g.lauft=g.weg.length>0;if(g.lauft&&!g.rohr)g.geh+=dt*v*4.2;let a=(g.zry??0)-g.ry;a=Math.atan2(Math.sin(a),Math.cos(a));g.ry+=a*min(1,dt*12)}
  dauer(g){return g.art==='boss'?14:max(1.4,6.5*ART[g.art].sitz/(1+.05*this.l('spuel'))*(this.lab('teleport')?.65:1)*.85**min(8,this.tr('tempo')))}
- gast(g,dt){const S=this.S,o=this.ort;if(g.st==='flug'){g.vy-=9.8*dt*(o.schwer||1);g.y+=g.vy*dt;g.x+=g.vx*dt;g.z+=g.vz*dt;g.dreh=(g.dreh||0)+dt*7;if(g.y<0&&g.vy<0){g.y=0;g.st='ab';g.dreh=0;g.weg=[{x:g.x<0?-16:16,y:0,z:3.6}];g.ziel='weg';this.sag('klatsch',{x:g.x,z:g.z})}return}
+ gast(g,dt){const S=this.S,o=this.ort;if(g.st==='flug'){g.vy-=9.8*dt*(o.schwer||1);g.y+=g.vy*dt;g.x+=g.vx*dt;g.z+=g.vz*dt;g.dreh=(g.dreh||0)+dt*7;if(g.y<0&&g.vy<0){g.feuer=0;if(g.retour){g.retour=0;g.y=0;g.dreh=0;g.st='an';g.platz=this.zeit;this.stell(g);this.sag('klatsch',{x:g.x,z:g.z,leise:1});return}g.y=0;g.st='ab';g.dreh=0;g.weg=[{x:g.x<0?-16:16,y:0,z:3.6}];g.ziel='weg';this.sag('klatsch',{x:g.x,z:g.z})}return}
+  if(g.st==='rakete')return this.rakete(g,dt);
   const ging=g.weg.length>0;this.lauf(g,dt,this.tempo(g));
   if(!g.weg.length&&ging){const z=g.ziel;
    if(z==='warte'&&g.st==='an'){g.st='warte';g.zry=.5}
@@ -200,9 +229,48 @@ export class Kern{
   const st=Math.round(1+l*4);this.rufPlus((st/5)*PREIS[S.preis][2]*this.rufMal());if(st===5)S.z.fuenf=(S.z.fuenf||0)+1;
   const tip=g.bez*.18*l*(1+.02*this.l('bril'))*(this.lab('seife')?1.5:1)*(this.d('aqua')?1.25:1);this.rein(tip,g.x,g.y+1.6,ZT,'tipp');this.sag('fertig',{g,k,st});
   if(!k.fund&&R()<(this.d('statue')?.052:.026))k.fund={t:22,n:this.fundN?this.fundN():0};
+  if(!g.vip&&g.art!=='koenig'){const a=this.wasKommt();if(a&&this.schiss(g,k,a))return}
   const y=kabY(g.kab);g.weg=[{x:kabX(g.kab),y,z:ZG},{x:WX,y,z:ZG},{x:WX,y,z:-.35}];g.ziel='wasch'}
- rufMal(){return (this.lab('duft')?1.15:1)*(this.lab('brunnen')?1.3:1)*(this.d('musik')?1.15:1)*(1+.3*this.tr('ruf'))*(this.rausch>0?1.5:1)}
+ rufMal(){return (this.S.gericht==='tee'?1.2:1)*(this.lab('duft')?1.15:1)*(this.lab('brunnen')?1.3:1)*(this.d('musik')?1.15:1)*(1+.3*this.tr('ruf'))*(this.rausch>0?1.5:1)}
  schleuder(g){const k=this.kab[g.kab];if(k){k.gast=null;k.dreck=min(1,k.dreck+.2)}g.st='flug';g.vy=13+R()*4;g.vx=(R()-.5)*7;g.vz=5+R()*2;g.hock=0;this.S.z.flug=(this.S.z.flug||0)+1;this.sag('flug',{g})}
+ /* ---------- Schissarten ---------- */
+ get gericht(){return GERICHT.find(x=>x.id===this.S.gericht)||GERICHT[0]}
+ chance(){return min(.75,(.07+.016*this.l('scharf'))*this.gericht.c)}
+ wurf(s){const a=Object.entries(s),m=a.reduce((x,y)=>x+y[1],0);let r=R()*m;for(const[k,w]of a){r-=w;if(r<0)return k}return a[0]?.[0]}
+ wasKommt(){return R()<this.chance()?this.wurf(this.gericht.s):null}
+ schiss(g,k,a){const S=this.S,x=g.x,y=g.y;if(!k)return 0;this.kette=this.tKette>0?this.kette+1:1;this.tKette=4;S.z['s_'+a]=(S.z['s_'+a]||0)+1;S.z.schiss=(S.z.schiss||0)+1;S.z.kette=max(S.z.kette||0,this.kette);
+  const n=this.eintritt()*SCHISS[a].w*(1+.12*this.l('scharf'))*(1+.25*min(12,this.kette-1));this.rein(n,x,y+1.9,.4,'schissgeld');S.kess=min(100,S.kess+4);this.sag('schiss',{g,k,a,n,kette:this.kette});
+  if(this.kette>=6&&this.tAster<=0)this.schissaster();
+  if(a==='strahl'){k.gast=null;k.dreck=min(1,k.dreck+.25);g.st='rakete';g.t=0;g.x0=x;g.y0=y;g.w0=R()*6;g.zry=0;g.ry=0;g.wert=n*.5;return 1}
+  if(a==='scharf'){k.gast=null;k.dreck=min(1,k.dreck+.3);g.st='flug';g.feuer=1;g.vy=19+R()*4;g.vx=(R()-.5)*6;g.vz=5;k.kokel=6;S.z.flug=(S.z.flug||0)+1;return 1}
+  if(a==='sprueh'){k.dreck=1;for(const q of this.kab)if(q!==k&&q.i>>2===k.i>>2&&Math.abs(q.i-k.i)<=1)q.dreck=min(1,q.dreck+.4);return 0}
+  if(a==='kanone'){k.dreck=min(1,k.dreck+.2);this.kugeln.push({x,y:y+.6,z:ZT+.4,vx:(R()-.5)*2.5,vy:2.5+R()*2,vz:5.2,t:0});return 0}
+  if(a==='eis'){k.zu=6;k.turm=.01;return 0}return 0}
+ /* Gast reitet auf dem eigenen Strahl ums Haus */
+ rakete(g,dt){g.t+=dt;const t=g.t,T=3.8,top=this.stock*FH+3.2;if(t<.45){g.z+=dt*9;g.y+=dt*2.2;g.vx=0}else{const u=(t-.45)/(T-.45),zx=Math.sin(g.w0+t*2.9)*4.3,zy=g.y0+1+(top-g.y0)*u+Math.sin(t*4.1+g.w0)*.9,zz=3+Math.cos(t*2.9+g.w0)*.9,e=min(1,dt*3.4),ox=g.x;g.x+=(zx-g.x)*e;g.y+=(zy-g.y)*e;g.z+=(zz-g.z)*e;g.vx=(g.x-ox)/dt;if(R()<dt*1.6){const k=this.kab[R()*this.kab.length|0];if(!k.gast)k.dreck=min(1,k.dreck+.12)}}if(t>T){g.st='flug';g.vy=7;g.vx=(R()-.5)*8;g.vz=3}}
+ abschuss(g){if(g.st!=='rakete')return 0;g.st='flug';g.vy=9;g.vx=(R()-.5)*10;g.vz=4;this.S.z.ding=(this.S.z.ding||0)+1;this.rein(g.wert,g.x,g.y+1,g.z,'schissgeld');return 1}
+ schissaster(){this.tAster=45;this.kette=0;this.S.z.aster=(this.S.z.aster||0)+1;let i=0;for(const k of this.kab)if(k.gast&&k.gast.st==='sitz'&&!k.gast.boss&&!k.gast.vip)this.nach.push([.5+(i++)*.16,k.gast]);this.rein(this.sek(30),0,this.stock*FH+2,2,'gross');this.rausch=max(this.rausch,10);this.sag('schissaster',{n:i})}
+ chaos(dt){this.tKette-=dt;this.tAster-=dt;for(const q of this.nach)q[0]-=dt;const da=this.nach.filter(q=>q[0]<=0);this.nach=this.nach.filter(q=>q[0]>0);for(const[,g]of da){const k=this.kab[g.kab];if(g.st==='sitz'&&k?.gast===g){g.hock=0;if(!this.schiss(g,k,this.wurf({strahl:4,scharf:3,sprueh:2,kanone:2})))g.t=.05}}
+  for(const k of this.kab){if(k.turm)k.turm=k.zu?min(1,k.turm+dt*.8):0;if(k.kokel>0)k.kokel-=dt}
+  for(const b of this.kugeln){b.t+=dt;b.vy-=9.8*dt*(this.ort.schwer||1);b.x+=b.vx*dt;b.y+=b.vy*dt;b.z=min(b.z+b.vz*dt,ZQ+.2);if(b.y<.9){b.weg=1;let n=0;for(const g of this.gaeste)if(g.st==='warte'&&!g.vip&&g.art!=='koenig'&&Math.abs(g.x-b.x)<1.7){const s=Math.sign(g.x-b.x)||1;g.st='flug';g.retour=1;g.vy=5+R()*4;g.vx=s*(1+R()*3);g.vz=.3+R();n++}this.S.z.kegel=(this.S.z.kegel||0)+n;if(n)this.rein(this.eintritt()*2*n,b.x,1.6,ZQ,'schissgeld');this.sag('treffer',{x:b.x,z:b.z,n})}}this.kugeln=this.kugeln.filter(b=>!b.weg)}
+ sternEnde(gut){if(!this.stern)return;this.stern=0;const S=this.S;if(gut){S.z.stern=(S.z.stern||0)+1;this.rollen(2);const n=this.sek(60);this.rein(n,0,this.stock*FH+4,2,'gross');this.rufPlus(this.rufZiel*.05);this.sag('sternweg',{n})}else{for(const k of this.kab)k.dreck=max(k.dreck,.7);for(const g of this.gaeste)if(g.st==='warte'&&!g.vip&&g.art!=='koenig'){g.st='flug';g.retour=1;g.vy=7+R()*5;g.vx=(R()-.5)*7;g.vz=.5+R()}for(const k of this.kab)if(k.gast&&k.gast.st==='sitz'&&!k.gast.boss&&!k.gast.vip)this.nach.push([R()*1.2,k.gast]);this.sag('sternrums')}}
+ /* ---------- Führungsetage ---------- */
+ autoPreis(a){return Math.ceil(a.k*this.kost(a.o))}
+ einstellen(id){const a=AUTO.find(x=>x.id===id),S=this.S,p=this.autoPreis(a);if(S.auto[id]||S.ort<a.o&&S.ortMax<a.o||S.geld<p)return 0;S.geld-=p;S.auto[id]=1;S.aus[id]=0;this.sag('auto',{a});return 1}
+ an(id){return !!this.S.auto[id]&&!this.S.aus[id]}
+ tat(id,n=1){this.S.z['a_'+id]=(this.S.z['a_'+id]||0)+n}
+ kaufAuto(li,w,id){const S=this.S;for(let i=0;i<8;i++){let b=null,bs=1e300,bp=0;for(const u of li){if(u.max&&this.l(u.id)>=u.max)continue;const p=this.preisVon(u);if(p/w[u.id]<bs){bs=p/w[u.id];b=u;bp=p}}if(!b||bp>S.geld*(id==='personal'&&!this.l(b.id)?1:S.autoG))return;this.stumm=1;const n=this.kauf(b.id,1);this.stumm=0;if(!n)return;this.tat(id)}}
+ chef(){const S=this.S;
+  if(this.an('personal'))this.kaufAuto(PERS,{putz:2,rohr:1,tuer:.6},'personal');
+  if(this.an('einkauf'))this.kaufAuto(S.gericht==='tee'?UP:[...UP,SCHARF],{kab:3,werb:1.8,schu:1.3,pap:.9,bril:1,spuel:1.2,auto:1,scharf:.5},'einkauf');
+  if(this.an('kessel')&&!(this.vipG?.vip.w==='spuel'&&this.vipG.st!=='raus')&&(S.autoK>=100?this.krit>2.5:S.kess>=S.autoK)){if(this.spuelen())this.tat('kessel')}
+  if(this.an('labor')&&!S.labz){const l=LAB.find(l=>!S.lab[l.id]&&S.ort>=l.o&&S.geld>=this.labPreis(l));if(l&&this.labor(l.id))this.tat('labor')}
+  if(this.an('fies')&&S.ruf<this.rufZiel){const f=FIES.find(f=>!(S.cd[f.id]>0)&&S.geld>this.sek(f.k)*3);if(f&&this.fies(f.id)!==null)this.tat('fies')}
+  if(this.an('sammel'))for(const k of this.kab)if(k.fund&&!(k.gast&&k.gast.st==='bombe')){this.tipp(k.i);this.tat('sammel');break}
+  if(this.an('witz')&&!(S.cd.witz>0)&&!this.boss)this.sag('awitz');
+  if(this.an('preis')){const p=S.ruf<this.rufZiel?0:2;if(p!==S.preis){S.preis=p;this.tat('preis');this.sag('preis')}}
+  if(this.an('filial'))for(let i=0;i<S.filn.length;i++)if(S.filn[i].l<5&&this.filPreis(S.filn[i])<S.geld*.4){this.stumm=1;this.filAusbau(i);this.stumm=0;this.tat('filial');break}
+  const v=this.vipG;if(v&&this.an('vip')){if(v.st==='warte'||v.st==='an'){const k=this.kab.find(k=>!k.gast&&!k.res&&!k.zu&&!k.kaputt);if(k){if(v.vip.w==='sauber')for(const q of this.kab)if(!q.gast)q.dreck=min(q.dreck,.1);if(v.vip.w==='papier')for(const q of this.kab)q.papier=this.papMax;k.dreck=min(k.dreck,.15);k.papier=max(k.papier,3)}}else if(v.st==='sitz'&&!v.ok){if(v.vip.w==='klopf'){this.tipp(v.kab);this.tat('vip')}else if(v.vip.w==='spuel'&&this.spuelen())this.tat('vip')}}}
  /* Große Spülung: zu früh bringt wenig, kurz vor dem Platzen am meisten */
  spuelen(auto){const S=this.S;if(S.kess<40)return 0;const p=S.kess/100,krit=S.kess>=100&&!auto,n=Math.ceil(this.kab.length*(p>=.85?1:p*.7));[...this.kab].sort((a,b)=>b.dreck-a.dreck).slice(0,n).forEach(k=>{k.dreck=0;if(p>=.85)k.zu=0});const m=(krit?45:p>=.85?25:p*10)*(auto?.5:1)*(1+.75*this.tr('kess'))*(this.d('ente')?1.5:1)*(this.koch>0?2:1);if(this.vipG?.st==='sitz'&&this.vipG.vip.w==='spuel')this.vipG.ok=1;this.koch=0;const g=this.sek(m);this.rein(g,0,this.stock*FH+3,1,'gross');if(p>=.85)this.rausch=krit?16:10;S.gross++;if(krit)S.z.perfekt=(S.z.perfekt||0)+1;S.kess=0;this.krit=0;this.sag('spuelung',{p,krit,g});return p}
  platzt(){const S=this.S;S.kess=0;this.krit=0;for(const k of this.kab){k.dreck=1;if(k.gast&&k.gast.st==='sitz'&&!k.gast.boss&&!k.gast.vip)this.schleuder(k.gast)}this.rufPlus(-this.rufZiel*.05);S.z.knall=(S.z.knall||0)+1;this.sag('rohrknall')}
