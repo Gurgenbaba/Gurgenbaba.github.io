@@ -1,0 +1,68 @@
+// BRUTRAX-Server: liefert das Spiel aus und rechnet die Online-Runden. Start: node server.mjs [Port]
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import { WebSocketServer } from 'ws';
+const HIER = path.dirname(fileURLToPath(import.meta.url)), WEB = [path.join(HIER, '..', 'brutrax'), path.join(HIER, '..')].find(d => fs.existsSync(path.join(d, 'index.html'))), PORT = +process.argv[2] || 4313;
+const Q = f => import(new URL('file:///' + path.join(WEB, 'src', f).replace(/\\/g, '/').replace(/^\//, '')));
+const [{ Kern, DT }, { Packer }, R, { KARTEN }, X, A, { autoBau }, { KOLOSSTEILE }] = await Promise.all(['kern.js', 'netz.js', 'regeln.js', 'karte.js', 'fortschritt.js', 'ausbau.js', 'schrauber.js', 'koloss.js'].map(Q));
+const { FAHR, WAFFE, TEIL, TRAG, STUECK, LACK, DECK, SPUR, KNALL, NAMEN } = R, F = Object.keys(FAHR), W = Object.keys(WAFFE), MODI = { team: 10, ffa: 8, auge: 14, jagd: 10 }, log = (...a) => console.log(new Date().toLocaleTimeString('de'), ...a);
+// ---------- Dateien ausliefern: nur aus dem Spielordner ----------
+const ART = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.txt': 'text/plain; charset=utf-8' };
+const srv = http.createServer((q, a) => {
+  const kopf = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY' }; if (q.method !== 'GET' && q.method !== 'HEAD') { a.writeHead(405, kopf); return a.end(); }
+  let p; try { p = decodeURIComponent(new URL(q.url, 'http://x').pathname); } catch { a.writeHead(400, kopf); return a.end(); } if (p === '/stand') { a.writeHead(200, { ...kopf, 'Content-Type': 'application/json' }); return a.end(JSON.stringify({ spieler: LEUTE.size, raeume: RAUM.size })); }
+  if (p.startsWith('/daddelbude/')) { a.writeHead(302, { ...kopf, Location: 'https://gurgenbaba.github.io' + encodeURI(p) }); return a.end(); }
+  if (p.endsWith('/')) p += 'index.html'; const f = path.normalize(path.join(WEB, p)), t = ART[path.extname(f)]; if (!t || !f.startsWith(WEB + path.sep) || /node_modules|[\\/]\.|[\\/]server[\\/]/.test(f.slice(WEB.length))) { a.writeHead(404, kopf); return a.end('Gibt es nicht'); }
+  fs.stat(f, (e, s) => { if (e || !s.isFile()) { a.writeHead(404, kopf); return a.end('Gibt es nicht'); } const m = `"${s.size}-${s.mtimeMs | 0}"`; if (q.headers['if-none-match'] === m) { a.writeHead(304, kopf); return a.end(); } a.writeHead(200, { ...kopf, 'Content-Type': t, 'Content-Length': s.size, ETag: m, 'Cache-Control': 'no-cache' }); q.method === 'HEAD' ? a.end() : fs.createReadStream(f).on('error', () => a.destroy()).pipe(a); });
+});
+// ---------- Was Mitspieler schicken, wird auf erlaubte Werte gestutzt ----------
+const zahl = (x, a, b, s = 0) => Number.isFinite(+x) ? Math.max(a, Math.min(b, +x)) : s, ganz = (x, a, b) => Math.round(zahl(x, a, b)), name = x => String(x ?? '').replace(/[^\p{L}\p{N} _.\-]/gu, '').trim().slice(0, 14) || 'Soldat';
+function teile(L) { const r = [], w = { r: 0, t: 0 }, n = { r: 0, t: 0 }; for (const t of Array.isArray(L) ? L.slice(0, STUECK * 2) : []) { if (!t || !Object.hasOwn(TEIL, t.i) || t.i[0] === 'k' && TEIL[t.i].art === 'koloss' || !['r', 't', 'o'].includes(t.an) || !Array.isArray(t.p) || !Array.isArray(t.q)) continue; const k = t.an === 'r' ? 'r' : 't', g = TEIL[t.i].w; if (w[k] + g > TRAG[k] || n[k] >= STUECK) continue; w[k] += g; n[k]++; const q = [0, 1, 2, 3].map(i => zahl(t.q[i], -1, 1)); if (Math.hypot(...q) < .5) continue; r.push({ i: t.i, an: t.an, p: [0, 1, 2].map(i => zahl(t.p[i], -4, 4)), q, s: zahl(t.s, .4, 1.5, 1) }); } return r; }
+function wagen(o) { o = o && typeof o === 'object' ? o : {}; const waffe = W.includes(o.waffe) ? o.waffe : 'donner', fx = Array.isArray(o.fx) ? o.fx : [], stu = (a, n) => Array.from({ length: n }, (_, i) => ganz(a?.[i], 0, X.TMAX)), crew = {}; for (const s in A.SITZ) { const i = Object.keys(A.CREW).find(i => A.CREW[i].sitz === s && o.crew && Object.hasOwn(o.crew, i)); if (i) crew[i] = zahl(o.crew[i], 1, A.crewKraft(5), 1); }
+  return { fahr: F.includes(o.fahr) ? o.fahr : 'dachs', waffe, lack: ganz(o.lack, 0, LACK.length - 1), deck: ganz(o.deck, 0, DECK.length - 1), spur: ganz(o.spur, 0, SPUR.length - 1), knall: ganz(o.knall, 0, KNALL.length - 1), teile: teile(o.teile), tu: { f: stu(o.tu?.f, 4), w: stu(o.tu?.w, 3) }, fx: A.AUSBAU[waffe].map(p => p.find(f => fx.includes(f))).filter(Boolean), crew }; }
+// ---------- Räume ----------
+const RAUM = new Map(), LEUTE = new Set(), schick = (l, o) => { if (l.ws.readyState === 1) l.ws.send(typeof o === 'string' ? o : JSON.stringify(o)); }, pick = a => a[Math.random() * a.length | 0];
+const liste = () => ({ a: 'liste', r: [...RAUM.values()].filter(r => r.offen).map(r => ({ c: r.code, n: r.leute[0]?.name, karte: r.w.karte, modus: r.w.modus, z: r.leute.length, max: r.platz(), l: r.K ? 1 : 0 })) }), alleListen = () => { const s = JSON.stringify(liste()); for (const l of LEUTE) if (!l.raum) schick(l, s); };
+class Raum {
+  constructor(code) { this.code = code; this.leute = []; this.w = { karte: 'windpark', modus: 'team', schwer: 1, seiten: 'gemischt' }; this.offen = true; this.K = null; }
+  platz() { return this.w.modus === 'jagd' ? 5 : this.w.modus === 'team' && this.w.seiten === 'zusammen' ? 5 : MODI[this.w.modus]; }
+  alle(o) { const s = JSON.stringify(o); for (const l of this.leute) schick(l, s); }
+  stand() { this.leute.forEach((l, i) => schick(l, { a: 'raum', code: this.code, ...this.w, offen: this.offen, max: this.platz(), chef: i === 0, laeuft: !!this.K, leute: this.leute.map(x => ({ n: x.name, ich: x === l, f: x.wagen.fahr, w: x.wagen.waffe })) })); }
+  rein(l) { if (this.leute.length >= this.platz()) return schick(l, { a: 'nein', t: 'Der Raum ist voll.' }); this.leute.push(l); l.raum = this; l.i = -1; this.stand(); alleListen(); if (this.K && !this.K.ende) this.dazu(l); }
+  raus(l) { this.leute = this.leute.filter(x => x !== l); l.raum = null; if (this.K && l.i >= 0) { const p = this.K.pz[l.i]; p.bot = true; p.name = pick(NAMEN) + ' (Bot)'; this.namen(); } l.i = -1; if (!this.leute.length) { clearInterval(this.uhr); this.K = null; RAUM.delete(this.code); } else this.stand(); alleListen(); }
+  namen() { this.alle({ a: 'namen', n: this.K.pz.map(p => p.name) }); }
+  bot(i, team, stu, fx, kr) { const f = pick(F), w = pick(W), d = autoBau(f, w, Math.random() * 12 | 0, Math.random); return { name: this.na[i % this.na.length] + (i >= this.na.length ? ' 2' : ''), bot: 1, fahr: f, waffe: w, team, teile: [...d.r, ...d.t], tu: X.tuneBot(stu), fx: A.ausbauBot(w, fx), crew: A.crewBot(kr), lack: this.zwei ? (team ? [1, 5, 6] : [2, 3, 9])[i % 3] : 1 + i * 5 % 20, deck: Math.random() * DECK.length | 0, spur: 0 }; }
+  los() {
+    if (this.K) return; const { karte, modus, schwer, seiten } = this.w, n = MODI[modus], M = this.leute.slice(0, this.platz()), m = f => M.reduce((s, l) => s + f(l.wagen), 0) / M.length, stu = Math.round(m(w => X.tuneSumme(w.tu))), fx = Math.round(m(w => w.fx.length)), kr = m(w => Object.values(w.crew).reduce((a, b) => a + b, 0) / 4 || 1); this.zwei = modus === 'team' || modus === 'jagd'; this.mittel = { stu, fx, kr }; this.na = [...NAMEN].sort(() => Math.random() - .5);
+    const P = Array(n).fill(null), frei = team => P.findIndex((x, i) => !x && (!this.zwei || i % 2 === team)); M.forEach((l, j) => { const z = modus === 'jagd' || seiten === 'zusammen' ? 0 : j % 2, i = frei(this.zwei ? z : 0); l.i = i; P[i] = { ...l.wagen, name: l.name, team: this.zwei ? i % 2 : i }; }); for (let i = 0; i < n; i++) P[i] ||= this.bot(i, this.zwei ? i % 2 : i, stu, fx, kr); if (modus === 'jagd') P.push({ name: 'Der Brutrax', bot: 1, boss: 1, koloss: 1, fahr: 'koloss', waffe: 'koloss', team: 1, teile: KOLOSSTEILE });
+    this.def = { karte, modus, schwer, dauer: modus === 'auge' ? 400 : modus === 'jagd' ? 420 : 300, seed: Math.random() * 1e9 | 0, welt: 'online' }; this.P = P; this.K = new Kern({ ...this.def, leute: P }); this.pa = new Packer(this.K); this.pa.sammle(); this.pa.ev = []; for (const l of M) { l.ein = null; l.seq = l.m = 0; schick(l, { a: 'los', n: this.def, leute: P, ich: l.i, voll: this.pa.bild(1) }); } this.pa.bild(); log('Runde', this.code, modus, karte, M.length, 'Spieler'); alleListen();
+    this.t0 = performance.now() + 6600; this.n = 0; this.nachher = 0; clearInterval(this.uhr); this.uhr = setInterval(() => { try { this.takt(); } catch (e) { log('Fehler in Raum', this.code, e); this.schluss(); } }, 8);
+  }
+  // Mitten in der Runde dazukommen: einen Bot ablösen
+  dazu(l) { const K = this.K, L = K.pz.filter(p => p.bot && !p.boss && (this.w.modus !== 'jagd' && !(this.zwei && this.w.seiten === 'zusammen') || p.team === 0)); if (this.zwei && this.w.seiten !== 'zusammen' && this.w.modus !== 'jagd') { const z = t => this.leute.filter(x => x !== l && x.i >= 0 && K.pz[x.i].team === t).length, t = z(0) <= z(1) ? 0 : 1; L.sort((a, b) => (a.team === t ? 0 : 1) - (b.team === t ? 0 : 1)); } const p = L[0]; if (!p || this.w.modus === 'auge' && (K.t > 60 || p.platz)) return schick(l, { a: 'warte' });
+    l.i = p.id; l.ein = null; l.seq = l.m = 0; const o = this.P[l.i] = { ...l.wagen, name: l.name, team: p.team }; K.pz[l.i] = new p.constructor(o, l.i); K.pz[l.i].tode = p.tode; K.rein(K.pz[l.i]); for (const q of K.pz) { if (q.letzter?.[0] === p) q.letzter = null; if (q.zug?.an === p) q.zug = null; } for (const s of ['schuss', 'minen', 'glut', 'blitze', 'jabos']) K[s] = K[s].filter(b => b.von !== p); this.pa.sammle(); for (const x of this.leute) if (x !== l && x.i >= 0) schick(x, { a: 'tausch', i: l.i, o }); schick(l, { a: 'los', n: this.def, leute: this.P, ich: l.i, voll: this.pa.bild(1), spaet: 1 }); }
+  takt() {
+    const K = this.K; if (!K) return; const soll = (performance.now() - this.t0) / (DT * 1000) | 0; let j = 0; while (this.n < soll && j++ < 6) {
+      this.n++; for (const l of this.leute) if (l.i >= 0) { const p = K.pz[l.i], e = l.ein; p.bot = false; if (e) { l.m++; const E = p.ein; E.gas = l.m > 40 ? 0 : e.g; E.lenk = l.m > 40 ? 0 : e.l; E.ziel.set(e.z[0], e.z[1], e.z[2]); E.feuer = l.m < 40 && !!(e.f & 1); if (e.f & 2) { E.kraft = true; e.f &= ~2; } else if (l.m > 12) E.kraft = false; if (e.f & 4) { E.extra = true; e.f &= ~4; } } }
+      K.schritt(); this.pa.sammle(); if (this.n % 3 === 0) { const o = this.pa.bild(), s = JSON.stringify(o).slice(0, -1); for (const l of this.leute) if (l.i >= 0 && l.ws.bufferedAmount < 2e5) schick(l, `${s},"n":${l.seq},"m":${l.m},"du":${JSON.stringify(this.pa.du(K.pz[l.i]))}}`); else if (l.i >= 0) l.ws.terminate(); } if (K.ende && !this.nachher) this.nachher = this.n + 60 * 4;
+    } if (this.n < soll - 60) this.n = soll; if (this.nachher && this.n > this.nachher) this.schluss();
+  }
+  schluss() { clearInterval(this.uhr); this.K = null; for (const l of this.leute) l.i = -1; this.stand(); alleListen(); }
+}
+// ---------- Verbindungen ----------
+const wss = new WebSocketServer({ server: srv, path: '/ws', maxPayload: 24576, perMessageDeflate: false }), code = () => { let c; do c = Array.from({ length: 4 }, () => pick('ABCDEFGHKLMNPRSTUVWXYZ')).join(''); while (RAUM.has(c)); return c; };
+wss.on('connection', (ws, q) => {
+  // Nur das eigene Spiel darf sich verbinden, keine fremden Seiten
+  try { if (q.headers.origin && new URL(q.headers.origin).host !== q.headers.host) return ws.close(); } catch { return ws.close(); } if (LEUTE.size >= 40) { ws.close(); return; }
+  const l = { ws, name: 'Soldat', wagen: wagen({}), raum: null, i: -1, seq: 0, m: 0, z: 0, zt: 0, lebt: 1 }; LEUTE.add(l); ws.on('pong', () => l.lebt = 1); ws.on('error', () => { }); ws.on('close', () => { LEUTE.delete(l); l.raum?.raus(l); });
+  ws.on('message', d => { const t = Date.now(); if (t - l.zt > 1000) { l.zt = t; l.z = 0; } if (++l.z > 150) return ws.close(); let o; try { o = JSON.parse(d); } catch { return; } if (!o || typeof o !== 'object') return; const r = l.raum, chef = r && r.leute[0] === l;
+    try { switch (o.a) {
+      case 'e': if (!Array.isArray(o.z)) return; { const alt = l.ein?.f & 6 || 0; l.ein = { g: zahl(o.g, -1, 1), l: zahl(o.l, -1, 1), z: [0, 1, 2].map(i => zahl(o.z[i], -400, 400)), f: (o.f & 7) | (l.m < 12 ? alt : 0) }; l.seq = ganz(o.s, 0, 1e9); l.m = 0; } break;
+      case 'hallo': l.name = name(o.name); l.wagen = wagen(o.wagen); r ? r.stand() : schick(l, liste()); break; case 'ping': schick(l, { a: 'pong', t: zahl(o.t, 0, 1e15) }); break;
+      case 'neu': if (r || RAUM.size >= 4) return schick(l, { a: 'nein', t: 'Gerade sind alle Räume belegt.' }); { const n = new Raum(code()); RAUM.set(n.code, n); n.rein(l); } break;
+      case 'rein': if (r) return; { const n = RAUM.get(String(o.c).toUpperCase().slice(0, 4)); n ? n.rein(l) : schick(l, { a: 'nein', t: 'Diesen Raum gibt es nicht.' }); } break; case 'raus': if (r) { r.raus(l); schick(l, liste()); } break;
+      case 'wahl': if (!chef || r.K) return; if (Object.hasOwn(KARTEN, o.karte)) r.w.karte = o.karte; if (Object.hasOwn(MODI, o.modus)) r.w.modus = o.modus; if ([0, 1, 2].includes(o.schwer)) r.w.schwer = o.schwer; if (['gemischt', 'zusammen'].includes(o.seiten)) r.w.seiten = o.seiten; if (typeof o.offen === 'boolean') r.offen = o.offen; r.stand(); alleListen(); break; case 'start': if (chef) r.los(); break;
+    } } catch (e) { log('Nachricht verworfen', e.message); } });
+  schick(l, liste());
+});
+setInterval(() => { for (const l of LEUTE) { if (!l.lebt) { l.ws.terminate(); continue; } l.lebt = 0; l.ws.ping(); } }, 15000);
+srv.listen(PORT, '127.0.0.1', () => log(`BRUTRAX-Server läuft auf http://localhost:${PORT}  (Fenster offen lassen, schließen beendet ihn)`));
