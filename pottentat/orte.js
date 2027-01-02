@@ -1,6 +1,6 @@
 // Acht Schauplätze rund ums Klohaus: Himmel, Boden, Kulisse, Bewegung
 import * as THREE from 'three';
-import {Satz,Kleber,m,rund,bildTex} from './bau.js?v=1';
+import {Satz,Kleber,m,rund,bildTex} from './bau.js?v=2';
 const P=Math.PI,R=Math.random,box=(w,h,d)=>new THREE.BoxGeometry(w,h,d),cyl=(a,b,h,n=16)=>new THREE.CylinderGeometry(a,b,h,n),keg=(r,h,n=10)=>new THREE.ConeGeometry(r,h,n);
 /* oben, unten, Boden, Weg, Sonne, Stärke, Umgebung, Nacht, Nebelweite */
 const L=[
