@@ -17,25 +17,25 @@
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(schrift/barlow-condensed-latin-700-normal.woff2) format("woff2")}
 </style>
 <script type="importmap">{"imports":{"three":"./three/three.module.min.js","three/addons/":"./three/addons/",
-"./src/auftritt.js":"./src/auftritt.js?v=10",
-"./src/ausbau.js":"./src/ausbau.js?v=10",
-"./src/bots.js":"./src/bots.js?v=10",
-"./src/buch.js":"./src/buch.js?v=10",
-"./src/fortschritt.js":"./src/fortschritt.js?v=10",
-"./src/grafik.js":"./src/grafik.js?v=10",
-"./src/halle.js":"./src/halle.js?v=10",
-"./src/karte.js":"./src/karte.js?v=10",
-"./src/kern.js":"./src/kern.js?v=10",
-"./src/klang.js":"./src/klang.js?v=10",
-"./src/koloss.js":"./src/koloss.js?v=10",
-"./src/modelle.js":"./src/modelle.js?v=10",
-"./src/netz.js":"./src/netz.js?v=10",
-"./src/online.js":"./src/online.js?v=10",
-"./src/regeln.js":"./src/regeln.js?v=10",
-"./src/schrauber.js":"./src/schrauber.js?v=10",
-"./src/stimme.js":"./src/stimme.js?v=10",
-"./src/teile.js":"./src/teile.js?v=10",
-"./src/ton.js":"./src/ton.js?v=10"}}</script>
+"./src/auftritt.js":"./src/auftritt.js?v=11",
+"./src/ausbau.js":"./src/ausbau.js?v=11",
+"./src/bots.js":"./src/bots.js?v=11",
+"./src/buch.js":"./src/buch.js?v=11",
+"./src/fortschritt.js":"./src/fortschritt.js?v=11",
+"./src/grafik.js":"./src/grafik.js?v=11",
+"./src/halle.js":"./src/halle.js?v=11",
+"./src/karte.js":"./src/karte.js?v=11",
+"./src/kern.js":"./src/kern.js?v=11",
+"./src/klang.js":"./src/klang.js?v=11",
+"./src/koloss.js":"./src/koloss.js?v=11",
+"./src/modelle.js":"./src/modelle.js?v=11",
+"./src/netz.js":"./src/netz.js?v=11",
+"./src/online.js":"./src/online.js?v=11",
+"./src/regeln.js":"./src/regeln.js?v=11",
+"./src/schrauber.js":"./src/schrauber.js?v=11",
+"./src/stimme.js":"./src/stimme.js?v=11",
+"./src/teile.js":"./src/teile.js?v=11",
+"./src/ton.js":"./src/ton.js?v=11"}}</script>
 <style>
 :root{color-scheme:dark;--gelb:#e0a52a;--tinte:#15160f;--see:#1a1c1b;--weiss:#e9e6dc;--rot:#d8341a;--t:"Big Shoulders Display",Impact,sans-serif;--s:"Barlow Condensed","Arial Narrow",sans-serif}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;overflow:hidden;background:var(--see);color:var(--weiss);font:16px/1.4 Barlow,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -123,7 +123,7 @@ body:not(.liest) #bZu{display:none}.liest .tafel,.liest #rechts,.liest #saison{d
 #unten{left:18px;bottom:18px;width:min(330px,42vw);display:grid;gap:7px}#hp{position:relative;height:40px;background:rgba(20,21,18,.8);overflow:hidden}#hp b,#kr b{position:absolute;inset:0;background:var(--gelb);transform-origin:left}#hp.knapp b{background:var(--rot)}#hpT{position:absolute;left:12px;font:900 32px/40px var(--t);color:var(--tinte);mix-blend-mode:normal}#hp.knapp #hpT{color:#fff}#kr{position:relative;height:26px;background:rgba(20,21,18,.8);overflow:hidden}#kr b{background:#58737a}#kr.voll b{background:#e9e6da}#krT{position:absolute;left:12px;font:700 17px/26px var(--s)}#kr.voll #krT{color:var(--tinte)}#boni{font:700 20px var(--s);color:var(--gelb);text-shadow:0 1px 6px #000;white-space:pre-wrap;min-height:26px}
 #tot{inset:auto 0 24% 0;text-align:center;font:900 44px var(--t);text-shadow:0 2px 14px #000}#tafel{left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,21,18,.92);padding:16px 20px}
 table{border-collapse:collapse;font:600 18px var(--s);width:100%}th,td{padding:2px 12px;text-align:right}th:first-child,td:first-child{text-align:left}th{font-weight:500;opacity:.75}.ich{background:var(--gelb);color:var(--tinte)}.t0 td:first-child{color:#6fe0d0}.t1 td:first-child{color:#ff8a72}
-.touch{display:none}.tipp .touch{display:grid}#kF,#kK,#kB_,#kP{pointer-events:auto;border-radius:50%;place-content:center;font:700 19px var(--s);touch-action:none}#kF{right:26px;bottom:34px;width:104px;height:104px;background:rgba(224,69,42,.86);color:#fff}#kK{right:140px;bottom:22px;width:74px;height:74px;background:radial-gradient(circle,rgba(20,21,18,.88) 60%,transparent 61%),conic-gradient(var(--gelb) var(--v,0deg),rgba(255,255,255,.2) 0)}#kB_{right:44px;bottom:152px;width:74px;height:74px;background:var(--gelb);color:var(--tinte);opacity:.25;font-size:17px!important}#kB_.da{opacity:1}#kP{top:74px;left:50%;margin-left:-22px;width:44px;height:44px;background:rgba(20,21,18,.7)}#st{width:120px;height:120px;margin:-60px;border-radius:50%;border:3px solid rgba(255,255,255,.4);opacity:0;place-content:center}#stK{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.65)}
+button,a,input,label{touch-action:manipulation}.nurtipp{display:none!important}.tipp .nurtipp{display:grid!important}.tipp #nav button,.tipp .bahn *{touch-action:pan-x pan-y}.touch{display:none}.tipp .touch{display:grid}#kF,#kK,#kB_,#kP{pointer-events:auto;border-radius:50%;place-content:center;font:700 19px var(--s);touch-action:none}#kF{right:26px;bottom:34px;width:104px;height:104px;background:rgba(224,69,42,.86);color:#fff}#kK{right:140px;bottom:22px;width:74px;height:74px;background:radial-gradient(circle,rgba(20,21,18,.88) 60%,transparent 61%),conic-gradient(var(--gelb) var(--v,0deg),rgba(255,255,255,.2) 0)}#kB_{right:44px;bottom:152px;width:74px;height:74px;background:var(--gelb);color:var(--tinte);visibility:hidden;font-size:17px!important}#kB_.da{visibility:visible}#kP{top:74px;left:50%;margin-left:-22px;width:44px;height:44px;background:rgba(20,21,18,.7)}#st{width:120px;height:120px;margin:-60px;border-radius:50%;border:3px solid rgba(255,255,255,.4);opacity:0;place-content:center}#stK{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.65)}
 @media(max-width:700px){#kopf{grid-template-columns:52px 72px 52px;font-size:28px;line-height:40px;left:auto;right:18px;transform:none}#zeit{font-size:22px;line-height:40px}#stufe{font-size:32px}#wx i{width:80px}#feed{top:196px}#funk{max-width:200px;font-size:16px}#unten{bottom:auto;top:auto;bottom:160px;width:150px}}
 @media(max-width:560px){.duell{grid-template-columns:minmax(0,1fr);gap:4px;align-content:center}.vs{text-align:center;font-size:60px}.vk{height:44px}.vk .foto{margin-top:-4px}.t1 h3{text-align:left}.vt{gap:4px}.vt h3{font-size:24px}.alle .vk{height:56px}.alle .vk b{font-size:15px}.alle .vk small{font-size:12px}#eB{font-size:18px}}
 @media(max-height:520px){#funk{top:74px;max-width:260px;font-size:16px}#feed{top:172px;font-size:15px}#unten{left:50%;transform:translateX(-50%);width:230px;bottom:8px;gap:4px}#hp{height:28px}#hpT{font-size:24px;line-height:28px}#kr{display:none}#kopf{font-size:28px;line-height:38px}#zeit{line-height:38px}}
@@ -131,6 +131,10 @@ table{border-collapse:collapse;font:600 18px var(--s);width:100%}th,td{padding:2
 #mF{grid-template-columns:repeat(3,minmax(0,1fr))}#mW{grid-template-columns:repeat(4,minmax(0,1fr))}#mF .kachel,#mW .kachel{font-size:14px}@media(min-width:901px) and (max-height:900px){#mF{grid-template-columns:repeat(5,minmax(0,1fr))}#mW{grid-template-columns:repeat(6,minmax(0,1fr))}.tafel{width:min(460px,40vw)}#mF .kachel{font-size:14px}#mW .kachel{font-size:13px;padding:0 1px 4px}}@media(max-width:560px){.cr{grid-template-columns:minmax(0,1fr)}.cp{grid-template-columns:120px minmax(0,1fr);grid-template-rows:none;padding:0 10px 10px 0;column-gap:10px}.cbild{margin:0;grid-row:1/7;height:auto}.cbild .foto{width:120px;height:120px}.astu{grid-template-columns:minmax(0,1fr)}.astu h3,.afx .wahl{grid-column:auto}.afx .wahl{grid-column:1/3}}@media(min-width:901px) and (max-height:760px){#mW .kachel{font-size:13px}.kachel .foto{height:46px}#mW .foto{height:38px}.tafel{font-size:14px}#tF,#tW{line-height:1.2}#tW .wert:last-child{display:none}}
 @media(max-width:700px){#kopf small{font-size:12px}#funk{top:138px}#hilfe{top:236px}}
 @media(max-height:520px){#chef{top:112px;width:200px;grid-template-columns:1fr}#chef span{display:none}#chefG{grid-column:1}#funk{max-width:210px}#hilfe{top:170px;max-width:230px}#steuer{display:none}#mM{flex-wrap:nowrap}#mM .wahl{font-size:14px;padding-left:8px;padding-right:8px}}
+/* Handy: nur das Nötige, und nichts unter den Daumen */
+.tipp #fahrt,.tipp #kr,.tipp #schad{display:none}.tipp #hp{height:28px}.tipp #hpT{font-size:23px;line-height:28px}.tipp #boni{font-size:16px;min-height:0}.tipp #hilfe small{display:none}
+@media(orientation:portrait){.tipp #unten{top:70px;bottom:auto;left:18px;width:146px;gap:4px}.tipp #boni{order:9}.tipp #funk{top:134px;max-width:200px}.tipp #hilfe{top:196px;max-width:72vw}.tipp #gross{top:31%}.tipp #gA{font-size:min(9vw,44px)}.tipp #gB{font-size:17px;padding:0 20px}.tipp #chef{top:112px;left:18px;width:calc(100vw - 160px);transform:none}.tipp #kopf small{font-size:12px;white-space:nowrap}}
+@media(orientation:landscape){.tipp #feed{top:74px;right:134px;font-size:13px}.tipp #hilfe{top:128px;max-width:290px}.tipp #gA{font-size:38px}.tipp #gross{top:30%}}
 #fahrt{white-space:nowrap}@media(max-width:700px){#fahrt{gap:8px}#fahrt b{font-size:26px;min-width:84px}}
 </style>
 <div id="hud" hidden>
@@ -141,8 +145,8 @@ table{border-collapse:collapse;font:600 18px var(--s);width:100%}th,td{padding:2
 <div id="vor" hidden><div class="vkopf"><b>BRUTRAX</b><span id="vK"></span><span id="vM"></span></div><div id="vF"></div></div>
 <div id="zaehler" hidden></div>
 <div id="wdh" hidden><b>Letzter Abschuss</b><span><strong id="wN_"></strong> gegen <strong id="wO"></strong></span></div>
-<div id="pause" class="deckel" hidden><div class="karte"><h2>Feuerpause</h2><label>Geräusche<input id="oT" type="range" min="0" max="1" step=".05"></label><label>Musik<input id="oM" type="range" min="0" max="1" step=".05"></label><label>Maus-Tempo<input id="oS" type="range" min=".3" max="2.5" step=".1"></label><label>Grafik (links: automatisch)<input id="oG" type="range" min="-1" max="3" step="1"></label><label>Bildrate anzeigen<input id="oF" type="checkbox"></label><label>Weniger Wackeln und Blitzen<input id="oR" type="checkbox"></label><button class="gross" id="weiter" type="button">Weiter</button><button class="neben" id="raus" type="button">Einsatz abbrechen</button></div></div>
+<div id="pause" class="deckel" hidden><div class="karte"><h2>Feuerpause</h2><label>Geräusche<input id="oT" type="range" min="0" max="1" step=".05"></label><label>Musik<input id="oM" type="range" min="0" max="1" step=".05"></label><label>Maus-Tempo<input id="oS" type="range" min=".3" max="2.5" step=".1"></label><label>Grafik (links: automatisch)<input id="oG" type="range" min="-1" max="3" step="1"></label><label class="nurtipp">Einfache Steuerung<input id="oE" type="checkbox"></label><label class="nurtipp">Automatisch feuern<input id="oA" type="checkbox"></label><label>Bildrate anzeigen<input id="oF" type="checkbox"></label><label>Weniger Wackeln und Blitzen<input id="oR" type="checkbox"></label><button class="gross" id="weiter" type="button">Weiter</button><button class="neben" id="raus" type="button">Einsatz abbrechen</button></div></div>
 <div id="ende" class="deckel" hidden><div class="karte"><h2 id="eT"></h2><p id="eS"></p><div id="eP"></div><div id="eB"></div><div id="eW"></div><div id="eL"></div><button class="gross" id="nochmal" type="button">Nächster Einsatz</button><button class="neben" id="zurueck" type="button">In die Werkstatt</button></div></div>
-<script type="module" src="./src/spiel.js?v=10"></script>
+<script type="module" src="./src/spiel.js?v=11"></script>
 <script src="../daddelbude/album.js" defer></script>
 </body></html>
