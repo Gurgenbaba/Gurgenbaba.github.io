@@ -1,7 +1,7 @@
 // Deko am Haus, Spektakel je Standort und alles, was man aus der Luft tippt
 import * as THREE from 'three';
-import {Satz,Kleber,m,rund,bildTex} from './bau.js?v=3';
-import {SOCKEL,FH,RX,AX,ZQ} from './kern.js?v=3';
+import {Satz,Kleber,m,rund,bildTex} from './bau.js?v=4';
+import {SOCKEL,FH,RX,AX,ZQ} from './kern.js?v=4';
 const P=Math.PI,R=Math.random,std=o=>new THREE.MeshStandardMaterial({vertexColors:true,...o});
 export class Spektakel{
  constructor(sz,fx){this.fx=fx;this.sz=sz;this.dinge=[];const S=(n,g,ma,max,a=true)=>this.s[n]=new Satz(sz,g,ma,max,a);this.s={};const K=()=>new Kleber();
@@ -9,7 +9,7 @@ export class Spektakel{
   S('becken',K().add(rund(.62,.1,.5,.03),0x5a3a22,0,.62,0).add(rund(.62,.07,.5,.02),0x5a3a22,0,1.2,0).k(.06,.6,.06,0x5a3a22,-.25,.3,0).k(.06,.6,.06,0x5a3a22,.25,.3,0).geo(),std({roughness:.6}),6);S('nass',new THREE.BoxGeometry(.56,.5,.44),new THREE.MeshStandardMaterial({color:'#4fc3e8',transparent:true,opacity:.45,roughness:.05,emissive:'#2a90c0',emissiveIntensity:.5,depthWrite:false}),6,false);S('fisch',K().b(.05,0xffffff,0,0,0,1.5,1,.5,8).add(new THREE.ConeGeometry(.04,.07,5),0xffffff,-.09,0,0,0,0,-P/2).geo(),std({roughness:.3}),24,false);
   {const k=K().z(.015,.015,.4,0xffc53a,0,-.2,0).add(new THREE.TorusGeometry(.34,.025,8,26).rotateX(P/2),0xffc53a,0,-.42,0).add(new THREE.TorusGeometry(.18,.02,8,20).rotateX(P/2),0xffc53a,0,-.3,0);for(let i=0;i<8;i++){const a=i*P/4;k.z(.02,.02,.1,0xfff6e0,Math.cos(a)*.34,-.36,Math.sin(a)*.34).b(.035,0xdff4ff,Math.cos(a)*.34,-.5,Math.sin(a)*.34,.7,1.4,.7,6)}S('kron',k.geo(),std({roughness:.2,metalness:.8}),6,false)}
   S('licht',new THREE.SphereGeometry(.06,8,6),new THREE.MeshBasicMaterial(),150,false);
-  const sm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:2,blending:THREE.AdditiveBlending,vertexShader:'varying float y;varying vec3 c;void main(){y=uv.y;c=instanceColor;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}',fragmentShader:'varying float y;varying vec3 c;void main(){gl_FragColor=vec4(c*.5*pow(1.-y,1.3),1.);}'});S('strahl',new THREE.CylinderGeometry(.5,.08,26,14,1,true).translate(0,13,0),sm,4,false);
+  const sm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:2,blending:THREE.AdditiveBlending,vertexShader:'varying float y;varying vec3 c;void main(){y=uv.y;c=instanceColor;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}',fragmentShader:'varying float y;varying vec3 c;void main(){gl_FragColor=vec4(c*.5*pow(clamp(1.-y,0.,1.),1.3),1.);}'});S('strahl',new THREE.CylinderGeometry(.5,.08,26,14,1,true).translate(0,13,0),sm,4,false);
   const netz=(k,o)=>{const n=k.netz(o);n.visible=false;sz.add(n);return n};
   this.teppich=netz(K().k(8.6,.02,1,0xb81f2a,-.1,.045,ZQ).k(8.6,.022,.07,0xffc53a,-.1,.046,ZQ-.44).k(8.6,.022,.07,0xffc53a,-.1,.046,ZQ+.44),{roughness:.95});
   this.klavier=netz(K().add(rund(1.5,1.15,.5,.05),0x17181c,0,.62,0).add(rund(1.45,.1,.35,.03),0x17181c,0,.72,.38).k(1.3,.03,.2,0xffffff,0,.785,.42).k(.9,.3,.02,0xf6f1e4,0,1.0,.27).z(.2,.2,.07,0xb81f2a,0,.42,1.05).z(.03,.03,.4,0x55555c,0,.2,1.05),{roughness:.2});this.klavier.position.set(-6.7,0,1.1);this.klavier.rotation.y=.5;
