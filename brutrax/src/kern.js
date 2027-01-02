@@ -4,7 +4,7 @@ import { Karte, R, zufall } from './karte.js';
 import { FAHR, WAFFE, SCHWER, TEIL, MODUL, PANZERUNG, KOLOSS } from './regeln.js';
 import { denke } from './bots.js';
 import { CREW } from './ausbau.js';
-import { skillLauf, gedeckt, kombo, eroBauen, eroLauf } from './skills.js';
+import { skillLauf, eroBauen, eroLauf } from './skills.js';
 import { laufe, kommt, geschuetze, weltOrt } from './koloss.js';
 // Lenkwaffen: So viele Sekunden muss das Fadenkreuz auf dem Gegner bleiben, bis er erfasst ist
 export const PEIL = { rak: 1.4, blitz: 1.6 }, peilZeit = p => p.koloss ? 0 : p.waffe === 'rak' ? PEIL.rak * (p.fx.lenk ? .55 : 1) : p.waffe === 'zwil' ? p.fx.lenk ? 1.1 : 0 : PEIL[p.waffe] || 0;
@@ -17,11 +17,11 @@ const MG = { dmg: .75, rad: 0, v: 130, g: 2 };
 const WEICH = new Set(['scheune', 'huette', 'holz', 'wagen', 'ballen']);
 export class Panzer {
   // Wirkung der Teile, die noch dran sind
-  modulNeu() { for (const k in this.mo) Object.assign(this.mo[k], { hp: this.mo[k].m, t: 0, i: 0, von: null }); this.ks[0] = this.ks[1] = 0; this.frost = 0; this.pt = this.pv = 0; this.pa = this.ps = null; this.auf = this.dz = this.emp = this.kfest = this.seit_ = 0; this.brand = null; this.rep = 0; this.rest = 0; this.faul = 0; this.gang = 1; this.schalt = this.sk = this.last = this.pf = 0; }
+  modulNeu() { for (const k in this.mo) Object.assign(this.mo[k], { hp: this.mo[k].m, t: 0, i: 0, von: null }); this.ks[0] = this.ks[1] = 0; this.kf = this.sl = this.zp = 0; this.pt = this.pv = 0; this.pa = this.ps = null; this.auf = this.dz = this.emp = this.kfest = this.seit_ = 0; this.brand = null; this.rep = 0; this.rest = 0; this.faul = 0; this.gang = 1; this.schalt = this.sk = this.last = this.pf = 0; }
   setzT(L) { this.tl = L.filter(t => TEIL[t.i]).map(t => ({ ...t, T: TEIL[t.i], hp: TEIL[t.i].hp, ab: 0 })); this.zaehlT(); }
   zaehlT() { const n = this.n = { ersatz: 0, flick: 0, stachel: 0, duese: 0, ableiter: 0, mg: 0, optik: 0, lader: 0 }; for (const t of this.tl) if (!t.ab && t.i in n && n[t.i] < t.T.max) n[t.i]++; }
   constructor(o, i) {
-    Object.assign(this, { id: i, name: o.name, fahr: o.fahr, waffe: o.waffe, team: o.team, bot: !!o.bot, mag: o.mag || null, mc: [0, 0], ul: 0, frost: 0, lack: o.lack || 0, deck: o.deck || 0, spur: o.spur || 0, knall: o.knall || 0, boss: !!o.boss, koloss: !!o.koloss });
+    Object.assign(this, { id: i, name: o.name, fahr: o.fahr, waffe: o.waffe, team: o.team, bot: !!o.bot, mag: o.mag || null, mc: [0, 0], kf: 0, sl: 0, zp: 0, lack: o.lack || 0, deck: o.deck || 0, spur: o.spur || 0, knall: o.knall || 0, boss: !!o.boss, koloss: !!o.koloss });
     const F = this.F = { ...(o.koloss ? KOLOSS.F : FAHR[o.fahr]) }, W = this.W = { ...(o.koloss ? KOLOSS.W : WAFFE[o.waffe]) }, u = o.tu; this.weite = 1; if (F.flink) { W.lade /= F.flink; if (W.hitze) W.hitze /= F.flink; } this.fx = Object.fromEntries((o.fx || []).map(k => [k, 1])); const c = this.crew = o.crew || {}; { const x = this.fx; if (F.ruhig) W.v *= F.ruhig; if (x.flink) W.lade *= .88; if (x.kuehl) W.hitze *= .7; if (x.rad) W.rad *= 1.25; if (x.weit) { W.v *= 1.2; this.weite *= 1.2; } if (x.wucht) { W.wucht = (W.wucht || 1) * 2; W.dmg *= 1.08; } if (c.lindt) { W.v *= 1 + .12 * c.lindt; this.weite *= 1 + .08 * c.lindt; } if (c.brandt) W.lade *= 1 - .05 * c.brandt; if (c.arslan) F.cd /= 1 + .14 * c.arslan; if (c.kessler) F.cd /= 1 + .04 * c.kessler; if (c.krueger) { F.tempo *= 1 + .05 * c.krueger; F.acc *= 1 + .12 * c.krueger; } if (c.yildiz) F.wend *= 1 + .09 * c.yildiz; } if (u) { const [a, b, c, d] = u.f, [e, f, h] = u.w; F.hp = Math.round(F.hp * (1 + .025 * a)); F.tempo *= 1 + .02 * b; F.acc *= 1 + .02 * b; F.wend *= 1 + .025 * c; F.cd /= 1 + .04 * d; W.dmg *= 1 + .025 * e; W.lade /= 1 + .025 * f; W.v *= 1 + .03 * h; this.weite *= 1 + .03 * h; } if (o.boss && !o.koloss) { F.hp = 900; F.g = 1.75; F.m = 12; F.tempo = 8; F.acc = 4; F.wend = 1; W.dmg *= 1.25; W.rad *= 1.3; } const g = this.F.g; this.g = g; this.kt = [0, 0]; this.ki = [0, 0]; this.khM = 30 + this.F.hp * .12; this.kh = [this.khM, this.khM]; this.schl = 0; this.pf = 0; this.ks = [0, 0]; this.gang = 1; this.schalt = 0; this.dreh = 0; this.last = 0; this.sk = 0; this.mo = {}; for (const k in MODUL) this.mo[k] = { m: MODUL[k].hp * this.F.hp / 140, hp: 0, t: 0, i: 0, von: null }; this.modulNeu(); this.setzT(o.teile || []); this.hx = 1.45 * g; this.hy = .62 * g; this.hz = 2.15 * g;
     this.p = new V(); this.q = new Q(); this.v = new V(); this.w = new V(); this.ein = { gas: 0, lenk: 0, ziel: new V(), feuer: false, kraft: false };
     this.feder = new Float32Array(6); this.kills = 0; this.tode = 0; this.schaden = 0; this.serie = 0; this.kopf = {}; this.muend = new V(); this.rohr = new V(0, 0, 1); this.rad = [];
@@ -34,7 +34,7 @@ export function attrappe(o, x = 0, y = 0, z = 0, yaw = 0, m = 1) { const p = new
 export class Kern {
   constructor({ karte, modus, leute, schwer = 1, dauer = modus === 'auge' ? 400 : modus === 'jagd' ? 420 : 300, ziel, seed = 1, welt }) {
     const ero = modus === 'ero'; if (ero) { modus = 'team'; ziel ||= 250; } this.k = new Karte(karte); this.modus = modus; this.S = SCHWER[schwer]; this.w = zufall(seed); this.t = 0; this.dauer = dauer; this.ziel = ziel || (modus === 'team' ? 30 : modus === 'auge' || modus === 'jagd' ? 1e9 : 14); this.punkte = [0, 0];
-    this.welt = welt; this.grav = GRAV; this.matsch = welt === 'schlamm' ? .84 : 1; this.ero = null; if (ero) eroBauen(this); this.zb = []; this.jabos = []; this.minen = []; this.glut = []; this.folge = this.w() * 6 | 0; this.ev = []; this.schuss = []; this.blitze = []; this.kisten = []; this.wasser = this.k.wasser0; this.wasserZiel = this.wasser; this.tornado = null; this.glatt = 0; this.lage = null; this.lageT = 0; this.naechst = 32; this.nummer = 0; this.stufe = 7; this.kisteT = 9; this.augeT = 45; this.auge = null; this.wind = new V(3, 0, 1); this.ende = false; this.nr = 0; this.gewT = 0;
+    this.welt = welt; this.grav = GRAV; this.matsch = welt === 'schlamm' ? .84 : 1; this.ero = null; if (ero) eroBauen(this); this.jabos = []; this.minen = []; this.glut = []; this.folge = this.w() * 6 | 0; this.ev = []; this.schuss = []; this.blitze = []; this.kisten = []; this.wasser = this.k.wasser0; this.wasserZiel = this.wasser; this.tornado = null; this.glatt = 0; this.lage = null; this.lageT = 0; this.naechst = 32; this.nummer = 0; this.stufe = 7; this.kisteT = 9; this.augeT = 45; this.auge = null; this.wind = new V(3, 0, 1); this.ende = false; this.nr = 0; this.gewT = 0;
     this.pz = leute.map((o, i) => new Panzer(o, i)); if (modus === 'auge') { this.zone = { x: 0, z: 0, r: 138, r0: 138, x0: 0, z0: 0, nx: 0, nz: 0, nr: 84, ph: 0, t: 42, zu: 0 }; this.zoneNeu(); this.augeT = 1e9; this.lebend = leute.length; this.kisteT = 4; for (let i = 0; i < 14; i++) this.kisteNeu(0); } if (welt === 'tornado') this.naechst = 14; if (welt === 'frost') this.glatt = 1; for (const p of this.pz) if (!p.koloss) this.rein(p); if (modus === 'jagd') { this.jagd = { leben: 24, ko: this.pz.find(p => p.koloss), sieg: 0, kommt: 15 }; this.jagd.ko.tot = 1e9; this.jagd.ko.p.set(0, -99, 0); }
   }
   tausch(o) { const a = this.pz[0], p = new Panzer(o, 0); this.rein(p); if (a) { p.p.copy(a.p).y += .5; p.q.copy(a.q); } p.schutz = 0; this.pz = [p]; return p; }
@@ -94,8 +94,7 @@ export class Kern {
   treff(z, von, n, art, px, py, pz) {
     if (z.koloss) { z.pf = 0; n *= z.wut ? .62 : .2; }
     if (z.pf) { n *= z.pf; z.pf = 0; } if (z.schl) { n -= Math.min(z.schl, n * .85); z.schl = 0; } if (z.n.ableiter && (art === 'wetter' || art === 'blitz' || art === 'ari' || art === 'jabo')) n *= 1 - .15 * z.n.ableiter;
-    if (z.tot || z.schutz > 0 || this.ende) return; if (von && von !== z && !this.feind(von, z)) return; if (von && von !== z && this.zb.length && gedeckt(this, z, von)) n *= .25; if (z.frost > 0 && n >= 12 && von && von !== z && !['frost', 'sturm', 'feuer'].includes(art) && !(z.schild > 0)) { n *= 1.6; z.frost = 0; kombo(this, von, 'split', z.p.x, z.p.y, z.p.z); }
-    if (von && von !== z && von.fx?.krit && art === von.waffe && this.w() < .1667) { n *= 2; this.melde('krit', { p: z, von, x: px ?? z.p.x, y: py ?? z.p.y + 1, z: pz ?? z.p.z }); } if (von && von !== z && von.mo?.turm.t > 0 && art === von.waffe) n *= .67;
+    if (z.tot || z.schutz > 0 || this.ende) return; if (von && von !== z && !this.feind(von, z)) return; if (von && von !== z && von.kf > 0) n *= 1.3; if (z.zp > 0) n *= .65; if (von && von !== z && von.fx?.krit && art === von.waffe && this.w() < .1667) { n *= 2; this.melde('krit', { p: z, von, x: px ?? z.p.x, y: py ?? z.p.y + 1, z: pz ?? z.p.z }); } if (von && von !== z && von.mo?.turm.t > 0 && art === von.waffe) n *= .67;
     if (von && von.wumms > 0) n *= 2; if (von && this.zone) n *= .2; if (von && von.bot && !z.bot) n *= this.S.dmg; if (this.jagd && von && von.team === 1 && !von.boss) n *= .5; if (this.jagd && z.team === 1 && !z.boss) n *= 1.7; if (von === z) n *= .4; if (z.schild > 0) n *= .25; if (von && von.st) n *= 1 + .1 * von.st; if (z.platte > 0) { const a = Math.min(z.platte, n); z.platte -= a; n -= a; z.lt = this.t; if (von && von !== z) z.letzter = [von, this.t, art]; if (n < .01) { this.melde('treffer', { p: z, von, n: a, art, x: px ?? z.p.x, y: py ?? z.p.y + 1, z: pz ?? z.p.z }); return; } }
     n = Math.min(n, z.hp); z.hp -= n; z.lt = this.t; if (von && von !== z) { von.schaden += n; z.letzter = [von, this.t, art]; }
     this.melde('treffer', { p: z, von, n, art, x: px ?? z.p.x, y: py ?? z.p.y + 1, z: pz ?? z.p.z });
@@ -132,7 +131,7 @@ export class Kern {
     if (!this.ende && (this.t > this.dauer || (this.modus === 'team' ? Math.max(...this.punkte) : Math.max(...this.pz.map(p => p.boss ? 0 : p.kills))) >= this.ziel || this.zone && this.lebend <= 1)) { if (this.zone) this.pz.filter(p => !p.tot).sort((a, b) => b.hp - a.hp).forEach((p, i) => p.platz = i + 1); this.ende = true; this.melde('ende', {}); }
   }
   kraft(p) {
-    if (!p.ein.kraft || p.cd > 0 || p.frost > 0) return; p.ein.kraft = false; const f = a1.set(0, 0, 1).applyQuaternion(p.q);
+    if (!p.ein.kraft || p.cd > 0) return; p.ein.kraft = false; const f = a1.set(0, 0, 1).applyQuaternion(p.q);
     if (p.fahr === 'kiebitz') { p.v.addScaledVector(f, 9 * (p.ein.gas < -.2 ? -1 : 1)); p.turbo = Math.max(p.turbo, 1.6); }
     if (p.fahr === 'dachs') p.schild = 3; if (p.fahr === 'flunder') p.nebel = 4.5;
     if (p.fahr === 'skorpion') p.turbo = Math.max(p.turbo, 5); if (p.fahr === 'hydra') { p.kfest = 6; for (const s of [0, 1]) if (p.kt[s] > 0) p.kt[s] = .01; } if (p.fahr === 'dolch') for (const o of this.pz) if (!o.tot && this.feind(p, o) && !o.boss && o.p.distanceTo(p.p) < 24) { o.emp = 3; o.empT = this.t; o.cd += 2; this.melde('emp', { p: o, von: p, x: o.p.x, y: o.p.y, z: o.p.z }); }
@@ -147,8 +146,8 @@ export class Kern {
   }
   // Antrieb: Jede Kette hat ihr eigenes Tempo. Gelenkt wird nur über den Unterschied
   antrieb(p, dt, vf, wy, steig, kont, turbo) {
-    const F = p.F, E = p.ein, b = 1.15 * p.g, kl_ = p.kt[0] > 0, kr_ = p.kt[1] > 0, kap = kl_ || kr_, T = F.tempo * turbo * this.matsch * (p.mo.motor.t > 0 ? .55 : 1) * (kap ? F.vier ? .85 : F.raeder ? .7 : .55 : 1) * (p.emp > 0 ? .5 : 1) * (p.frost > 0 ? .06 : 1) * (F.raeder ? this.k.hart(p.p.x, p.p.z) ? 1.1 : .84 : 1), sp = Math.min(1, Math.abs(vf) / F.tempo), ruhe = Math.abs(E.gas) < .1 && Math.abs(E.lenk) < .1;
-    const z = E.gas * T * (E.gas < 0 ? .6 : 1) * (1 - .22 * Math.abs(E.lenk)), D = E.lenk * F.wend * b * (1 - .28 * sp) * (this.glatt ? .85 : 1) * (p.frost > 0 ? .08 : 1);
+    const F = p.F, E = p.ein, b = 1.15 * p.g, kl_ = p.kt[0] > 0, kr_ = p.kt[1] > 0, kap = kl_ || kr_, T = F.tempo * turbo * this.matsch * (p.mo.motor.t > 0 ? .55 : 1) * (kap ? F.vier ? .85 : F.raeder ? .7 : .55 : 1) * (p.emp > 0 ? .5 : 1) * (F.raeder ? this.k.hart(p.p.x, p.p.z) ? 1.1 : .84 : 1), sp = Math.min(1, Math.abs(vf) / F.tempo), ruhe = Math.abs(E.gas) < .1 && Math.abs(E.lenk) < .1;
+    const z = E.gas * T * (E.gas < 0 ? .6 : 1) * (1 - .22 * Math.abs(E.lenk)), D = E.lenk * F.wend * b * (1 - .28 * sp) * (this.glatt ? .85 : 1);
     if (p.schalt > 0) p.schalt -= dt; const G = [0, .2, .42, .66, .86], q = Math.abs(p.ks[0] + p.ks[1]) / 2 / F.tempo; let n = p.gang; while (n < 5 && q > G[n]) n++; while (n > 1 && q < G[n - 1] - .06) n--; if (n !== p.gang) { if (n > p.gang && E.gas) { p.schalt = .24 + .045 * F.m; this.melde('schalt', { p, x: p.p.x, y: p.p.y, z: p.p.z }); } p.gang = n; }
     // Gemeinsames Tempo kommt vom Motor, der Unterschied vom Lenkgetriebe. So lenkt er auch beim Anfahren
     let k = (p.ks[0] + p.ks[1]) / 2, d = (p.ks[0] - p.ks[1]) / 2, last = 0; const zi = kl(z, -T, T), mehr = zi * k >= 0 && Math.abs(zi) > Math.abs(k), a = mehr ? F.acc * Math.min(1.3, turbo) * (1 - .62 * Math.min(1, Math.abs(k) / Math.max(T, 1))) * (p.schalt > 0 ? .12 : 1) + (Math.abs(k) < 1.5 ? .8 : 0) : ruhe ? .7 + F.acc * .32 : 3.4 + F.acc * .62;
@@ -181,7 +180,7 @@ export class Kern {
     if (up.y < .93) { a5.crossVectors(up, OBEN); w.addScaledVector(a5, (up.y < .3 ? 9 : 5) * dt); if (up.y < .6) { w.x *= 1 - 1.2 * dt; w.z *= 1 - 1.2 * dt; } }
     for (const e of p.ecke) { const r = a3.copy(e).applyQuaternion(p.q), x = p.p.x + r.x, y = p.p.y + r.y, z = p.p.z + r.z, h = k.boden(x, z, y), c = h - y; if (c <= 0) continue; if (k.auf) n0.set(0, 1, 0); else k.normale(x, z, n0); const vn = (v.x + w.y * r.z - w.z * r.y) * n0.x + (v.y + w.z * r.x - w.x * r.z) * n0.y + (v.z + w.x * r.y - w.y * r.x) * n0.z, N = Math.max(0, 70 * Math.min(c, 1) - 5 * vn) * dt, fr = Math.min(.5, N * .5 / (v.length() + .1)); const jx = n0.x * N - v.x * fr, jy = n0.y * N, jz = n0.z * N - v.z * fr; v.x += jx; v.y += jy; v.z += jz; dreh(r, jx, jy, jz, .6); if (vn < -7 && kont < 2 && this.t - (p.rum || 0) > .4) { p.rum = this.t; this.melde('rums', { x, y: h, z, n: -vn }); } }
     // Gebäude
-    for (const o of k.eis.length ? k.dinge.concat(k.eis) : k.dinge) {
+    for (const o of k.dinge) {
       if (o.weg) continue; const W = o.hx + o.hz + 4; if (Math.abs(o.x - p.p.x) > W || Math.abs(o.z - p.p.z) > W || Math.abs(o.y - p.p.y) > o.hy + 2) continue; if (p.p.y - .5 * g > o.y + o.hy) continue;
       for (const s of [-.62, 0, .62]) {
         const r = a3.set(0, .15 * g, s * p.hz).applyQuaternion(p.q), rr = p.hx * .95, x = p.p.x + r.x - o.x, y = p.p.y + r.y - o.y, z = p.p.z + r.z - o.z; let nx, nz, d;
@@ -301,7 +300,6 @@ export class Kern {
           for (let i = 0; i < 4; i++) { const m = L * (i + .5) / 4, x = o.x + x1 * m, z = o.z + z1 * m, u = this.k.hoch(x, z) - .2, t = { typ: 'truemmer', x, z, yaw: f.r, c: z1, s: x1, hx: 1.1, hy: .95, hz: L / 8, unten: u, y: u + .95, id: this.k.dinge.length, aus: o.typ, n: i }; this.k.dinge.push(t); this.melde('truemmer', { o: t }); } this.k.netz(); this.melde('umfall', { o, r: f.r, L }); } }
   }
   einschlag(b, p, o) {
-    if (o?.typ === 'eis') o = null;
     const W = b.W; let { x, y, z } = b.p; if (b.w === 'blitz') { b.fest = 1; b.rest = 1; b.an = p; if (p) b.ort = b.p.clone().sub(p.p).applyQuaternion(p.q.clone().invert()); this.melde('kleb', { x, y, z }); return; }
     if (p && b.w === 'mg') { b.weg = 1; this.melde('einschlag', { w: 'mg', x, y, z, p, r: b.v.clone().normalize() }); p.schl = this.wunde(p, b.von, W.dmg, x, y, z); this.treff(p, b.von, W.dmg, 'mg', x, y, z); return; }
     if (p && W.wucht && !(p.schutz > 0) && !p.koloss) { const q = b.v.clone().normalize(), n = W.wucht * (b.ab ? .5 : 1) / F2(p); p.v.addScaledVector(q, n); a1.set(x, y, z).sub(p.p); a2.crossVectors(a1, q).multiplyScalar(n * .22); a2.y *= .35; p.w.add(a2); }
