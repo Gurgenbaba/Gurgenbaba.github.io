@@ -1,7 +1,7 @@
 // Bots: sehen, zielen mit Vorhalt, fahren über das Wegenetz, nutzen Kisten und Wetter.
 import { Vector3 as V } from 'three';
 import { geschuetze, weltOrt } from './koloss.js';
-import { skillBot, eroBot } from './skills.js';
+import { skillBot, eroBot, fahneBot } from './skills.js';
 const wi = a => Math.atan2(Math.sin(a), Math.cos(a)), f = new V(), z = new V();
 export function denke(K, p, dt) {
   const b = p.kopf, S = K.S, W = p.W, k = K.k; b.t = (b.t ?? K.w() * .4) - dt; b.wt = (b.wt ?? 0) - dt; b.r = (b.r ?? K.w() * 9) + dt;
@@ -18,6 +18,7 @@ export function denke(K, p, dt) {
     const Z = K.zone, zd = Z ? Math.hypot(p.p.x - Z.nx, p.p.z - Z.nz) : 0; if (Z && zd > Math.max(4, Z.nr * .8) && (Z.zu || Z.t < 14)) { const a = K.w() * 6.28, r = K.w() * Z.nr * .6; gx = Z.nx + Math.sin(a) * r; gz = Z.nz + Math.cos(a) * r; }
     else if (K.lage === 'lawine' && k.hoch(p.p.x, p.p.z) < 5) { let m = 1e9; for (const q of k.frei) if (k.hoch(q[0], q[1]) > 5.6) { const e = Math.hypot(q[0] - p.p.x, q[1] - p.p.z) + K.w() * 14; if (e < m) { m = e; gx = q[0]; gz = q[1]; } } }
     else if (T && Math.hypot(T.x - p.p.x, T.z - p.p.z) < 27) { const a = Math.atan2(p.p.x - T.x, p.p.z - T.z) + .5; gx = p.p.x + Math.sin(a) * 34; gz = p.p.z + Math.cos(a) * 34; }
+    else if (K.fa && p.team < 2 && (K.fa[1 - p.team].tr === p || K.fa[p.team].liegt || K.w() < (p.hp < p.F.hp * .45 && c ? .3 : .85))) { [gx, gz] = fahneBot(K, p); if (!k.offen(gx, gz)) gx = undefined; }
     else if (c) { gx = c.x; gz = c.z; }
     else if (K.ero && K.w() < .8) { [gx, gz] = eroBot(K, p); if (!k.offen(gx, gz)) { const e = K.ero[p.ez]; gx = e.x; gz = e.z; } }
     else if (o) {

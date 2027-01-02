@@ -41,3 +41,21 @@ export function eroLauf(K, dt) {
 }
 // Welchen Punkt soll ein Bot nehmen?
 export function eroBot(K, p) { let b = null, m = 1e9; const w = K.w; for (const e of K.ero) { const d = Math.hypot(p.p.x - e.x, p.p.z - e.z), freunde = K.pz.filter(q => q !== p && !q.tot && q.team === p.team && Math.hypot(q.p.x - e.x, q.p.z - e.z) < 16).length, mein = e.o === p.team && Math.abs(e.f) === 1, q = d * .7 + freunde * 22 + (mein ? 80 : 0) + w() * 14 - (e.i === p.ez ? 16 : 0); if (q < m) { m = q; b = e; } } p.ez = b.i; const a = w() * 6.28, r = Math.sqrt(w()) * ERO_R * .7; return [b.x + Math.sin(a) * r, b.z + Math.cos(a) * r]; }
+// ---------- Modus Fahnenraub: fremde Fahne holen und zur eigenen bringen ----------
+export const FAHNE_R = 4.6;
+export function fahneBauen(K) { const k = K.k; K.fa = [1, -1].map((v, t) => { let b = null, m = 1e9; for (let x = -20; x <= 20; x += 2) for (let z = 32; z <= 52; z += 2) { if (!k.offen(x, v * z) || k.hoch(x, v * z) < k.wasser0 + 2) continue; const d = Math.abs(x) * 1.3 + Math.abs(z - 42) + k.steil(x, v * z) * 25; if (d < m) { m = d; b = [x, v * z]; } } const [x, z] = b || [0, v * 42], y = k.hoch(x, z); return { t, hx: x, hy: y, hz: z, x, y, z, tr: null, liegt: 0 }; }); }
+const heim = f => { f.x = f.hx; f.y = f.hy; f.z = f.hz; f.tr = null; f.liegt = 0; }, daheim = f => !f.tr && !f.liegt;
+export function fahneLauf(K, dt) {
+  for (const f of K.fa) {
+    const sag = (n, p) => K.melde('fahne', { n, t: f.t, p, x: f.x, y: f.y, z: f.z });
+    if (f.tr) { const p = f.tr; if (p.tot) { f.tr = null; f.liegt = 18; f.x = Math.max(-88, Math.min(88, f.x)); f.z = Math.max(-88, Math.min(88, f.z)); f.y = Math.max(K.k.hoch(f.x, f.z), K.wasser); sag('fallen', p); continue; } f.x = p.p.x; f.y = p.p.y; f.z = p.p.z; const e = K.fa[p.team]; if (daheim(e) && Math.hypot(p.p.x - e.hx, p.p.z - e.hz) < FAHNE_R + 1) { K.punkte[p.team]++; p.fb = (p.fb || 0) + 1; heim(f); sag('punkt', p); } continue; }
+    if (f.liegt && (f.liegt -= dt) <= 0) { heim(f); sag('zurueck', null); continue; }
+    for (const p of K.pz) { if (p.tot || p.team > 1 || p.schirm || Math.hypot(p.p.x - f.x, p.p.z - f.z) > FAHNE_R || Math.abs(p.p.y - f.y) > 5) continue; if (p.team === f.t) { if (f.liegt) { heim(f); sag('zurueck', p); break; } } else { f.tr = p; f.liegt = 0; p.schutz = 0; sag('weg', p); break; } }
+  }
+}
+// Wo soll ein Bot hin? Träger nach Hause, sonst klauen, verteidigen, verfolgen oder begleiten
+export function fahneBot(K, p) {
+  const w = K.w, mein = K.fa[p.team], ihr = K.fa[1 - p.team], um = (x, z, r) => { const a = w() * 6.28, q = Math.sqrt(w()) * r; return [x + Math.sin(a) * q, z + Math.cos(a) * q]; }; if (ihr.tr === p) return daheim(mein) ? [mein.hx, mein.hz] : um(mein.hx, mein.hz, 12);
+  const nr = K.pz.filter(q => q.team === p.team).indexOf(p), d = f => Math.hypot(p.p.x - f.x, p.p.z - f.z); if (mein.liegt && d(mein) < 70) return [mein.x, mein.z]; if (mein.tr && (nr === 0 || nr === 3 || d(mein) < 30)) { const v = mein.tr.v; return [mein.x + v.x * 2, mein.z + v.z * 2]; }
+  if (ihr.tr && nr !== 0) return w() < .7 ? um((ihr.x + mein.hx) / 2, (ihr.z + mein.hz) / 2, 9) : um(mein.hx, mein.hz, 16); if (nr === 0) return um(mein.hx, mein.hz, 17); return [ihr.x, ihr.z];
+}
