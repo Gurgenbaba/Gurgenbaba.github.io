@@ -23,6 +23,7 @@ const spiegel = f => [f(1), f(-1)];
 const nieten = (n, x0, z0, x1, z1, y) => Array.from({ length: n }, (_, i) => t(Ku(.035, 6, 4), ME.stahl, x0 + (x1 - x0) * i / (n - 1), y, z0 + (z1 - z0) * i / (n - 1)));
 const lampe = (x, y, z, r = .13) => [t(Zy(r * 1.25, r * 1.1, .16, 14), ME.dunkel, x, y, z, Math.PI / 2), t(Zy(r, r, .03, 14), leucht(0xfff0c8, 7), x, y, z + .09, Math.PI / 2)];
 
+const R8 = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 export const RUMPF = {
   kiebitz: () => bau([
     t(P([[-1.9, -.3], [1.7, -.32], [2.35, .02], [2.2, .16], [.7, .52], [-.2, .66], [-1.75, .6], [-2.1, .2]], 1.7), 'A'),
@@ -49,6 +50,18 @@ RUMPF.flunder = () => bau([
 ]);
 const fuss = (r, h, f = 'B') => [t(Zy(r, r * 1.12, .16, 24), ME.dunkel, 0, .06), t(Zy(r * .84, r, h, 8), f, 0, .1 + h / 2, 0, 0, Math.PI / 8), nieten(6, -r * .5, r * .6, r * .5, r * .6, .14 + h)];
 // Turm (dreht), Rohr (nickt, Drehpunkt bei 0,0,0 → +z)
+// Der Brutrax: eine Fabrik auf Ketten. Maße in Panzergröße, im Spiel vierfach
+Object.defineProperty(RUMPF, 'koloss', { value: () => bau([
+  t(P([[-2.25, -.45], [2.0, -.45], [2.45, -.05], [2.35, .55], [1.95, .92], [-2.2, .92], [-2.45, .4]], 2.05, .05), 'A'), t(K(2.95, .1, 4.5, .03), 'A', 0, .86, -.1), t(K(2.5, .34, 2.1, .05), 'A', 0, 1.05, -.1),
+  // Schaufel mit Zähnen und Warnstreifen
+  t(P([[-.08, -.75], [.2, -.8], [.1, -.3], [.14, .2], [.3, .42], [.18, .46], [-.06, .2], [-.1, -.3]], 3.2, .02), ME.stahl, 0, 0, 2.62), R8(9, i => t(new T.ConeGeometry(.1, .42, 4), ME.stahl, -1.44 + i * .36, -.72, 2.92, 1.75)), R8(8, i => t(K(.16, .03, .03, .005), i & 1 ? ME.gelb : ME.dunkel, -1.4 + i * .4, .38, 2.9)), spiegel(s => t(K(.12, .16, .9, .03), ME.dunkel, s * .9, -.25, 2.25, .1)),
+  // Ofenmaul vorn und Glut in den Fugen
+  t(K(1.5, .5, .12, .05), ME.dunkel, 0, .42, 2.36, -.22), R8(7, i => t(K(.07, .4, .1, .02), ME.stahl, -.6 + i * .2, .42, 2.43, -.22)), t(K(1.34, .36, .04), leucht(0xff5a14, 4), 0, .42, 2.39, -.22), spiegel(s => [t(Ku(.17, 16, 10), ME.dunkel, s * .78, .98, 1.98), t(Ku(.115, 14, 10), leucht(0xff3a10, 3.2), s * .78, .99, 2.08), t(K(.44, .07, .3, .02), 'B', s * .76, 1.14, 2.0, .1, 0, s * .32)]),
+  // Brücke mit Fenstern, Geländer, Leitern
+  t(K(.95, .6, .7, .05), 'A', 0, 1.38, -1.35), t(K(1.1, .07, .85, .02), 'B', 0, 1.7, -1.35), R8(5, i => t(K(.13, .14, .03, .01), leucht(0xffc060, 4), -.34 + i * .17, 1.48, -.99)), spiegel(s => R8(3, i => t(K(.03, .14, .13, .01), leucht(0xffc060, 4), s * .48, 1.48, -1.55 + i * .2))), t(Zy(.02, .03, .9, 6), ME.stahl, .35, 2.1, -1.5), t(Ku(.04, 8, 6), leucht(0xff2010, 9), .35, 2.56, -1.5), t(Zy(.18, .05, .1, 14), ME.stahl, -.3, 1.82, -1.45, .5),
+  spiegel(s => [R8(11, i => t(Zy(.014, .014, .2, 5), ME.stahl, s * 1.44, 1.0, 1.95 - i * .4)), t(Zy(.014, .014, 4.1, 5), ME.gelb, s * 1.44, 1.1, -.05, Math.PI / 2), t(K(.12, .12, 4.3, .03), 'B', s * 1.5, .78, -.1), nieten(22, s * 1.57, 2.0, s * 1.57, -2.2, .78), R8(6, i => t(K(.03, .06, .16, .01), leucht(0xff8a2a, 3), s * 1.06, -.02, 1.5 - i * .6)), t(Zy(.1, .1, 1.9, 12), ME.kupfer, s * 1.2, 1.0, -.15, Math.PI / 2), R8(4, i => t(To(.11, .025, 6, 14), ME.stahl, s * 1.2, 1.0, .6 - i * .5)), t(Zy(.24, .24, .5, 16), 'B', s * 1.12, 1.06, -1.75), t(Zy(.25, .25, .05, 16), ME.stahl, s * 1.12, 1.2, -1.75)]),
+  t(K(1.7, .5, .1, .04), ME.dunkel, 0, .35, -2.42, .2), t(Zy(.34, .34, .1, 20), leucht(0xff5a14, 6), 0, .35, -2.47, 1.77), t(To(.36, .06, 8, 22), ME.stahl, 0, .35, -2.49, .2), R8(4, i => t(K(.05, .7, .05, .01), ME.stahl, -.27 + i * .18, .35, -2.52, .2)),
+]) });
 export const TURM = {
   donner: () => [bau([fuss(.95, .55), t(P([[-1.1, 0], [.75, 0], [.9, .35], [.4, .72], [-.8, .78], [-1.2, .5]], 1.5, .1), 'A', 0, .28), t(Zy(.42, .42, .9, 18), ME.stahl, 0, .7, -1.1, 0, 0, Math.PI / 2), [-.3, 0, .3].map(x => t(Zy(.45, .45, .07, 18), ME.gelb, x, .7, -1.1, 0, 0, Math.PI / 2))]),
     bau([t(Zy(.3, .36, 1.2, 18), ME.dunkel, 0, 0, .9, Math.PI / 2), t(Zy(.26, .28, 1.3, 18), 'B', 0, 0, 1.7, Math.PI / 2), t(Zy(.38, .3, .42, 18), ME.stahl, 0, 0, 2.5, Math.PI / 2), t(To(.37, .05, 6, 18), ME.kupfer, 0, 0, 2.7), t(Zy(.24, .24, .02, 16), [0x050505, 0, 1], 0, 0, 2.72, Math.PI / 2), spiegel(s => t(Zy(.06, .06, 1, 8), ME.stahl, s * .36, -.1, .95, Math.PI / 2))])],
@@ -65,6 +78,8 @@ TURM.kugel = () => [bau([fuss(.92, .5), t(P([[-.95, 0], [.7, 0], [.75, .42], [.1
   bau([t(Zy(.24, .3, .8, 16), ME.dunkel, 0, 0, .65, Math.PI / 2), [0, 1, 2, 3].map(i => { const a = i * 1.571 + .785; return t(new T.TubeGeometry(new T.CatmullRomCurve3([[.16, 0, .9], [.46, 0, 1.4], [.5, 0, 2], [.24, 0, 2.55]].map(p => new T.Vector3(...p))), 12, .06, 7), 'B', 0, 0, 0, 0, 0, a); }), t(Ku(.24, 16, 12), leucht(0x8fecff, 2.6), 0, 0, 1.8), t(To(.52, .05, 6, 22), ME.kupfer, 0, 0, 1.75)])];
 function klaue(z) { return [t(Zy(.02, .14, .4, 10), ME.stahl, 0, 0, z + .2, Math.PI / 2), [0, 1, 2].map(i => { const a = i * 2.094; return t(new T.TubeGeometry(new T.CatmullRomCurve3([[0, 0, .1], [.3, 0, -.02], [.36, 0, .22], [.22, 0, .42]].map(p => new T.Vector3(...p))), 8, .045, 6), ME.stahl, 0, 0, z, 0, 0, a); })]; }
 export const klaueGeo = () => bau([klaue(0)]);
+Object.defineProperty(TURM, 'koloss', { value: () => [bau([t(Zy(.95, 1.05, .2, 28), ME.dunkel, 0, .32), t(P([[-.95, 0], [.72, 0], [.86, .28], [.35, .62], [-.7, .66], [-1.05, .4]], 1.5, .06), 'A', 0, .42), t(K(1.56, .08, .2, .02), 'B', 0, .8, .3), spiegel(s => [t(Zy(.2, .2, .7, 14), ME.stahl, s * .82, .72, -.2, Math.PI / 2), t(Zy(.1, .1, .02, 12), leucht(0xff5a14, 5), s * .82, .72, .16, Math.PI / 2)])]),
+  bau([t(Zy(.34, .4, 1, 20), ME.dunkel, 0, 0, .8, Math.PI / 2), spiegel(s => [t(Zy(.15, .17, 2.3, 16), ME.stahl, s * .2, 0, 1.9, Math.PI / 2), t(Zy(.22, .2, .34, 16), 'B', s * .2, 0, 2.95, Math.PI / 2), t(Zy(.15, .15, .02, 16), ME.dunkel, s * .2, 0, 3.125, Math.PI / 2), t(Zy(.06, .06, .02, 12), leucht(0xff3a08, 1.6), s * .2, 0, 3.135, Math.PI / 2), R8(3, i => t(To(.17, .03, 6, 16), ME.kupfer, s * .2, 0, 1.3 + i * .5))])])] });
 export const DECKO = [
   () => [bau([t(Zy(.02, .03, .8, 6), ME.dunkel, 0, .4)]), bau([[0, 1, 2].map(i => { const a = i * 2.094; return [t(Zy(.012, .012, .36, 5), ME.stahl, Math.cos(a) * .18, .82, Math.sin(a) * .18, 0, -a, Math.PI / 2), t(new T.SphereGeometry(.1, 10, 6, 0, 6.3, 0, 1.6), ME.rot, Math.cos(a) * .36, .82, Math.sin(a) * .36, Math.PI / 2, 0, a)]; })])],
   () => [bau([t(Zy(.02, .03, .7, 6), ME.dunkel, 0, .35)]), bau([t(P([[-.4, .1], [-.5, .45], [-.3, .3], [-.05, .22], [.15, .5], [.3, .52], [.42, .42], [.3, .36], [.25, .1], [0, -.08], [-.2, -.05]], .07, .015), ME.kupfer, 0, .8), t(P([[.12, .5], [.1, .62], [.18, .57], [.22, .66], [.28, .52]], .06, .01), ME.rot, 0, .8), t(Zy(.012, .012, 1, 5), ME.dunkel, 0, .72, 0, Math.PI / 2)])],

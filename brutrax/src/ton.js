@@ -40,6 +40,12 @@ export class Ton {
       case 'kiste': if (e.p === ich) [523, 659, 784, 1046].forEach((f, i) => this.piep({ f0: f, f1: f, l: .16, v: .14, typ: 'triangle', t: i * .06 })); break; case 'heiss': if (e.p === ich) this.ras({ l: .9, f0: 6000, f1: 1400, v: .3, typ: 'highpass' }); break;
       case 'muh': if (e.n > .5 || Math.random() < .4) { const f = 130 + Math.random() * 70; P({ l: .75, f0: f, f1: f * 1.28, v: .3, typ: 'sawtooth' }); P({ l: .8, f0: f * 1.01, f1: f * .72, v: .3, typ: 'triangle', t: .3 }); } R({ l: .15, f0: 600, f1: 90, v: .5 * e.n }); break;
       case 'boing': for (let i = 0; i < 5; i++) P({ l: .16, f0: 170 + i * 60, f1: 420 + i * 70, v: .26 / (1 + i * .4), t: i * .09 }); break;
+      case 'koloss': for (const t of [0, 1.15]) for (const f of [58, 61.5, 87]) this.piep({ l: 1.1, f0: f, f1: f * .93, v: .3, typ: 'sawtooth', hall: 1, t }); this.ras({ l: 2.4, f0: 300, f1: 40, v: .7, buf: this.br, hall: 1 }); break;
+      case 'wut': this.boom(R, P, 1.8); for (const f of [44, 66, 93]) this.piep({ l: 1.9, f0: f, f1: f * 2.1, v: .24, typ: 'sawtooth', hall: 1, t: .2 }); break;
+      case 'tritt': R({ l: .4, f0: 260, f1: 35, v: 1, buf: this.br }); P({ l: .3, f0: 62, f1: 28, v: .9 }); P({ l: .22, f0: 420, f1: 300, v: .07, typ: 'square', hall: 1, t: .06 }); break;
+      case 'salve': for (let i = 0; i < 5; i++) P({ l: 1.1, f0: 1500 - i * 60, f1: 380, v: .12, typ: 'sine', t: .35 + i * .16 }); break;
+      case 'stampfan': for (let i = 0; i < 3; i++) P({ l: .26, f0: 300, f1: 330, v: .4, typ: 'sawtooth', t: i * .32, hall: 1 }); break;
+      case 'kstampf': this.boom(R, P, 2); P({ l: .8, f0: 70, f1: 20, v: 1.2 }); break;
       case 'stampf': R({ l: .5, f0: 500, f1: 40, v: 1.1 }); for (const t of [.1, .28]) P({ l: .13, f0: 640, f1: 430, v: .22, typ: 'sawtooth', t }); break;
       case 'bonus': if (e.p === ich) [660, 880, 1100, 1320].forEach((f, i) => this.piep({ f0: f, f1: f, l: .14, v: .14, typ: 'square', t: i * .07 })); break;
       case 'rolle': for (let i = 0; i < 6; i++) P({ l: .5, f0: 90, f1: 50, v: .4, typ: 'triangle', t: i * .4 }); break;

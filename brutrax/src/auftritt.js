@@ -8,8 +8,8 @@ export class Vorstellung {
   constructor(K, S, ich, H, karte, modus) {
     this.K = K; this.t = 0; this.ich = ich; this.auge = !!K.zone; this.L = this.auge ? 4 : 6.4; this.n = 4;
     const k = p => { const e = el('div', 'vk' + (p === ich ? ' ich' : '')); e.append(H.bild('F' + p.fahr), el('b', '', p === ich ? 'DU' : p.name), el('small', '', `${FAHR[p.fahr].name}, ${WAFFE[p.waffe].name}`)); return e; }, P = K.pz.filter(p => !p.boss);
-    $('vK').textContent = karte; $('vM').textContent = modus; const f = $('vF'); f.className = S.modus === 'team' ? 'duell' : 'alle';
-    f.replaceChildren(...S.modus === 'team' ? [el('div', 'vt t0', null, el('h3', '', 'Dein Team'), ...P.filter(p => !p.team).map(k)), el('div', 'vs', 'VS'), el('div', 'vt t1', null, el('h3', '', 'Gegner'), ...P.filter(p => p.team).map(k))] : P.map(k)); $('vor').hidden = false; $('vor').classList.remove('raus');
+    $('vK').textContent = karte; $('vM').textContent = modus; const f = $('vF'); const jg = S.modus === 'jagd'; f.className = S.modus === 'team' || jg ? 'duell' : 'alle';
+    f.replaceChildren(...jg ? [el('div', 'vt t0', null, el('h3', '', 'Ihr fünf'), ...P.filter(p => !p.team).map(k)), el('div', 'vs', 'VS'), el('div', 'vt t1 chefk', null, el('h3', '', 'Der Brutrax'), el('p', '', '', ...['Vier Geschütze, zwei Schlote, ein Ofen', 'Schießt sie ab, dann ist er offen', 'Bringt fünf Helfer mit'].map(x => el('span', '', x))))] : S.modus === 'team' ? [el('div', 'vt t0', null, el('h3', '', 'Dein Team'), ...P.filter(p => !p.team).map(k)), el('div', 'vs', 'VS'), el('div', 'vt t1', null, el('h3', '', 'Gegner'), ...P.filter(p => p.team).map(k))] : P.map(k)); $('vor').hidden = false; $('vor').classList.remove('raus');
   }
   // Liefert true, solange die Vorstellung läuft
   takt(dt, c, kamera, zahl) {
@@ -36,7 +36,7 @@ export class Wiederholung {
     for (let q = this.l + 1; q <= j; q++) for (const e of B.F[q].ev) if (!['rein', 'lage', 'ende', 'bonus', 'auge', 'zone'].includes(e.a)) { g.ereignis(e); ton.ereignis(e, g.c, null); } this.l = j;
   }
   kamera(dt, c, K) {
-    this.w += dt * .32; const v = this.B.von.p, o = this.B.p.p; a.copy(o).lerp(v, .18); a.y += 1; const d = kl(v.distanceTo(o) * .35 + 8, 9, 17), w = Math.atan2(v.x - o.x, v.z - o.z) + .9 + Math.sin(this.w) * .35; b.set(a.x + Math.sin(w) * d, 0, a.z + Math.cos(w) * d); b.y = Math.max(a.y + 3.2, K.k.hoch(b.x, b.z) + 1.8); if (!this.da) { this.da = 1; c.position.copy(b); } c.position.lerp(b, 1 - Math.exp(-3 * dt)); c.position.y = Math.max(c.position.y, K.k.hoch(c.position.x, c.position.z) + 1); c.up.set(0, 1, 0); c.lookAt(a); c.fov = 46; c.updateProjectionMatrix(); return a;
+    this.w += dt * .32; const v = this.B.von.p, o = this.B.p.p; a.copy(o).lerp(v, .18); a.y += 1; const d = kl(v.distanceTo(o) * .35 + 8, 9, 17) + (this.B.von.koloss || this.B.p.koloss ? 15 : 0), w = Math.atan2(v.x - o.x, v.z - o.z) + .9 + Math.sin(this.w) * .35; b.set(a.x + Math.sin(w) * d, 0, a.z + Math.cos(w) * d); b.y = Math.max(a.y + (d > 20 ? 9 : 3.2), K.k.hoch(b.x, b.z) + 1.8); if (!this.da) { this.da = 1; c.position.copy(b); } c.position.lerp(b, 1 - Math.exp(-3 * dt)); c.position.y = Math.max(c.position.y, K.k.hoch(c.position.x, c.position.z) + 1); c.up.set(0, 1, 0); c.lookAt(a); c.fov = 46; c.updateProjectionMatrix(); return a;
   }
   fertig() { this.aus = true; $('wdh').hidden = true; this.K.schuss = []; }
 }

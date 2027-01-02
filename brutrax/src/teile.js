@@ -4,6 +4,14 @@ import { t, bau, K, Zy, Ku, ME, gliedGeo, DECKO } from './modelle.js';
 const R = (n, f) => Array.from({ length: n }, (_, i) => f(i)), L_ = (f, n) => [f, 0, .4, n], To = (r, d, a = 8, b = 22, w) => new T.TorusGeometry(r, d, a, b, w), sp = f => [f(1), f(-1)], PI = Math.PI;
 const niet = (x, y, z) => t(Ku(.035, 6, 4), ME.stahl, x, y, z), rohr = (pts, d, f, n = 12) => t(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => new T.Vector3(...p))), n, d, 9), f);
 const CHROM = [0xd7dce0, 1, .16], SCHWARZ = [0x15171a, .3, .5], ORANGE = [0xff5a14, .1, .4], SAND = [0xa8956c, 0, .95], KNOCHEN = [0xe6dcc0, 0, .45], naht = (x, z, b, l) => sp(s => [t(new T.CapsuleGeometry(.028, l, 3, 6).rotateX(PI / 2), ME.kupfer, x + s * b, .02, z), t(new T.CapsuleGeometry(.028, b * 2, 3, 6).rotateZ(PI / 2), ME.kupfer, x, .02, z + s * l / 2)]);
+// Teile des Brutrax, nicht aufzählbar
+const KOLOSS = {
+  kgesch: () => [t(Zy(.4, .44, .14, 24), ME.dunkel, 0, .07), t(new T.SphereGeometry(.37, 26, 12, 0, 6.3, 0, PI / 2), 'A', 0, .13), t(To(.38, .03, 6, 28), 'B', 0, .16, 0, PI / 2), R(8, i => niet(Math.cos(i * .785) * .4, .15, Math.sin(i * .785) * .4)), t(Zy(.09, .11, .06, 14), ME.stahl, 0, .5, -.05), t(Ku(.045, 10, 8), L_(0xff2a0a, 9), .17, .42, -.12)],
+  kplatte: () => [t(K(.95, .09, 1.72, .02), 'A', 0, .05), t(K(.14, .1, 1.73, .01), 'B', .36, .055), [-.7, 0, .7].map(z => [-.36, 0, .36].map(x => niet(x, .1, z))), naht(0, 0, .42, 1.6), t(K(.5, .05, .5, .01), ME.stahl, -.08, .09, .3, 0, .3)],
+  kschlot: () => [t(Zy(.24, .28, .1, 20), ME.dunkel, 0, .05), t(Zy(.15, .2, 1.25, 22), 'A', 0, .7), R(3, i => t(To(.185 - i * .012, .025, 6, 22), 'B', 0, .35 + i * .35, 0, PI / 2)), t(To(.16, .04, 8, 22), ME.stahl, 0, 1.32, 0, PI / 2), t(Zy(.13, .13, .02, 18), L_(0xff5a14, 6), 0, 1.31)],
+};
+export const KROHR = () => [spiegelR(s => [t(Zy(.05, .06, .8, 12), ME.stahl, s * .09, 0, .55, PI / 2), t(Zy(.075, .075, .14, 12), 'B', s * .09, 0, .95, PI / 2)]), t(K(.34, .2, .3, .05), ME.dunkel, 0, 0, .2)];
+const spiegelR = f => [f(1), f(-1)];
 export const FORM = {
   blech: () => [t(K(1, .11, .82, .04), 'A', 0, .08), t(K(1.01, .115, .16, .03), 'B', 0, .08, .16), naht(0, 0, .47, .74), [-.4, .4].map(x => [-.3, .3].map(z => niet(x, .145, z))), t(K(.3, .05, .1, .02), ME.stahl, 0, .15, -.18)],
   kachel: () => [t(K(.86, .08, .74, .03), ME.dunkel, 0, .04), [-.21, .21].map(x => [-.18, .18].map(z => [t(K(.38, .2, .32, .05), 'B', x, .17, z), t(K(.3, .02, .06, .005, 1), ME.gelb, x, .275, z), t(Ku(.025, 6, 4), L_(0xff3010, 5), x + .13, .275, z + .1)])), rohr([[-.4, .1, -.36], [-.1, .2, -.42], [.3, .1, -.38]], .02, ME.rot)],
@@ -32,4 +40,5 @@ export const FORM = {
   pfanne: () => [t(Zy(.4, .34, .09, 30), SCHWARZ, 0, .06, .1), t(Zy(.37, .37, .02, 30), [0x2a2c2e, .7, .3], 0, .1, .1), t(K(.1, .05, .6, .02), ME.holz, 0, .1, -.52), t(Ku(.24, 20, 8), [0xffffff, 0, .35], .02, .115, .12, 0, 0, 0, [1.1, .12, .95]), t(Ku(.1, 14, 10), [0xffb01a, 0, .2, .15], .05, .15, .1, 0, 0, 0, [1, .7, 1])],
   fahne: () => { const g = new T.PlaneGeometry(1.05, .6, 18, 6), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * 6) * .07 * (p.getX(i) + .55)); g.computeVertexNormals(); const h = g.clone(); h.index.array.reverse(); h.attributes.normal.array.forEach((v, i, a) => a[i] = -v); return [t(Zy(.1, .13, .1, 12), ME.dunkel, 0, .05), t(Zy(.022, .028, 1.7, 8), CHROM, 0, .85), t(Ku(.05, 10, 8), [0xffc02a, 1, .2], 0, 1.72), [g, h].map(x => t(x, [0xff3b14, 0, .75], 0, 1.35, -.54, 0, PI / 2)), sp(s => [-1, 1].map(d => t(K(.012, .5, .1, .004, 1), SCHWARZ, s * .075, 1.35, -.55, d * .75)))]; },
 };
+for (const k in KOLOSS) Object.defineProperty(FORM, k, { value: KOLOSS[k] });
 const fertig = {}; export const teilGeo = i => fertig[i] ||= (() => { const g = bau(FORM[i]()); g.computeBoundingBox(); return g; })();

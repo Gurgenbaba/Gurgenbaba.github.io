@@ -7,7 +7,7 @@ export const FAHR = {
 };
 export const WAFFE = {
   donner: { name: 'Donnerbüchse', text: 'Dicke Granate mit Explosion', dmg: 30, rad: 5, v: 74, g: 16, lade: 1.45, stoss: 7, dreh: 2, streu: .03, weit: 48, reich: 'mittel' },
-  hagel: { name: 'Hagelwerfer', text: 'Eiskörner im Dauerfeuer, prallen einmal ab', dmg: 3.85, rad: 0, v: 88, g: 6, lade: .105, stoss: .35, dreh: 2.7, streu: .016, weit: 34, reich: 'mittel', hitze: .036 },
+  hagel: { name: 'Hagelwerfer', text: 'Eiskörner im Dauerfeuer, prallen einmal ab', dmg: 3.65, rad: 0, v: 88, g: 6, lade: .105, stoss: .35, dreh: 2.7, streu: .016, weit: 34, reich: 'mittel', hitze: .036 },
   haken: { name: 'Enterhaken', text: 'Zieht Gegner zu dir oder dich zur Wand', dmg: 41, rad: 0, v: 105, g: 0, lade: 1.7, stoss: 2, dreh: 2.6, streu: .016, weit: 30, reich: '58 m' },
   boe: { name: 'Böenkanone', text: 'Luftstoß, wirft Gegner und Geschosse weg', dmg: 54, rad: 0, v: 0, g: 0, lade: 1, stoss: 5, dreh: 2.6, streu: 0, weit: 13, reich: 'kurz' },
   blitz: { name: 'Blitzmarker', text: 'Klebt fest, eine Sekunde später schlägt der Blitz ein', dmg: 52, rad: 6, v: 82, g: 9, lade: 2.3, stoss: 3, dreh: 2.1, streu: .024, weit: 50, reich: 'weit' },
@@ -28,6 +28,8 @@ export const TEIL = {
   horn: { name: 'Hörner', p: 0 }, schaedel: { name: 'Blechschädel', p: 150 }, blau: { name: 'Blaulicht', p: 0 }, megafon: { name: 'Megafon', p: 60 }, rohr: { name: 'Qualmrohr', p: 0 }, reifen: { name: 'Ersatzreifen', p: 0 }, grill: { name: 'Kugelgrill', p: 120 }, toaster: { name: 'Toaster', p: 80 }, stuhl: { name: 'Gartenstuhl', p: 80 }, glocke: { name: 'Kuhglocke', p: 60 }, schuessel: { name: 'Sat-Schüssel', p: 90 }, wanne: { name: 'Badewanne', p: 260 }, propeller: { name: 'Propeller', p: 140 }, saege: { name: 'Kettensäge', p: 220 }, box: { name: 'Boombox', p: 180 }, pfanne: { name: 'Bratpfanne', p: 60 }, fahne: { name: 'Fahne', p: 0 },
 };
 for (const k in TEIL) { const t = TEIL[k]; t.art ||= 'spass'; t.w ||= 0; t.hp ||= 9; t.r ||= .35; t.text ||= 'Bringt nichts. Sieht gut aus.'; }
+// Der Brutrax ist nicht aufzählbar, damit er nie in Menüs, Kisten oder bei Bots auftaucht
+for (const [o, k, v] of [[TEIL, 'kgesch', { name: 'Geschützturm', text: '', art: 'koloss', w: 0, hp: 225, sch: 1, r: .5 }], [TEIL, 'kplatte', { name: 'Bordwand', text: '', art: 'koloss', w: 0, hp: 190, sch: .9, r: .62 }], [TEIL, 'kschlot', { name: 'Schornstein', text: '', art: 'koloss', w: 0, hp: 110, sch: .6, r: .5 }]]) Object.defineProperty(o, k, { value: v });
 // se: Seltenheit 0 bis 3, mu: Muster im Lack (0 glatt, 1 Streifen, 2 Flecken, 3 Hagelkörner, 4 Blitzadern, 5 Polarlicht, 6 Glut, 7 Eis, 8 Gold)
 export const LACK = [
   ['Ölzeug', 0xf2b90f, 0x23282b], ['Seenot', 0xd9401f, 0xe9e4d6], ['Tiefdruck', 0x2f6f86, 0xe0dccb], ['Moosfrosch', 0x5d7a35, 0xe6c34a], ['Möwe', 0xdcdcd2, 0xc7391e], ['Pflaume', 0x6d3558, 0xf0b44a], ['Rostlaube', 0x8c4a26, 0x3c5a5e], ['Nachtschicht', 0x25292d, 0xff7a1f],
@@ -46,7 +48,10 @@ export const NAMEN = ['Orkan-Olaf', 'Böen-Berta', 'Hagel-Holger', 'Nieselregine
 // Innenleben: hp hält aus, t Sekunden kaputt
 export const MODUL = { motor: { hp: 36, t: 6, aus: 'Motor brennt', tipp: 'Ab ins Wasser, das löscht' }, turm: { hp: 58, t: 4, aus: 'Turm klemmt', tipp: 'Mit dem ganzen Panzer zielen' }, lade: { hp: 38, t: 6, aus: 'Ladewerk kaputt', tipp: 'Nachladen dauert gerade doppelt so lang' } };
 export const PANZERUNG = { bug: .9, seite: 1.1, heck: 1.4, dach: 1.15 };
+export const KOLOSS = { F: { name: 'Der Brutrax', hp: 1500, g: 4, m: 60, tempo: 6, acc: 4, wend: .4, cd: 99, kraft: '', text: '' }, W: { name: 'Hauptgeschütz', dmg: 26, lade: 99, rad: 5, v: 60, g: 0, stoss: 0, dreh: .7, streu: 0, weit: 60 } };
 export const TOD = {
+  koloss: ['{b} stand im Granatteppich', 'Der Brutrax hat {b} zugedeckt'],
+  stampf: ['{b} ist jetzt ein Bodenbelag', '{b} wurde vom Brutrax plattgemacht'],
   feuer: ['{a} hat {b} den Motor angezündet', '{b} ist durchgebraten ({a})'],
   donner: ['{a} hat {b} zum Donnerwetter geschickt', '{b} wurde von {a} verteilt'],
   hagel: ['{a} hat {b} schockgefrostet', '{b} hatte keine Hagelversicherung ({a})'],
@@ -82,6 +87,10 @@ export const FUNK = {
   finale: ['WINDSTÄRKE 13. Die Skala geht nur bis 12. Uns doch egal.'],
   auge: ['Das Auge des Sturms liegt in der Mitte. Wer es holt, macht das Wetter.'],
   serie: ['{a} hat einen Lauf. Kann mal jemand das Fenster zumachen?', '{a} ist jetzt ein eigenes Tiefdruckgebiet.'],
+  koloss: ['Da kommt was Großes. Nein, größer. Das ist der Brutrax persönlich.', 'Der Brutrax hat Feierabend gemacht. Bei Ihnen.'],
+  wut: ['Alle Geschütze ab. Jetzt ist er sauer und vorn ist die Heizung offen.'],
+  jagdaus: ['Der Brutrax hat gewonnen. Er parkt jetzt, wo er will.', 'Keine Panzer mehr übrig. Der Nächste nimmt bitte den Bus.'],
+  jagdsieg: ['Der Brutrax ist Schrott. Abholung durch den Sperrmüll ab Dienstag.', 'Vierzig Tonnen Altmetall, frisch zerlegt. Saubere Arbeit.'],
   sieg: ['Aufklarend. Gut gemacht.', 'Sie sind jetzt offiziell ein Naturereignis.'],
   pleite: ['Dauerregen. Morgen wird es besser. Vielleicht.', 'Es lag am Wetter. Es liegt immer am Wetter.'],
 };

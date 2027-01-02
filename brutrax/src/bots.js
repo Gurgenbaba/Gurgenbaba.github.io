@@ -1,15 +1,16 @@
 // Bots: sehen, zielen mit Vorhalt, fahren über das Wegenetz, nutzen Kisten und Wetter.
 import { Vector3 as V } from 'three';
+import { geschuetze, weltOrt } from './koloss.js';
 const wi = a => Math.atan2(Math.sin(a), Math.cos(a)), f = new V(), z = new V();
 export function denke(K, p, dt) {
   const b = p.kopf, S = K.S, W = p.W, k = K.k; b.t = (b.t ?? K.w() * .4) - dt; b.wt = (b.wt ?? 0) - dt; b.r = (b.r ?? K.w() * 9) + dt;
   if (b.t <= 0) {
     b.t = .22 + K.w() * .2; let best = null, bw = -1e9;
     const seh = K.zone ? (K.t < 45 ? 8 : 15 + K.zone.ph * 8) : 999, letz = p.letzter && K.t - p.letzter[1] < 4 ? p.letzter[0] : null;
-    for (const o of K.pz) { if (o.tot || !K.feind(p, o) || o.schutz > .4) continue; const d = o.p.distanceTo(p.p); if (d > seh && o !== letz) continue; const s = !(o.nebel > 0 && d > 8) && !o.schirm && k.sicht(p.p.x, p.p.y + 1.3, p.p.z, o.p.x, o.p.y + .9, o.p.z), w = -d - (s ? 0 : 45) - o.hp * .12 + (o === b.ziel ? 14 : 0) + (p.letzter && p.letzter[0] === o && K.t - p.letzter[1] < 3 ? 18 : 0); if (w > bw) { bw = w; best = o; b.neu = s; } }
+    for (const o of K.pz) { if (o.tot || !K.feind(p, o) || o.schutz > .4) continue; const d = o.p.distanceTo(p.p); if (d > seh && o !== letz) continue; const s = !(o.nebel > 0 && d > 8) && !o.schirm && k.sicht(p.p.x, p.p.y + 1.3, p.p.z, o.p.x, o.p.y + .9, o.p.z), w = (o.koloss ? 22 - d * .5 : -d) - (s ? 0 : 45) - (o.koloss ? 0 : o.hp * .12) + (o === b.ziel ? 14 : 0) + (p.letzter && p.letzter[0] === o && K.t - p.letzter[1] < 3 ? 18 : 0); if (w > bw) { bw = w; best = o; b.neu = s; } }
     if (best !== b.ziel) { b.ziel = best; b.seit = K.t; } if (b.neu && !b.sieht) b.seit = K.t; b.sieht = b.neu;
   }
-  const o = b.ziel && !b.ziel.tot ? b.ziel : null, d = o ? o.p.distanceTo(p.p) : 99;
+  const o = b.ziel && !b.ziel.tot ? b.ziel : null, d = o ? Math.max(2, o.p.distanceTo(p.p) - (o.koloss ? 6 : 0)) : 99;
   if (b.wt <= 0) {
     b.wt = 1.3 + K.w(); let gx, gz; const kiste = (typ, max) => { let r = null, m = max; for (const c of K.kisten) if (typ.includes(c.typ) && c.hoch < 14) { const e = Math.hypot(c.x - p.p.x, c.z - p.p.z); if (e < m) { m = e; r = c; } } return r; };
     const T = K.tornado, c = p.hp < p.F.hp * .45 ? kiste(['flick'], 90) : kiste(['auge', 'wumms', 'turbo', 'flick', 'platte', 'stufe'], K.zone ? 70 : b.mut ?? (b.mut = 22 + K.w() * 25));
@@ -19,7 +20,7 @@ export function denke(K, p, dt) {
     else if (c) { gx = c.x; gz = c.z; }
     else if (o) {
       if (!b.sieht) { gx = o.p.x; gz = o.p.z; }
-      else { let bw = 1e9; for (let i = 0; i < 7; i++) { const a = K.w() * 6.28, r = W.weit * (.65 + K.w() * .5), x = o.p.x + Math.sin(a) * r, y = o.p.z + Math.cos(a) * r; if (Math.abs(x) > 88 || Math.abs(y) > 88 || !k.offen(x, y)) continue; const h = k.hoch(x, y); if (h < K.wasser + .3) continue; const w = Math.hypot(x - p.p.x, y - p.p.z) - (k.sicht(x, h + 2, y, o.p.x, o.p.y + 1, o.p.z) ? 30 : 0) - h * 1.5; if (w < bw) { bw = w; gx = x; gz = y; } } }
+      else { let bw = 1e9; for (let i = 0; i < 7; i++) { const a = K.w() * 6.28, r = W.weit * (.65 + K.w() * .5) + (o.koloss ? 11 : 0), x = o.p.x + Math.sin(a) * r, y = o.p.z + Math.cos(a) * r; if (Math.abs(x) > 88 || Math.abs(y) > 88 || !k.offen(x, y)) continue; const h = k.hoch(x, y); if (h < K.wasser + .3) continue; const w = Math.hypot(x - p.p.x, y - p.p.z) - (k.sicht(x, h + 2, y, o.p.x, o.p.y + 1, o.p.z) ? 30 : 0) - h * 1.5; if (w < bw) { bw = w; gx = x; gz = y; } } }
     }
     if (gx === undefined) { const q = k.frei[K.w() * k.frei.length | 0]; gx = q[0]; gz = q[1]; }
     p.wegL = k.weg(p.p.x, p.p.z, gx, gz, v => (k.nh[v] < K.wasser + .2 && !p.F.schwebt ? 9 : 0) + (T && Math.hypot(-94 + v % 48 * 4 - T.x, -94 + (v / 48 | 0) * 4 - T.z) < 18 ? 9 : 0));
@@ -33,7 +34,7 @@ export function denke(K, p, dt) {
   if (b.fest > .8) { b.los = .9; b.fest = 0; b.ld = K.w() < .5 ? 1 : -1; b.wt = .9; } if (b.los > 0) { b.los -= dt; E.gas = -1; E.lenk = b.ld; }
   // Zielen
   E.feuer = false; if (o) {
-    const tt = W.v ? d / W.v : 0, e = S.fehler * (.35 + d / 55) * (1 + o.v.length() * .03); z.copy(o.p).addScaledVector(o.v, tt * .95); z.y += p.waffe === 'donner' ? 0 : .6; z.x += Math.sin(b.r * 1.7 + p.id) * e; z.z += Math.cos(b.r * 1.3 + p.id * 2) * e; z.y += Math.sin(b.r * 2.1) * e * .25;
+    const tt = W.v ? d / W.v : 0, e = S.fehler * (.35 + d / 55) * (1 + o.v.length() * .03); z.copy(o.p).addScaledVector(o.v, tt * .95); z.y += p.waffe === 'donner' ? 0 : .6; if (o.koloss) { let m = 1e9, t = null; for (const e of geschuetze(o)) if (!e.ab) { weltOrt(K, o, e, f); const q = f.distanceTo(p.p); if (q < m) { m = q; t = e; } } if (t) weltOrt(K, o, t, z).addScaledVector(o.v, tt * .9).setY(z.y + .9); } z.x += Math.sin(b.r * 1.7 + p.id) * e; z.z += Math.cos(b.r * 1.3 + p.id * 2) * e; z.y += Math.sin(b.r * 2.1) * e * .25;
     E.ziel.lerp(z, 1 - Math.exp(-9 * dt)); a: { if (!b.sieht || K.t - b.seit < S.reakt) break a; f.copy(E.ziel).sub(p.muend); const L = f.length(); f.normalize(); if (d > (p.waffe === 'boe' ? 20 : p.waffe === 'haken' ? 52 : p.waffe === 'kugel' ? 40 : 95)) break a; if (f.dot(p.rohr) < (L < 14 ? .93 : .985)) break a; if (S.feuer < 1 && Math.sin(b.r * 3.1) > S.feuer * 2 - 1) break a; E.feuer = p.waffe !== 'hagel' || p.hitze < .9; }
   } else { E.ziel.set(p.p.x + Math.sin(y) * 30, p.p.y + 1, p.p.z + Math.cos(y) * 30); }
   if (p.bonus && o && b.sieht && d < 60 && K.w() < .03) E.extra = true;
