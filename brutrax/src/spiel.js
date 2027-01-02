@@ -190,7 +190,7 @@ function messen(roh) {
 const neutral = () => { const E = g.end.uniforms; E.uZug.value = E.uRot.value = 0; E.uGrau.value = 0; };
 function schleife(t) {
   if (!TEST) requestAnimationFrame(schleife); let dt = Math.max(0, Math.min(.1, (t - letzt) / 1000)) || 0; letzt = t; if (art === 'laden' || !K) return; if (pause && !N) return; const roh = dt; messen(roh);
-  if (art === 'vor') { neutral(); g.zeigPanzer(K.pz, 0, 1); g.runde(K, dt); const z = vorst.takt(dt, g.c, d => kamera(d, 0), zahl); g.bild(dt, z); ton.lauf(null, K, g.c); if (vorst.aus) rundeLos(); return; }
+  if (art === 'vor') { neutral(); g.zeigPanzer(K.pz, 0, 1); g.runde(K, dt); const z = vorst.takt(dt, g.c, d => kamera(d, 0), zahl); g.bild(dt, z); ton.lauf(null, K, g.c); if (vorst.aus || N && performance.now() - seit > 7500) rundeLos(); return; }
   if (art === 'wdh') { neutral(); wdh.takt(dt, g, ton); if (wdh.aus) { ende(); return; } g.zeigPanzer(K.pz, dt * .5, 1); g.runde(K, dt * .5); const z = wdh.kamera(dt, g.c, K); g.bild(dt * .5, z); return; }
   if (art === 'menue' || art === 'ende' || art === 'titel') { neutral(); if (art === 'menue') H.foto(); const z = H.takt(dt); g.bild(dt, z); h2.setTransform(1, 0, 0, 1, 0, 0); h2.clearRect(0, 0, $('ov').width, $('ov').height); ton.lauf(null, { stufe: 7, tornado: null }, g.c); ton.kraft = 0; return; }
   if (N) zeitl = 1; zeitl += (1 - zeitl) * Math.min(1, dt * 3.5); dt *= zeitl;
