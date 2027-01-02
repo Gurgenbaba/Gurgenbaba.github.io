@@ -3,7 +3,7 @@ import { el } from './buch.js';
 import { KARTEN } from './karte.js';
 import { FAHR, WAFFE, SCHWER } from './regeln.js';
 import { NETZ } from './netz.js';
-const MOD = { team: 'Team-Schlacht', ffa: 'Jeder gegen jeden', auge: 'Kessel', jagd: 'Brutrax-Jagd' };
+const MOD = { team: 'Team-Schlacht', ero: 'Eroberung', ffa: 'Jeder gegen jeden', auge: 'Kessel', jagd: 'Brutrax-Jagd' };
 // Verschlüsselte Leitung zum Spielserver: WebRTC ohne Vermittler. Der Server erkennt neue Gäste am Namen in der ersten Anfrage
 class Leitung {
   constructor({ ip, port, fp }) { this.readyState = 0; this.auf({ ip, port, fp }).catch(() => this.close()); setTimeout(() => this.readyState || this.close(), 9000); }
@@ -39,7 +39,7 @@ export function onlineBauen({ S, merk, meiner, beginne, paket, tausch, namen, we
     return [kopf(`Raum ${R.code}`, satz || (R.chef ? 'Du bist Kommandant: Du stellst ein und startest.' : 'Der Kommandant stellt ein und startet.')), el('div', 'oraum', null, el('div', '', null, el('b', '', link), el('small', '', `Diesen Link an Mitspieler schicken. Ping ${ping} ms`)), kn('Link kopieren', 'wahl hell', 0, b => kopieren(b, link))),
       el('div', 'oleute', null, ...Array.from({ length: R.max }, (_, i) => { const p = R.leute[i]; return el('div', p ? p.ich ? 'selbst' : '' : 'frei', null, el('b', '', p ? p.n : 'Bot'), el('small', '', p ? `${FAHR[p.f]?.name}, ${(WAFFE[p.w]?.name || '').replace(/\u00ad/g, '')}${i ? '' : ', Kommandant'}` : 'rückt ein, bis jemand kommt')); })),
       wahl('Modus', Object.entries(MOD), R.modus, R.chef && !R.laeuft, k => w({ modus: k })), wahl('Karte', Object.entries(KARTEN).map(([k, v]) => [k, v.name]), R.karte, R.chef && !R.laeuft, k => w({ karte: k })), wahl('Bots', [0, 1, 2].map(i => [i, SCHWER[i].name]), R.schwer, R.chef && !R.laeuft, k => w({ schwer: k })),
-      ...(R.modus === 'team' ? [wahl('Seiten', [['gemischt', 'Auf beide verteilt'], ['zusammen', 'Alle zusammen gegen Bots']], R.seiten, R.chef && !R.laeuft, k => w({ seiten: k }))] : []), wahl('Raum', [[true, 'Für alle sichtbar'], [false, 'Nur mit Link']], R.offen, R.chef, k => w({ offen: k })),
+      ...(R.modus === 'team' || R.modus === 'ero' ? [wahl('Seiten', [['gemischt', 'Auf beide verteilt'], ['zusammen', 'Alle zusammen gegen Bots']], R.seiten, R.chef && !R.laeuft, k => w({ seiten: k }))] : []), wahl('Raum', [[true, 'Für alle sichtbar'], [false, 'Nur mit Link']], R.offen, R.chef, k => w({ offen: k })),
       el('div', 'reihe', null, kn(R.laeuft ? 'Runde läuft' : R.chef ? 'Angriff starten' : 'Warten auf den Kommandanten', 'gross', !R.chef || R.laeuft, () => { hallo(); schick({ a: 'start' }); }), kn('Raum verlassen', 'wahl', 0, () => { raum = null; schick({ a: 'raus' }); })), nm, el('p', 'leg', 'Dein Panzer ist der aus der Werkstatt. Du kannst ihn bis zum Start noch umbauen.')];
   }
   return { seite, hallo, an, schick, get raum() { return raum; }, get verbunden() { return ver === 2; }, get wunsch() { return !!wunsch; }, raus() { raum = null; schick({ a: 'raus' }); }, get ping() { return ping; } };

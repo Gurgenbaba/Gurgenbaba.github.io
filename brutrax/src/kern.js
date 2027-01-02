@@ -4,7 +4,7 @@ import { Karte, R, zufall } from './karte.js';
 import { FAHR, WAFFE, SCHWER, TEIL, MODUL, PANZERUNG, KOLOSS } from './regeln.js';
 import { denke } from './bots.js';
 import { CREW } from './ausbau.js';
-import { skillLauf, gedeckt } from './skills.js';
+import { skillLauf, gedeckt, kombo, eroBauen, eroLauf } from './skills.js';
 import { laufe, kommt, geschuetze, weltOrt } from './koloss.js';
 // Lenkwaffen: So viele Sekunden muss das Fadenkreuz auf dem Gegner bleiben, bis er erfasst ist
 export const PEIL = { rak: 1.4, blitz: 1.6 }, peilZeit = p => p.koloss ? 0 : p.waffe === 'rak' ? PEIL.rak * (p.fx.lenk ? .55 : 1) : p.waffe === 'zwil' ? p.fx.lenk ? 1.1 : 0 : PEIL[p.waffe] || 0;
@@ -33,8 +33,8 @@ export class Panzer {
 export function attrappe(o, x = 0, y = 0, z = 0, yaw = 0, m = 1) { const p = new Panzer(o, 0); if (m !== 1) { p.g *= m; } Object.assign(p, { hp: p.F.hp, tot: 0, turm: 0, nick: .06, lade: 0, hitze: 0, heiss: 0, cd: 0, schild: 0, schutz: 0, wumms: 0, turbo: 0, macht: 0, nebel: 0, schirm: 0, kontakt: 1 }); p.feder.fill(.24 * p.g); p.p.set(x, y + .91 * p.g, z); p.q.setFromAxisAngle(OBEN, yaw); return p; }
 export class Kern {
   constructor({ karte, modus, leute, schwer = 1, dauer = modus === 'auge' ? 400 : modus === 'jagd' ? 420 : 300, ziel, seed = 1, welt }) {
-    this.k = new Karte(karte); this.modus = modus; this.S = SCHWER[schwer]; this.w = zufall(seed); this.t = 0; this.dauer = dauer; this.ziel = ziel || (modus === 'team' ? 30 : modus === 'auge' || modus === 'jagd' ? 1e9 : 14); this.punkte = [0, 0];
-    this.welt = welt; this.grav = GRAV; this.matsch = welt === 'schlamm' ? .84 : 1; this.zb = []; this.jabos = []; this.minen = []; this.glut = []; this.folge = this.w() * 6 | 0; this.ev = []; this.schuss = []; this.blitze = []; this.kisten = []; this.wasser = this.k.wasser0; this.wasserZiel = this.wasser; this.tornado = null; this.glatt = 0; this.lage = null; this.lageT = 0; this.naechst = 32; this.nummer = 0; this.stufe = 7; this.kisteT = 9; this.augeT = 45; this.auge = null; this.wind = new V(3, 0, 1); this.ende = false; this.nr = 0; this.gewT = 0;
+    const ero = modus === 'ero'; if (ero) { modus = 'team'; ziel ||= 250; } this.k = new Karte(karte); this.modus = modus; this.S = SCHWER[schwer]; this.w = zufall(seed); this.t = 0; this.dauer = dauer; this.ziel = ziel || (modus === 'team' ? 30 : modus === 'auge' || modus === 'jagd' ? 1e9 : 14); this.punkte = [0, 0];
+    this.welt = welt; this.grav = GRAV; this.matsch = welt === 'schlamm' ? .84 : 1; this.ero = null; if (ero) eroBauen(this); this.zb = []; this.jabos = []; this.minen = []; this.glut = []; this.folge = this.w() * 6 | 0; this.ev = []; this.schuss = []; this.blitze = []; this.kisten = []; this.wasser = this.k.wasser0; this.wasserZiel = this.wasser; this.tornado = null; this.glatt = 0; this.lage = null; this.lageT = 0; this.naechst = 32; this.nummer = 0; this.stufe = 7; this.kisteT = 9; this.augeT = 45; this.auge = null; this.wind = new V(3, 0, 1); this.ende = false; this.nr = 0; this.gewT = 0;
     this.pz = leute.map((o, i) => new Panzer(o, i)); if (modus === 'auge') { this.zone = { x: 0, z: 0, r: 138, r0: 138, x0: 0, z0: 0, nx: 0, nz: 0, nr: 84, ph: 0, t: 42, zu: 0 }; this.zoneNeu(); this.augeT = 1e9; this.lebend = leute.length; this.kisteT = 4; for (let i = 0; i < 14; i++) this.kisteNeu(0); } if (welt === 'tornado') this.naechst = 14; if (welt === 'frost') this.glatt = 1; for (const p of this.pz) if (!p.koloss) this.rein(p); if (modus === 'jagd') { this.jagd = { leben: 24, ko: this.pz.find(p => p.koloss), sieg: 0, kommt: 15 }; this.jagd.ko.tot = 1e9; this.jagd.ko.p.set(0, -99, 0); }
   }
   tausch(o) { const a = this.pz[0], p = new Panzer(o, 0); this.rein(p); if (a) { p.p.copy(a.p).y += .5; p.q.copy(a.q); } p.schutz = 0; this.pz = [p]; return p; }
@@ -94,7 +94,7 @@ export class Kern {
   treff(z, von, n, art, px, py, pz) {
     if (z.koloss) { z.pf = 0; n *= z.wut ? .62 : .2; }
     if (z.pf) { n *= z.pf; z.pf = 0; } if (z.schl) { n -= Math.min(z.schl, n * .85); z.schl = 0; } if (z.n.ableiter && (art === 'wetter' || art === 'blitz' || art === 'ari' || art === 'jabo')) n *= 1 - .15 * z.n.ableiter;
-    if (z.tot || z.schutz > 0 || this.ende) return; if (von && von !== z && !this.feind(von, z)) return; if (von && von !== z && this.zb.length && gedeckt(this, z, von)) n *= .25;
+    if (z.tot || z.schutz > 0 || this.ende) return; if (von && von !== z && !this.feind(von, z)) return; if (von && von !== z && this.zb.length && gedeckt(this, z, von)) n *= .25; if (z.frost > 0 && n >= 12 && von && von !== z && !['frost', 'sturm', 'feuer'].includes(art) && !(z.schild > 0)) { n *= 1.6; z.frost = 0; kombo(this, von, 'split', z.p.x, z.p.y, z.p.z); }
     if (von && von !== z && von.fx?.krit && art === von.waffe && this.w() < .1667) { n *= 2; this.melde('krit', { p: z, von, x: px ?? z.p.x, y: py ?? z.p.y + 1, z: pz ?? z.p.z }); } if (von && von !== z && von.mo?.turm.t > 0 && art === von.waffe) n *= .67;
     if (von && von.wumms > 0) n *= 2; if (von && this.zone) n *= .2; if (von && von.bot && !z.bot) n *= this.S.dmg; if (this.jagd && von && von.team === 1 && !von.boss) n *= .5; if (this.jagd && z.team === 1 && !z.boss) n *= 1.7; if (von === z) n *= .4; if (z.schild > 0) n *= .25; if (von && von.st) n *= 1 + .1 * von.st; if (z.platte > 0) { const a = Math.min(z.platte, n); z.platte -= a; n -= a; z.lt = this.t; if (von && von !== z) z.letzter = [von, this.t, art]; if (n < .01) { this.melde('treffer', { p: z, von, n: a, art, x: px ?? z.p.x, y: py ?? z.p.y + 1, z: pz ?? z.p.z }); return; } }
     n = Math.min(n, z.hp); z.hp -= n; z.lt = this.t; if (von && von !== z) { von.schaden += n; z.letzter = [von, this.t, art]; }
@@ -128,7 +128,7 @@ export class Kern {
       if (p.macht > 0) { p.macht -= dt; p.mt = (p.mt || 0) - dt; if (p.mt <= 0) { p.mt = 1.5; let b, bd = 1e9; for (const o of this.pz) if (!o.tot && this.feind(p, o)) { const d = o.p.distanceTo(p.p); if (d < bd) { bd = d; b = o; } } if (b) this.blitze.push({ x: b.p.x + b.v.x * .5, z: b.p.z + b.v.z * .5, t: .8, dmg: 30, rad: 5.5, von: p, art: 'ari' }); } }
     }
     if (this.jagd) { const J = this.jagd; if (J.kommt > 0 && (J.kommt -= dt) <= 0) kommt(this, J.ko); if (J.aus > 0 && (J.aus -= dt) <= 0 && !this.ende) { this.ende = true; this.melde('ende', {}); } }
-    if (!this.ende) skillLauf(this, dt); this.felder(dt); this.anschub(dt); this.stoss(); this.flug(dt); this.kist(dt);
+    if (!this.ende) { skillLauf(this, dt); if (this.ero) eroLauf(this, dt); } this.felder(dt); this.anschub(dt); this.stoss(); this.flug(dt); this.kist(dt);
     if (!this.ende && (this.t > this.dauer || (this.modus === 'team' ? Math.max(...this.punkte) : Math.max(...this.pz.map(p => p.boss ? 0 : p.kills))) >= this.ziel || this.zone && this.lebend <= 1)) { if (this.zone) this.pz.filter(p => !p.tot).sort((a, b) => b.hp - a.hp).forEach((p, i) => p.platz = i + 1); this.ende = true; this.melde('ende', {}); }
   }
   kraft(p) {

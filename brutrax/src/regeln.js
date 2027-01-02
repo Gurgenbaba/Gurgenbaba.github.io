@@ -69,6 +69,7 @@ export const PANZERUNG = { bug: .9, seite: 1.1, heck: 1.4, dach: 1.15 };
 export const KOLOSS = { F: { name: 'Der Brutrax', hp: 2000, g: 4, m: 60, tempo: 6, acc: 4, wend: .4, cd: 99, kraft: '', text: '' }, W: { name: 'Hauptgeschütz', dmg: 26, lade: 99, rad: 5, v: 60, g: 0, stoss: 0, dreh: .7, streu: 0, weit: 60 } };
 export const TOD = {
   eiswall: ['{b} wurde vom Eiswall von {a} aufgespießt'],
+  dampf: ['{a} hat {b} in Dampf gekocht'],
   feuerwand: ['{b} fuhr durch die Feuerwand von {a}', '{a} hat {b} gegrillt'],
   sturm: ['{b} stand im Blitzsturm von {a}'],
   sog: ['{a} hat {b} ins Nichts gezogen'],
