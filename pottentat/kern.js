@@ -90,7 +90,7 @@ export const WUNSCH=['sauber','papier','schnell','druck','spuel','klopf'];
 export const PREIS=[['Billig',.6,1.5,1.2],['Normal',1,1,1],['Frech',1.6,.6,.85],['Wucher',2.6,.22,.62]];
 export const BOSS=['chili','bohne','kohl','pflaume','kaese','gulasch'];
 
-export const frisch=()=>({v:1,geld:0,lauf:0,all:0,ort:0,ruf:0,up:{},lab:{},labz:null,preis:1,pump:0,traum:{},fund:{},orden:{},z:{},kess:0,fil:0,eps:0,auf:[],cd:{},gaeste:0,spuel:0,putz:0,duelle:0,ortMax:0,bosse:0,spione:0,gross:0,neustart:0,rolle:0,deko:{},stamm:{},filn:[],stu:0,t:Date.now(),laut:.7,mus:.5,menge:1,g:0,start:0});
+export const frisch=()=>({v:1,geld:0,lauf:0,all:0,ort:0,ruf:0,up:{},lab:{},labz:null,preis:1,pump:0,traum:{},fund:{},orden:{},z:{},kess:0,fil:0,eps:0,auf:[],cd:{},gaeste:0,spuel:0,putz:0,duelle:0,ortMax:0,bosse:0,spione:0,gross:0,neustart:0,rolle:0,deko:{},stamm:{},filn:[],witz:{},pup:.5,stu:0,t:Date.now(),laut:.7,mus:.5,menge:1,g:0,start:0});
 
 export class Kern{
  constructor(S){this.S=S;this.ev=[];this.neuerOrt(!S.start)}
@@ -118,7 +118,7 @@ export class Kern{
  neuerOrt(voll=true){const S=this.S;this.nid=this.nid||1;if(voll){S.up={};S.ruf=0;S.kess=0;if(this.tr('kabi'))S.up.kab=min(18,this.tr('kabi')*2);if(this.tr('team'))for(const p of PERS)S.up[p.id]=this.tr('team')*4;S.geld+=(S.ort?60:0)*this.kost()*10**min(4,this.tr('start'));S.start=1;S.g=0}
   this.kab=[];this.gaeste=[];this.pers=[];this.kabinen();this.team();this.tN=1;this.tK=0;this.tSpion=60;this.tKeim=130;this.krit=0;this.rausch=0;this.disco=0;this.tDisco=70;this.zulauf=0;this.bossN=26;this.boss=null;this.duell=false;this.zahl=[];this.zeit=0;this.wieder=0;this.tVip=45;this.vipG=null;this.tOrt=75;for(const k of ['dopp','hetz','matsch','schwebe','koch'])this[k]=0;this.schub=0;this.tSchub=0}
  /* Wert eines Gastes */
- faktor(){const S=this.S,an=o=>Object.keys(o).length;return (1+.15*S.pump)*(1+.6*this.tr('gold'))*(1+.03*an(S.fund))*(1+.02*an(S.orden))*(1+.02*an(S.stamm))*(this.d('neon')?1.2:1)*(this.d('kron')?1.25:1)*(this.bonus||1)*(this.lab('schall')?1.25:1)*(this.lab('heiz')?1.4:1)*(this.lab('nerz')?1.6:1)*(this.lab('thron')?3:1)}
+ faktor(){const S=this.S,an=o=>Object.keys(o).length;return (1+.15*S.pump)*(1+.6*this.tr('gold'))*(1+.03*an(S.fund))*(1+.02*an(S.orden))*(1+.02*an(S.stamm))*(1+.005*an(S.witz||{}))*(this.d('neon')?1.2:1)*(this.d('kron')?1.25:1)*(this.bonus||1)*(this.lab('schall')?1.25:1)*(this.lab('heiz')?1.4:1)*(this.lab('nerz')?1.6:1)*(this.lab('thron')?3:1)}
  basis(){const l=i=>this.l(i);return this.wert()*(1+.25*l('schu'))*2**meil(l('schu'))*(1+.05*l('pap'))*1.15**meil(l('pap'))*(1+.07*l('bril'))*1.2**meil(l('bril'))*(1+.08*l('auto'))*1.25**meil(l('auto'))*this.faktor()}
  eintritt(){return this.basis()*PREIS[this.S.preis][1]*(this.rausch>0?2:1)*(this.disco>0?2:1)*(this.dopp>0?2:1)}
  /* Gäste pro Sekunde */
@@ -232,6 +232,8 @@ export class Kern{
  bestech(){const g=this.gaeste.find(g=>g.art==='keim');if(!g||g.best!=null)return null;const n=this.sek(8);if(this.S.geld<n)return null;this.S.geld-=n;const ok=R()<.7;g.best=ok?1:0;if(!ok)g.sum+=2;this.sag('bestech',{ok});return ok}
  bossRein(){const k=this.best();if(!k){this.bossN=this.S.g+2;return}const g=this.neuGast('boss');g.boss=BOSS[this.S.bosse%BOSS.length];g.x=-15;g.kab=k.i;k.res=g;const y=kabY(k.i);g.st='geh';g.weg=[{x:KX,y:0,z:3.4},{x:RX,y:0,z:ZG},{x:RX,y,z:ZG,rohr:1},{x:kabX(k.i),y,z:ZG},{x:kabX(k.i),y,z:ZT-.1,f:'rein'},{x:kabX(k.i),y,z:ZS}];g.ziel='sitz';this.boss=g;this.sag('boss',{g})}
  bossEnde(gut,auto){const g=this.boss,S=this.S;if(!g)return;this.boss=null;const k=this.kab[g.kab];k.gast=null;S.z.sitzung=(S.z.sitzung||0)+1;if(gut){S.bosse++;const n=this.sek(auto?25:60);this.rein(n,g.x,g.y+2,0,'gross');this.rufPlus(this.rufZiel*(auto?.03:.07));g.st='raus';const y=kabY(g.kab);g.boss=null;g.art='boss';g.weg=[{x:kabX(g.kab),y,z:ZG},{x:AX,y,z:ZG}];g.ziel='abfluss';k.dreck=1;if(!auto)this.rollen(1);if(!auto)k.fund={t:30,n:this.fundN?this.fundN():0};this.sag('bossgut',{g,n,auto})}else{S.bosse++;g.st='flug';g.vy=17;g.vx=(R()-.5)*5;g.vz=6;k.kaputt=5;k.dreck=1;this.sag('bossflug',{g,k,auto})}}
+ /* Manni erzählt einen Witz. Gut: Ruf und Druck. Schlecht: nur Buh */
+ witz(n){const S=this.S;if(S.cd.witz>0||this.duell)return null;S.cd.witz=22;const neu=!S.witz[n];S.witz[n]=(S.witz[n]||0)+1;S.z.witz=(S.z.witz||0)+1;const gut=R()<.62;if(gut){this.rufPlus(this.rufZiel*.015+.5);S.kess=min(99,S.kess+6);for(const g of this.schlange())if(!g.vip)g.druck=min(.97,g.druck+.05)}return{gut,neu}}
  fies(id){const f=FIES.find(x=>x.id===id),S=this.S,n=this.sek(f.k);if(S.cd[id]>0||S.geld<n||this.duell)return null;S.geld-=n;S.cd[id]=f.cd;const ok=R()<f.p;S.z.fies=(S.z.fies||0)+1;if(ok){if(f.ruf)this.rufPlus(this.rufZiel*f.ruf);else this.zulauf=40}else this.rufPlus(-this.rufZiel*.03);this.sag('fies',{f,ok});return ok}
  labor(id){const l=LAB.find(x=>x.id===id),S=this.S,p=this.labPreis(l);if(S.labz||S.lab[id]||S.ort<l.o||S.geld<p)return 0;S.geld-=p;S.labz={id,t:l.d,d:l.d};return 1}
  labPreis(l){return Math.ceil(l.k*this.kost(l.o)*.8**min(6,this.tr('rabatt')))}

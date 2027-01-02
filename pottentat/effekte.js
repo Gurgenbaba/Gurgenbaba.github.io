@@ -1,6 +1,6 @@
 // Tropfen, Münzen, Blätter, Schaum, Wolken, Riesenwerkzeug
 import * as THREE from 'three';
-import {Satz,Kleber,m} from './bau.js?v=2';
+import {Satz,Kleber,m} from './bau.js?v=3';
 const R=Math.random,P=Math.PI;
 export class Effekte{
  constructor(sz){const std=o=>new THREE.MeshStandardMaterial(o);this.s={tropf:new Satz(sz,new THREE.SphereGeometry(.09,8,6),std({roughness:.08}),620,false,false),muenze:new Satz(sz,new THREE.CylinderGeometry(.13,.13,.035,14),std({roughness:.22,metalness:1,emissive:'#7a4a00',emissiveIntensity:.5}),260),blatt:new Satz(sz,new THREE.PlaneGeometry(.2,.24),std({roughness:.95,side:2}),220,false),schaum:new Satz(sz,new THREE.SphereGeometry(.1,10,8),std({roughness:.2,emissive:'#fff',emissiveIntensity:.25}),220,false,false),stern:new Satz(sz,(()=>{const s=new THREE.Shape();for(let i=0;i<10;i++){const a=i*P/5+P/2,r=i%2?.05:.13;s[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}return new THREE.ExtrudeGeometry(s,{depth:.03,bevelEnabled:false})})(),new THREE.MeshBasicMaterial(),160,false,false),brock:new Satz(sz,new THREE.DodecahedronGeometry(.13),std({roughness:.7,flatShading:true}),160),rolle:new Satz(sz,new Kleber().add(new THREE.CylinderGeometry(.26,.26,.36,20),0xffffff).add(new THREE.CylinderGeometry(.09,.09,.37,12),0x8a6238).geo(),std({roughness:.95}),10)};
