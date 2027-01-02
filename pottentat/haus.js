@@ -1,8 +1,8 @@
 // Das Klohaus: Stockwerke, Kabinen, Rohre, Kessel auf dem Dach, Kasse
 import * as THREE from 'three';
-import {Satz,Kleber,m,rund,bildTex} from './bau.js?v=4';
-import {LED} from './texte.js?v=4';
-import {FH,SOCKEL,ZS,ZT,ZG,RX,AX,WX,KX,ZQ,kabX,kabY} from './kern.js?v=4';
+import {Satz,Kleber,m,rund,bildTex} from './bau.js?v=5';
+import {LED} from './texte.js?v=5';
+import {FH,SOCKEL,ZS,ZT,ZG,RX,AX,WX,KX,ZQ,kabX,kabY} from './kern.js?v=5';
 const P=Math.PI;
 /* Kachelfarben je Standort: Grund, Fuge, Muster, zweite Musterfarbe */
 const KACHEL=[['#e8c9a0','#b98d5c','#c46a2b','#7a4a22','blume'],['#b9cfae','#7f9a76','#3f7a52','#e9dfb0','rand'],['#f1b9c6','#c07d90','#e0457b','#7a2b6a','blume'],['#e9ecef','#aab4be','#2f77b8','#e0503a','schach'],['#f6dc8a','#c9a33e','#d8432f','#3f7fb0','karo'],['#cfe0ee','#8ba3bd','#2c4f8f','#d9a93a','ritter'],['#d8dde6','#98a2b3','#5a6b8c','#56d0d8','sechs'],['#6e2a26','#35100f','#e0662a','#ffb03a','karo']];

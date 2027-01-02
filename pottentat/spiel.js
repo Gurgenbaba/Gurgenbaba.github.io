@@ -1,7 +1,7 @@
 // Ablauf, Kamera, Eingabe, Anzeige, Minispiele
 import * as THREE from 'three';
-import {Bild} from './bild.js?v=4';import {neu,m,Kleber} from './bau.js?v=4';import {Figuren} from './figuren.js?v=4';import {Haus,SCHUESSEL,stufe} from './haus.js?v=4';import {Ort} from './orte.js?v=4';import {Effekte} from './effekte.js?v=4';import {Ton} from './ton.js?v=4';import {Spektakel} from './spektakel.js?v=4';import * as T from './texte.js?v=4';
-import {Kern,frisch,ART,ORTE,RANG,UP,PERS,ALLE,LAB,TRAUM,FIES,DEKO,PREIS,MEIL,FH,SOCKEL,ZS,ZT,ZG,RX,AX,KX,ZQ,kabX,kabY} from './kern.js?v=4';
+import {Bild} from './bild.js?v=5';import {neu,m,Kleber} from './bau.js?v=5';import {Figuren} from './figuren.js?v=5';import {Haus,SCHUESSEL,stufe} from './haus.js?v=5';import {Ort} from './orte.js?v=5';import {Effekte} from './effekte.js?v=5';import {Ton} from './ton.js?v=5';import {Spektakel} from './spektakel.js?v=5';import * as T from './texte.js?v=5';
+import {Kern,frisch,ART,ORTE,RANG,UP,PERS,ALLE,LAB,TRAUM,FIES,DEKO,PREIS,MEIL,FH,SOCKEL,ZS,ZT,ZG,RX,AX,KX,ZQ,kabX,kabY} from './kern.js?v=5';
 const $=i=>document.getElementById(i),R=Math.random,P=Math.PI,pick=a=>a[R()*a.length|0],KEY='pottentat-1',zahl=T.zahl,kl=(x,a,b)=>Math.max(a,Math.min(b,x)),ruhig=matchMedia('(prefers-reduced-motion:reduce)');
 /* ---------- Spielstand ---------- */
 const lade=()=>{try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.v===1)return{...frisch(),...r}}catch{}return frisch()};

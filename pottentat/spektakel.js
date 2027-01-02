@@ -1,7 +1,7 @@
 // Deko am Haus, Spektakel je Standort und alles, was man aus der Luft tippt
 import * as THREE from 'three';
-import {Satz,Kleber,m,rund,bildTex} from './bau.js?v=4';
-import {SOCKEL,FH,RX,AX,ZQ} from './kern.js?v=4';
+import {Satz,Kleber,m,rund,bildTex} from './bau.js?v=5';
+import {SOCKEL,FH,RX,AX,ZQ} from './kern.js?v=5';
 const P=Math.PI,R=Math.random,std=o=>new THREE.MeshStandardMaterial({vertexColors:true,...o});
 export class Spektakel{
  constructor(sz,fx){this.fx=fx;this.sz=sz;this.dinge=[];const S=(n,g,ma,max,a=true)=>this.s[n]=new Satz(sz,g,ma,max,a);this.s={};const K=()=>new Kleber();

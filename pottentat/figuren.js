@@ -1,6 +1,6 @@
 // Alle Leute im Spiel: aus gemeinsamen Teilen gebaut, jedes Teil ist ein einziger Zeichenaufruf
 import * as THREE from 'three';
-import {Satz,Kleber,m} from './bau.js?v=4';
+import {Satz,Kleber,m} from './bau.js?v=5';
 const P=Math.PI,pick=(a,s)=>a[Math.floor(s*9973)%a.length];
 const HAUT=['#ffd2ae','#f2b78d','#c98a5c','#8d5a3a','#ffc39d','#e8a67c'],HAARF=['#3a2417','#6b3d1c','#c9882e','#1d1a1c','#9a9690','#b5451f'],BUNT=['#e0503a','#3f7fc4','#e9a92a','#6b9a3c','#b04f8f','#2f9a94','#f0e6d2','#55565e'],HOSE=['#3b4a6b','#5b4634','#2f3138','#7a7466','#46603f'];
 const lathe=(a,n=18)=>new THREE.LatheGeometry(a.map(p=>new THREE.Vector2(...p)),n),kap=(r,l)=>{const g=new THREE.CapsuleGeometry(r,l,4,10);g.translate(0,-l/2,0);return g};
