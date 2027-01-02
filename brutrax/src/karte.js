@@ -88,7 +88,7 @@ export class Karte {
       H[j * N + i] = h;
     }
     // Gebäude auf ebenen Boden stellen, alles punktsymmetrisch
-    this.dinge = []; let nr = 0;
+    this.dinge = []; this.eis = []; let nr = 0;
     for (const d of K.dinge) for (const s of d.einmal ? [1] : [1, -1]) {
       const o = { ...d, x: d.x * s, z: d.z * s, yaw: d.yaw + (s < 0 ? Math.PI : 0), id: nr++, max: 0, wo: s }; // max 0: unzerstörbar, hier kämpfen Panzer gegen Panzer
       if (HART.has(o.typ) && !o.auf) { const r = Math.hypot(o.hx, o.hz) + .5, h = this.hoch(o.x, o.z); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const q = Math.hypot(i * Z - G / 2 - o.x, j * Z - G / 2 - o.z); if (q < r + 3) H[j * N + i] = mix(h, H[j * N + i], sm(r, r + 3, q)); } }
@@ -125,10 +125,12 @@ export class Karte {
   // Boden samt begehbarer Dächer
   boden(x, z, y) { let h = this.hoch(x, z); this.auf = null; for (const o of this.dinge) { if (o.weg) continue; const t = o.y + o.hy; if (t <= h || y < t - .5) continue; const dx = x - o.x, dz = z - o.z; if (o.rund ? dx * dx + dz * dz < o.r * o.r : Math.abs(dx * o.c - dz * o.s) < o.hx && Math.abs(dx * o.s + dz * o.c) < o.hz) { h = t; this.auf = o; } } return h; }
   drin(o, x, y, z, r = 0) { if (o.weg || Math.abs(y - o.y) > o.hy + r) return false; const dx = x - o.x, dz = z - o.z; return o.rund ? dx * dx + dz * dz < (o.r + r) ** 2 : Math.abs(dx * o.c - dz * o.s) < o.hx + r && Math.abs(dx * o.s + dz * o.c) < o.hz + r; }
-  triff(x, y, z) { for (const o of this.dinge) if (this.drin(o, x, y, z)) return o; return null; }
+  triff(x, y, z) { for (const o of this.dinge) if (this.drin(o, x, y, z)) return o; for (const o of this.eis) if (this.drin(o, x, y, z)) return o; return null; }
   sicht(ax, ay, az, bx, by, bz) { const d = Math.hypot(bx - ax, by - ay, bz - az), n = Math.ceil(d / 1.6); for (let i = 1; i < n; i++) { const t = i / n, x = mix(ax, bx, t), y = mix(ay, by, t), z = mix(az, bz, t); if (y < this.hoch(x, z) || this.triff(x, y, z)) return false; } return true; }
   // Wegenetz: 4-Meter-Zellen
-  netz() { const n = this.nn = 48; this.zu = new Uint8Array(n * n); this.nh = new Float32Array(n * n); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = -R + 2 + i * 4, z = -R + 2 + j * 4, k = j * n + i; this.nh[k] = this.hoch(x, z); if (this.dinge.some(o => !o.weg && o.hy > .5 && o.unten < this.nh[k] + 2.5 && this.drin(o, x, o.y, z, 1.7))) this.zu[k] = 1; } }
+  netz() { const n = this.nn = 48; this.zu = new Uint8Array(n * n); this.nh = new Float32Array(n * n); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = -R + 2 + i * 4, z = -R + 2 + j * 4, k = j * n + i; this.nh[k] = this.hoch(x, z); if (this.dinge.some(o => !o.weg && o.hy > .5 && o.unten < this.nh[k] + 2.5 && this.drin(o, x, o.y, z, 1.7))) this.zu[k] = 1; } this.zuB = this.zu.slice(); this.eisNetz(); }
+  // Eiswände kommen und gehen: nur ihre Zellen neu sperren
+  eisNetz() { this.zu.set(this.zuB); for (const o of this.eis) if (!o.weg) for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const k = this.zelle(o.x + i * 4, o.z + j * 4); if (this.drin(o, -R + 2 + k % 48 * 4, o.y, -R + 2 + (k / 48 | 0) * 4, 1.7)) this.zu[k] = 1; } }
   zelle(x, z) { return kl(Math.floor((z + R) / 4), 0, 47) * 48 + kl(Math.floor((x + R) / 4), 0, 47); }
   offen(x, z) { return !this.zu[this.zelle(x, z)]; }
   weg(ax, az, bx, bz, kosten) {

@@ -1,6 +1,7 @@
 // Bots: sehen, zielen mit Vorhalt, fahren über das Wegenetz, nutzen Kisten und Wetter.
 import { Vector3 as V } from 'three';
 import { geschuetze, weltOrt } from './koloss.js';
+import { skillBot } from './skills.js';
 const wi = a => Math.atan2(Math.sin(a), Math.cos(a)), f = new V(), z = new V();
 export function denke(K, p, dt) {
   const b = p.kopf, S = K.S, W = p.W, k = K.k; b.t = (b.t ?? K.w() * .4) - dt; b.wt = (b.wt ?? 0) - dt; b.r = (b.r ?? K.w() * 9) + dt;
@@ -8,7 +9,7 @@ export function denke(K, p, dt) {
     b.t = .22 + K.w() * .2; let best = null, bw = -1e9;
     const seh = K.zone ? (K.t < 45 ? 8 : 15 + K.zone.ph * 8) : 999, letz = p.letzter && K.t - p.letzter[1] < 4 ? p.letzter[0] : null;
     for (const o of K.pz) { if (o.tot || !K.feind(p, o) || o.schutz > .4) continue; const d = o.p.distanceTo(p.p); if (d > seh && o !== letz) continue; const s = !(o.nebel > 0 && d > 8) && !o.schirm && k.sicht(p.p.x, p.p.y + 1.3, p.p.z, o.p.x, o.p.y + .9, o.p.z), w = (o.koloss ? 22 - d * .5 : -d) - (s ? 0 : 45) - (o.koloss ? 0 : o.hp * .12) + (o === b.ziel ? 14 : 0) + (p.letzter && p.letzter[0] === o && K.t - p.letzter[1] < 3 ? 18 : 0); if (w > bw) { bw = w; best = o; b.neu = s; } }
-    if (best !== b.ziel) { b.ziel = best; b.seit = K.t; } if (b.neu && !b.sieht) b.seit = K.t; b.sieht = b.neu;
+    if (best !== b.ziel) { b.ziel = best; b.seit = K.t; } if (b.neu && !b.sieht) b.seit = K.t; b.sieht = b.neu; if (K.t > 8) skillBot(K, p, best, best ? best.p.distanceTo(p.p) : 99, b.sieht);
   }
   const o = b.ziel && !b.ziel.tot ? b.ziel : null, d = o ? Math.max(2, o.p.distanceTo(p.p) - (o.koloss ? 6 : 0)) : 99;
   if (b.wt <= 0) {
