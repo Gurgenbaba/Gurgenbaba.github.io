@@ -16,7 +16,7 @@ const rund = (typ, x, z, r, hy, hp, mehr) => ({ typ, x, z, yaw: 0, r, hx: r, hz:
 
 export const KARTEN = {
   windpark: {
-    name: 'Höhe 13', text: 'Umkämpfte Hügel. Die Windräder stürzen um, wenn man sie trifft', wasser: -7, start: ['tornado', 'gewitter', 'tornado', 'eis'],
+    name: 'Höhe 13', text: 'Umkämpfte Hügel unter alten Windrädern. Wer oben steht, sieht weiter', wasser: -7, start: ['tornado', 'gewitter', 'tornado', 'eis'],
     grund: (x, z) => doppelt(x, z, .019, 3) * 9 + doppelt(x, z, .06, 9) * 1.4 + sm(70, 125, Math.hypot(x, z)) * 7,
     feld: [P(0, 0, 13, 13, .78, 6.5, 2.5), Ra(0, 40, 0, 0, 12, 6.5, 6), Ra(38, -6, 0, 13, -2, 6.5, 6), P(52, 34, 11, 15, .3, 7.5, 2.2), Ra(28, 48, .5, 45, 38, 7.5, 5.5), P(-46, 52, 10, 8, -.4, 5, 2), Ra(-24, 60, 0, -39, 54, 5, 5)],
     dinge: [rund('windrad', 52, 34, 1.3, 13, 190), rund('windrad', -28, 26, 1.3, 13, 190), rund('windrad', 14, 66, 1.3, 13, 190),
@@ -90,7 +90,7 @@ export class Karte {
     // Gebäude auf ebenen Boden stellen, alles punktsymmetrisch
     this.dinge = []; let nr = 0;
     for (const d of K.dinge) for (const s of d.einmal ? [1] : [1, -1]) {
-      const o = { ...d, x: d.x * s, z: d.z * s, yaw: d.yaw + (s < 0 ? Math.PI : 0), id: nr++, max: d.hp, wo: s };
+      const o = { ...d, x: d.x * s, z: d.z * s, yaw: d.yaw + (s < 0 ? Math.PI : 0), id: nr++, max: 0, wo: s }; // max 0: unzerstörbar, hier kämpfen Panzer gegen Panzer
       if (HART.has(o.typ) && !o.auf) { const r = Math.hypot(o.hx, o.hz) + .5, h = this.hoch(o.x, o.z); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const q = Math.hypot(i * Z - G / 2 - o.x, j * Z - G / 2 - o.z); if (q < r + 3) H[j * N + i] = mix(h, H[j * N + i], sm(r, r + 3, q)); } }
       this.dinge.push(o);
     }

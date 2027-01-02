@@ -24,12 +24,12 @@ export class Rekorder {
   constructor(K) { this.K = K; this.F = []; this.best = null; this.offen = null; this.N = 0; }
   merke(ev) {
     const n = this.K.pz.length, d = new Float32Array(n * 15); this.K.pz.forEach((p, i) => { d.set([p.p.x, p.p.y, p.p.z, p.q.x, p.q.y, p.q.z, p.q.w, p.v.x, p.v.y, p.v.z, p.turm, p.nick, p.hp, p.tot > 0 ? 1 : 0, p.kontakt], i * 15); });
-    this.F.push({ d, s: this.K.schuss.map(b => ({ id: b.id, w: b.w, von: b.von, p: b.p.clone(), v: b.v.clone(), fest: b.fest, rest: b.rest })), ev: ev.slice() }); if (this.F.length > 170) this.F.shift(); this.N++;
+    this.F.push({ d, s: this.K.schuss.map(b => ({ id: b.id, w: b.w, von: b.von, p: b.p.clone(), v: b.v.clone(), fx: b.fx, fest: b.fest, rest: b.rest })), ev: ev.slice() }); if (this.F.length > 170) this.F.shift(); this.N++;
     for (const e of ev) if (e.a === 'tot' && e.von && e.von !== e.p) this.offen = { bei: this.N + 48, von: e.von, p: e.p, art: e.art }; if (this.offen && this.N >= this.offen.bei) { this.best = { F: this.F.slice(-150), k: 150 - 48, ...this.offen }; if (this.best.F.length < 150) this.best.k = this.best.F.length - 48; this.offen = null; }
   }
 }
 export class Wiederholung {
-  constructor(K, B) { Object.assign(this, { K, B, i: 0, l: -1, w: Math.random() * 6, aus: false }); K.schuss = []; K.tornado = null; $('wdh').hidden = false; $('wN_').textContent = B.von.name; $('wO').textContent = B.p.name; }
+  constructor(K, B) { Object.assign(this, { K, B, i: 0, l: -1, w: Math.random() * 6, aus: false }); K.schuss = []; K.minen = []; K.glut = []; K.tornado = null; $('wdh').hidden = false; $('wN_').textContent = B.von.name; $('wO').textContent = B.p.name; }
   takt(dt, g, ton) {
     const B = this.B, K = this.K, nah = Math.abs(this.i - B.k); this.i += dt * 60 * (nah < 16 ? .24 : .7); if (this.i >= B.F.length - 1) { this.fertig(); return; } const j = this.i | 0, f = B.F[j], h = B.F[Math.min(B.F.length - 1, j + 1)], u = this.i - j;
     K.pz.forEach((p, i) => { const o = i * 15, d = f.d, e = h.d, m = k => d[o + k] + (e[o + k] - d[o + k]) * u; p.pp = null; p.p.set(m(0), m(1), m(2)); p.q.set(m(3), m(4), m(5), m(6)).normalize(); p.v.set(m(7), m(8), m(9)); p.turm = d[o + 10]; p.nick = m(11); p.hp = d[o + 12]; p.tot = d[o + 13]; p.kontakt = d[o + 14]; p.schutz = p.schild = p.nebel = 0; p.zug = null; p.ks = null; if (p.mo) for (const k in p.mo) p.mo[k].t = 0; }); K.schuss = f.s;

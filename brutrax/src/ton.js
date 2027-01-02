@@ -1,9 +1,10 @@
 // Ton: spielt die berechneten Klänge räumlich ab. Entfernung macht leiser, dumpfer und später. Dazu Motor, Ketten, ferne Front und Musik
 import { SR, NAMEN, rechne } from './klang.js';
+import { STIMME } from './stimme.js';
 const FERTIG = {}, kl = (x, a, b) => Math.max(a, Math.min(b, x)), zw = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0];
 // Schon während des Ladens rechnen, immer nur ein Häppchen
 { const L = [...NAMEN], weiter = () => { const t = performance.now(); while (L.length && performance.now() - t < 9) { const n = L.shift(); FERTIG[n] ||= rechne(n); } if (L.length) setTimeout(weiter, 24); }; if (typeof window !== 'undefined') setTimeout(weiter, 400); }
-const WAFFE_V = { donner: 1, pak: 1.15, boe: 1.15, haken: .6, blitz: .55, kugel: .6, rak: .7, hagel: .5, mg: .26 };
+const WAFFE_V = { donner: 1, pak: 1.15, boe: 1.15, haken: .6, blitz: .55, kugel: .6, rak: .7, hagel: .5, mg: .26, zwil: .6, rail: 1, mine: .6, flamm: .3 };
 export class Ton {
   constructor() { this.laut = .8; this.mus = .45; this.kraft = 0; this.schritt = 0; this.menue = true; this.b = {}; this.zul = {}; this.n = 0; }
   an() {
@@ -17,10 +18,12 @@ export class Ton {
     this.wind = schl(this.r, 420, 2.2, 'bandpass'); this.regen = schl(this.r, 3800, .4, 'highpass'); this.dreh = schl(this.br, 170, 1, 'lowpass'); this.mot0 = schl(this.buf('motor0'), 2600, .5, 'lowpass'); this.mot1 = schl(this.buf('motor1'), 3400, .5, 'lowpass'); this.raupe = schl(this.buf('raupe'), 4200, .5, 'lowpass'); this.rotor = schl(this.buf('rotor'), 3000, .5, 'lowpass'); this.servo = schl(this.buf('servo'), 1900, .7, 'lowpass'); this.kies = schl(this.buf('kies'), 6000, .5, 'lowpass'); this.matsch = schl(this.buf('matsch'), 1500, .5, 'lowpass');
     // Fremde Motoren: die drei nächsten Panzer
     this.nah = [0, 1, 2].map(() => { const s = schl(this.buf('motor1'), 900, .5, 'lowpass'), p = c.createStereoPanner(); s.g.disconnect(); s.g.connect(p); p.connect(this.aus); s.p = p; return s; });
+    // Der Feldwebel: eigener Weg an der Lautstärke der Effekte vorbei, damit man ihn im Gefecht hört
+    this.vg = c.createGain(); this.vg.gain.value = this.laut * 1.25; this.vg.connect(k); this.vb = {}; fetch(new URL('./stimme.mp3', import.meta.url)).then(r => r.ok ? r.arrayBuffer() : null).then(b => { this.vd = b; if (this.vwart) { const w = this.vwart; this.vwart = null; this.spruch(...w); } }).catch(() => { });
     this.next = c.currentTime + .1; this.frontT = c.currentTime + 2; setInterval(() => this.musik(), 60);
   }
   buf(n) { if (this.b[n]) return this.b[n]; const d = FERTIG[n] ||= rechne(n), b = this.c.createBuffer(1, d.length, SR); b.copyToChannel(d, 0); return this.b[n] = b; }
-  lauts(a, m) { this.laut = a; this.mus = m; if (this.c) { this.aus.gain.value = a; this.mg.gain.value = m; } }
+  lauts(a, m) { this.laut = a; this.mus = m; if (this.c) { this.aus.gain.value = a; this.vg.gain.value = a * 1.25; this.mg.gain.value = m; } }
   ort(x, z, cam) { if (x === undefined || !cam) return [0, 0]; const dx = x - cam.position.x, dz = z - cam.position.z, d = Math.hypot(dx, dz), e = cam.matrixWorld.elements; return [d, d < 1 ? 0 : kl((dx * e[0] + dz * e[2]) / d, -.85, .85)]; }
   // Ein Klang: v Lautstärke, r Tonhöhe, d Entfernung, pan, t Verzögerung, hall Anteil, tief Obergrenze
   spiel(name, { v = 1, r = 1, d = 0, pan = 0, t = 0, hall = .25, tief = 20000, ziel } = {}) {
@@ -34,7 +37,8 @@ export class Ton {
   ereignis(e, cam, ich) {
     if (!this.c) return; const q = e.x !== undefined ? e : e.o || e.p?.p || {}, [d, pan] = this.ort(q.x, q.z, cam), S = (n, v = 1, r = 1, o) => this.spiel(n, { d, pan, v, r, ...o }), mein = e.p === ich && ich, blech = (v, r = 1) => S('blech' + (Math.random() * 4 | 0), v, r);
     switch (e.a) {
-      case 'schuss': { if (e.neben && e.p?.koloss) { S(e.w === 'donner' ? 'donner' : 'hagel', e.w === 'donner' ? .9 : .5, .85); break; } if (e.p?.koloss) { S('koloss', 1.5, 1, { hall: .6 }); break; } const v = WAFFE_V[e.w] || .8; if ((e.w === 'hagel' || e.w === 'mg') && d > 30 && Math.random() < .35) break; S(e.w, v * (mein ? .95 : 1.1), e.p?.fahr === 'bollwerk' ? .9 : 1, { hall: e.w === 'mg' ? .12 : e.w === 'hagel' ? .22 : .5 }); if (mein && e.w !== 'hagel' && e.w !== 'mg' && e.w !== 'rak') this.spiel('lade', { v: .34, t: Math.max(.35, (ich.W.lade || 1) - .62), hall: .05, r: .95 }); break; }
+      case 'schuss': { if (e.neben && e.p?.koloss) { S(e.w === 'donner' ? 'donner' : 'hagel', e.w === 'donner' ? .9 : .5, .85); break; } if (e.p?.koloss) { S('koloss', 1.5, 1, { hall: .6 }); break; } const v = WAFFE_V[e.w] || .8; if (e.w === 'flamm') { if (this.einmal('fl' + e.p?.id, .32)) S('flamm', mein ? .55 : .6, zw(.9, 1.1), { hall: .15 }); break; } if ((e.w === 'hagel' || e.w === 'mg') && d > 30 && Math.random() < .35) break; S(e.w, v * (mein ? .95 : 1.1), e.p?.fahr === 'bollwerk' ? .9 : 1, { hall: e.w === 'mg' ? .12 : e.w === 'hagel' ? .22 : .5 }); if (mein && e.w !== 'hagel' && e.w !== 'mg' && e.w !== 'rak' && e.w !== 'zwil') this.spiel('lade', { v: .34, t: Math.max(.35, (ich.W.lade || 1) - .62), hall: .05, r: .95 }); break; }
+      case 'lade_': S('spule', mein ? .5 : .6, 1, { hall: .1 }); break; case 'rail': S('rail', 1.1, zw(.95, 1.05), { hall: .6 }); if (mein) this.spiel('lade', { v: .34, t: Math.max(.35, e.p.W.lade - .62), hall: .05 }); break; case 'liegt': S('klick', .5, .7); S('klein0', .25, .6); break; case 'emp': if (this.einmal('emp', .2)) S('strom', .6, zw(.9, 1.15), { hall: .3 }); break; case 'krit': if (e.von === ich && ich) this.spiel('durch', { v: .5, r: 1.25, hall: .2 }); break;
       case 'abprall': if (e.w === 'hagel' ? this.einmal('ab', .06) : 1) S('quer' + (Math.random() * 3 | 0), e.w === 'hagel' ? .22 : .75, zw(.85, 1.15), { hall: .5 }); break;
       case 'modul': S('durch', .9, .9); S('blech1', .7); if (mein) { for (const t of [.25, .5, .75]) this.spiel('klick', { v: .5, r: 1.5, t, hall: 0 }); } break;
       case 'heil': if (mein) this.spiel('lade', { v: .4, r: 1.2, hall: .05 }); break;
@@ -42,13 +46,13 @@ export class Ton {
       case 'bruch': if (this.einmal('bruch', .09)) S('bruch', e.st > 1 ? .6 : .42, zw(.75, 1.15) / Math.pow(e.p?.F.m || 2, .12), { hall: .2 }); break;
       case 'kette': S('kette', 1); break; case 'teilab': if (e.t?.i === 'kachel') S('bumm0', .7, 1.25); else S('teil', .6); break;
       case 'ganz': S('lade', .5, .9); break; case 'durch': S('klein0', .4, .8); break;
-      case 'einschlag': if (e.w === 'donner') { S('bumm0', .95, zw(.9, 1.1), { hall: .45 }); if (e.p) blech(.9); } else if (e.w === 'rak') { S('bumm0', .7, zw(1.1, 1.3), { hall: .35 }); if (e.p) blech(.5, 1.1); } else if (e.w === 'kugel') { S('bumm1', .75, 1.1); S('kugel', .6, .7); } else if (e.w === 'pak') { if (e.p) { S('durch', 1.2, zw(.9, 1.05), { hall: .4 }); blech(.8, .85); } else { S('bumm0', .6, 1.4); S('truemmer', .3, 1.3); } } else if (e.w === 'haken') { blech(.9, .9); S('teil', .4); } else if (e.w === 'hagel' || e.w === 'mg') { if (this.einmal('tr' + e.w, .035)) S(e.p ? 'klein0' : 'mg', e.p ? .42 : .1, e.p ? zw(.7, 1.2) : .6, { hall: .08 }); } else S('klein0', .7); if (e.p === ich && ich && e.w !== 'hagel' && e.w !== 'mg') { this.spiel('blech' + (Math.random() * 4 | 0), { v: 1.1, r: .68, hall: .1 }); this.betaeubt(.45); } break;
+      case 'einschlag': if (e.w === 'donner') { S('bumm0', .95, zw(.9, 1.1), { hall: .45 }); if (e.p) blech(.9); } else if (e.w === 'rak') { S('bumm0', .7, zw(1.1, 1.3), { hall: .35 }); if (e.p) blech(.5, 1.1); } else if (e.w === 'kugel') { S('bumm1', .75, 1.1); S('kugel', .6, .7); } else if (e.w === 'pak') { if (e.p) { S('durch', 1.2, zw(.9, 1.05), { hall: .4 }); blech(.8, .85); } else { S('bumm0', .6, 1.4); S('truemmer', .3, 1.3); } } else if (e.w === 'mine') { S('bumm1', .95, zw(.95, 1.1), { hall: .45 }); if (e.p) blech(.8); } else if (e.w === 'zwil') { S('bumm0', .32, zw(1.5, 1.8), { hall: .25 }); } else if (e.w === 'rail') { S('durch', 1.1, 1.1, { hall: .4 }); S('strom', .3, 1.2); } else if (e.w === 'haken') { blech(.9, .9); S('teil', .4); } else if (e.w === 'hagel' || e.w === 'mg') { if (this.einmal('tr' + e.w, .035)) S(e.p ? 'klein0' : 'mg', e.p ? .42 : .1, e.p ? zw(.7, 1.2) : .6, { hall: .08 }); } else S('klein0', .7); if (e.p === ich && ich && e.w !== 'hagel' && e.w !== 'mg') { this.spiel('blech' + (Math.random() * 4 | 0), { v: 1.1, r: .68, hall: .1 }); this.betaeubt(.45); } break;
       case 'eis': if (this.einmal('eis', .09)) S('quer' + (Math.random() * 3 | 0), .13, 1.25); break; case 'prall': S('quer0', .6, .9); blech(.5, 1.2); break; case 'kleb': S('klein0', .8, .8); for (const t of [0, .28, .5, .68, .82, .92]) S('klick', .45, 1.6, { t, hall: 0 }); break;
       case 'tot': if (e.p?.koloss) { S('bumm3', 1.9, .85, { hall: .8 }); for (let i = 0; i < 7; i++) S('bumm1', 1, zw(.8, 1.1), { t: .3 + i * .3, hall: .6 }); S('truemmer', 1.2, .7, { t: .5 }); break; } S(e.muni ? 'bumm3' : 'bumm2', e.muni ? 1.5 : 1.2, zw(.92, 1.06), { hall: .6 }); S('teil', .7, .8, { t: .5 }); S('kette', .4, .8, { t: .25 }); if (e.von === ich && e.p !== ich) this.spiel('amboss', { v: .42, r: .8, t: .12, hall: .3 }); if (e.p === ich && ich) this.betaeubt(1.4); break;
       case 'treffer': if (e.von === ich && ich && e.p !== ich && e.n > 1 && this.einmal('tm', .05)) this.spiel('klein0', { v: Math.min(.34, .12 + e.n * .006), r: 1.1, hall: 0 }); if (e.p === ich && ich && (e.art === 'feuer' || e.art === 'zone' || e.art === 'wasser') && this.einmal('weh', .45)) this.spiel('kugel', { v: .22, r: 1.3 }); break;
       case 'blitz': if (e.art === 'wetter') { S('blitzkrach', 1.4, zw(.9, 1.1), { hall: .7 }); break; } S(e.art === 'jabo' ? 'bumm2' : 'bumm1', e.art === 'jabo' ? 1.25 : 1.1, zw(.88, 1.08), { hall: .55 }); S('truemmer', .28, 1.2, { t: .1 }); if (d < 13) this.betaeubt(1 - d / 15); break;
       case 'zap': S('kugel', .4, 1.3); break; case 'bombe': S('bumm2', 1.1, 1.05, { hall: .5 }); S('bumm0', .8, 1.2, { t: .07 }); break;
-      case 'kraft': if (e.p.fahr === 'kiebitz') S('rak', .7, .75); else if (e.p.fahr === 'flunder') { S('blitz', .6); S('rak', .5, .6); } else if (e.p.fahr === 'dachs') S('amboss', .5, .7); else S('lade', .8, .75); break;
+      case 'kraft': if (e.p.fahr === 'kiebitz' || e.p.fahr === 'skorpion') S('rak', .7, .75); else if (e.p.fahr === 'dolch') S('strom', 1, .7, { hall: .5 }); else if (e.p.fahr === 'flunder') { S('blitz', .6); S('rak', .5, .6); } else if (e.p.fahr === 'dachs') S('amboss', .5, .7); else S('lade', .8, .75); break;
       case 'rums': { const v = Math.min(1.1, e.n * .075); blech(v, .72); if (e.n > 6) S('teil', v * .6, .7); S('bumm0', v * .35, .7, { tief: 500 }); break; }
       case 'platsch': S('wasser', Math.min(1, .25 + e.n * .7)); break; case 'kaputt': S('truemmer', 1, zw(.85, 1.1), { hall: .4 }); S('bumm0', .5, .8); break; case 'kippt': S('knarz', .9, .8, { hall: .5 }); S('knarz', .6, .55, { t: .6 }); break; case 'umfall': S('bumm2', 1.1, .8, { hall: .5 }); S('truemmer', 1.2, .75); S('kette', .7, .5, { t: .1 }); break;
       case 'kiste': if (mein) { this.spiel('lade', { v: .55, r: 1.05, hall: .1 }); this.spiel('klick', { v: .5, t: .3, hall: 0 }); } break; case 'heiss': if (mein) this.ras({ l: 1.1, f0: 6000, f1: 1400, v: .22, typ: 'highpass' }); break;
@@ -62,11 +66,15 @@ export class Ton {
   }
   // Nach nahen Einschlägen hört man kurz wie durch Watte
   betaeubt(n) { const f = this.taub.frequency, t = this.c.currentTime; f.cancelScheduledValues(t); f.setValueAtTime(Math.max(380, 2600 * (1 - n)), t); f.exponentialRampToValueAtTime(20000, t + .5 + n * 1.5); }
-  // Ansage: tiefe Stimme vom Gerät
-  sag(s, tief = .1, tempo = .8) { if (this.laut < .02) return; try { const y = speechSynthesis, u = new SpeechSynthesisUtterance(s); u.lang = 'de-DE'; const v = y.getVoices().filter(v => v.localService && v.lang.startsWith('de')); if (!v.length) return; u.voice = v.find(v => /conrad|stefan|markus|florian|male|killian/i.test(v.name)) || v[0] || null; u.pitch = tief; u.rate = tempo; u.volume = Math.min(1, this.laut * 1.2); y.cancel(); y.speak(u); } catch { } }
+  // Ein Kommando brüllen. rang: Wichtigeres unterbricht, Unwichtigeres schweigt, solange er noch spricht
+  async spruch(g, i = 0, rang = 1) {
+    const c = this.c, s = STIMME[g]?.[i]; if (!c || !s || this.laut < .02) return; if (!this.vd) { if (rang > 1) this.vwart = [g, i, rang]; return; } const n = c.currentTime; if (n < (this.vbis || 0) && rang <= (this.vrang || 0)) return; this.vbis = n + s[2]; this.vrang = rang;
+    const k = g + i; try { this.vb[k] ||= await c.decodeAudioData(this.vd.slice(s[0], s[0] + s[1])); } catch { return; } if (this.vrang !== rang) return; if (this.vq) { try { this.vq.stop(); } catch { } } const q = this.vq = c.createBufferSource(); q.buffer = this.vb[k]; q.connect(this.vg); const t = c.currentTime + .05; q.start(t); this.spiel('funk', { v: .3, hall: 0 });
+    const a = this.aus.gain; a.cancelScheduledValues(t); a.setTargetAtTime(this.laut * .62, t, .05); a.setTargetAtTime(this.laut, t + s[2] - .15, .25);
+  }
   jubel(l = 3, v = .3) { for (let i = 0; i < 5; i++) this.spiel('trommel', { v: v * 3, r: .8, t: .2 + i * .34 + (i > 3 ? .2 : 0), hall: .6 }); this.spiel('amboss', { v: v * 2, r: .5, t: 1.9, hall: .8 }); }
   schlagen(i) { this.spiel('amboss', { v: .8, r: .55 + i * .045, hall: .6 }); this.spiel('bumm0', { v: .5, r: .9, tief: 1500 }); }
-  marke() { this.spiel('bumm3', { v: 1.1, r: .8, hall: .8 }); this.spiel('amboss', { v: .9, r: .4, hall: .8 }); this.spiel('knarz', { v: .5, r: .4, t: .2, hall: .8 }); this.sag('Brutrax!', .05, .7); }
+  marke() { this.spiel('bumm3', { v: 1.1, r: .8, hall: .8 }); this.spiel('amboss', { v: .9, r: .4, hall: .8 }); this.spiel('knarz', { v: .5, r: .4, t: .2, hall: .8 }); this.spruch('brutrax', 0, 5); }
   boom(R, P, s) { this.spiel(s > 1.4 ? 'bumm2' : s > .7 ? 'bumm1' : 'bumm0', { v: Math.min(1.2, .6 + s * .35), hall: .5 }); }
   donner() { this.spiel('grollen', { v: .7, pan: zw(-.7, .7), r: zw(.8, 1.2), t: zw(.3, 1.6), hall: .5 }); }
   lauf(p, K, cam) {

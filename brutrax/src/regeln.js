@@ -1,22 +1,29 @@
 // BRUTRAX – alle Werte, Namen und Texte
 export const FAHR = {
-  kiebitz: { name: 'Viper', art: 'leicht', flink: 1.2, hp: 196, tempo: 16.5, acc: 8.4, wend: 1.5, m: 1.4, g: .88, kraft: 'Notschub', kraftText: 'Der Motor geht kurz über die Grenze und drückt ihn nach vorn', cd: 7, text: 'Spähpanzer. Schnell, lädt zügig nach, dünnes Blech.' },
+  kiebitz: { name: 'Viper', art: 'leicht', flink: 1.2, hp: 180, tempo: 16.5, acc: 8.4, wend: 1.5, m: 1.4, g: .88, kraft: 'Notschub', kraftText: 'Der Motor geht kurz über die Grenze und drückt ihn nach vorn', cd: 7, text: 'Spähpanzer. Schnell, lädt zügig nach, dünnes Blech.' },
   dachs: { name: 'Keiler', art: 'mittel', hp: 128, tempo: 13, acc: 6, wend: 1.18, m: 2.3, g: 1, kraft: 'Reaktivschild', kraftText: 'Drei Sekunden lang prallen Geschosse ab', cd: 12, text: 'Kampfpanzer. Ausgewogen, verzeiht Fehler.' },
   walross: { name: 'Amboss', art: 'schwer', hp: 184, tempo: 10.4, acc: 4.5, wend: .94, m: 3.8, g: 1.16, kraft: 'Nahbereichsladung', kraftText: 'Sprengladungen rund um die Wanne werfen alles in der Nähe zurück', cd: 11, text: 'Durchbruchspanzer. Dicke Front, langer Anlauf.' },
   flunder: { name: 'Phantom', art: 'Luftkissen', schwebt: 1, hp: 170, tempo: 15.5, acc: 6.6, wend: 1.5, m: 1.5, g: .96, kraft: 'Nebelwand', kraftText: 'Viereinhalb Sekunden unsichtbar für alles, was weiter weg ist', cd: 12, text: 'Landungsfahrzeug. Fährt über Wasser, rutscht weit.' },
-  schakal: { name: 'Schakal', art: 'Jäger', ruhig: .5, hp: 150, tempo: 12.4, acc: 5.4, wend: 1.02, m: 2.1, g: .98, kraft: 'Wuchtladung', kraftText: 'Zweieinhalb Sekunden lang doppelter Schaden', cd: 13, text: 'Jagdpanzer. Flach, schießt nur halb so breit gestreut.' },
+  schakal: { name: 'Schakal', art: 'Jäger', ruhig: 1.25, hp: 150, tempo: 12.4, acc: 5.4, wend: 1.02, m: 2.1, g: .98, kraft: 'Wuchtladung', kraftText: 'Zweieinhalb Sekunden lang doppelter Schaden', cd: 13, text: 'Jagdpanzer. Flach, Geschosse fliegen ein Viertel schneller.' },
+  skorpion: { name: 'Skorpion', art: 'Radpanzer', raeder: 1, hp: 188, tempo: 18.5, acc: 9, wend: 1.25, m: 1.5, g: .93, kraft: 'Durchstarten', kraftText: 'Fünf Sekunden Vollgas mit vollem Antritt', cd: 11, text: 'Acht Räder statt Ketten. Rast über Asphalt, wühlt sich durch Schlamm.' },
+  hydra: { name: 'Hydra', art: 'Vierkette', vier: 1, hp: 188, tempo: 11.5, acc: 5.6, wend: 1.25, m: 3, g: 1.1, kraft: 'Kettenschutz', kraftText: 'Flickt alle Ketten, sechs Sekunden lang reißt keine', cd: 12, text: 'Vier einzelne Ketten. Reißt eine, fährt sie fast normal weiter.' },
+  dolch: { name: 'Dolch', art: 'Drohne', hp: 142, tempo: 16, acc: 10.5, wend: 2, m: .8, g: .72, flink: 1.12, kraft: 'Störfeld', kraftText: 'Bremst alle Gegner in der Nähe drei Sekunden lang', cd: 12, text: 'Ferngesteuerter Kleinpanzer. Schwer zu treffen, schnell kaputt.' },
   bollwerk: { name: 'Bollwerk', art: 'überschwer', hp: 174, tempo: 8.2, acc: 3.3, wend: .72, m: 6, g: 1.3, lahm: .8, kraft: 'Feldreparatur', kraftText: 'Flickt beide Ketten sofort und in vier Sekunden einen Teil der Panzerung', cd: 17, text: 'Siebzig Tonnen. Träger Turm, kaum zu stoppen.' },
 };
 // wucht: Stoß beim Einschlag, dreh: Turm in Bogenmaß pro Sekunde
 export const WAFFE = {
-  donner: { name: 'Haupt\u00adgeschütz', text: 'Sprenggranate mit breiter Splitterwirkung', dmg: 36, rad: 5, v: 78, g: 16, lade: 1.7, stoss: 10, wucht: 2.6, dreh: 1.35, streu: .03, weit: 48, reich: 'mittel' },
-  hagel: { name: 'Maschinen\u00adkanone', text: 'Dauerfeuer, Querschläger treffen auch um die Ecke', dmg: 3.7, rad: 0, v: 96, g: 6, lade: .105, stoss: .35, wucht: .05, dreh: 1.8, streu: .016, weit: 34, reich: 'mittel', hitze: .036 },
+  donner: { name: 'Haupt\u00adgeschütz', text: 'Sprenggranate mit breiter Splitterwirkung', dmg: 33, rad: 5, v: 78, g: 16, lade: 1.7, stoss: 10, wucht: 2.6, dreh: 1.35, streu: .03, weit: 48, reich: 'mittel' },
+  hagel: { name: 'Maschinen\u00adkanone', text: 'Dauerfeuer, Querschläger treffen auch um die Ecke', dmg: 3.5, rad: 0, v: 96, g: 6, lade: .105, stoss: .35, wucht: .05, dreh: 1.8, streu: .016, weit: 34, reich: 'mittel', hitze: .036 },
   haken: { name: 'Harpune', text: 'Stahlhaken am Seil, schleift Gegner heran', dmg: 46, rad: 0, v: 105, g: 0, lade: 1.9, stoss: 4, wucht: 2, dreh: 1.7, streu: .016, weit: 30, reich: '58 m' },
-  boe: { name: 'Sturm\u00admörser', text: 'Kurzes Rohr, gewaltige Druckwelle. Reißt Teile ab und wirft Geschosse zurück', dmg: 41, rad: 0, v: 0, g: 0, lade: 1.25, stoss: 9, wucht: 0, dreh: 1.6, streu: 0, weit: 13, reich: 'kurz' },
-  blitz: { name: 'Feuerleit\u00adwerfer', text: 'Haftender Peilsender, eine Sekunde später schlägt Artillerie ein', dmg: 68, rad: 6, v: 82, g: 9, lade: 2.5, stoss: 4, wucht: .6, dreh: 1.4, streu: .024, weit: 50, reich: 'weit' },
-  kugel: { name: 'Thermit\u00adwerfer', text: 'Langsamer Brandsatz, der alles in der Nähe versengt und am Ende platzt', dmg: 13.5, platz: 28, rad: 5, v: 30, g: 0, lade: 2.3, stoss: 4, wucht: .8, dreh: 1.5, streu: .012, weit: 24, dps: 23, reich: 'mittel' },
-  pak: { name: 'Langrohr', text: 'Wuchtgeschoss, fast ohne Flugzeit. Ein Schuss muss sitzen', dmg: 71, rad: 0, v: 185, g: 3, lade: 3.1, stoss: 15, wucht: 5, dreh: 1.02, streu: .05, weit: 64, reich: 'sehr weit' },
+  boe: { name: 'Sturm\u00admörser', text: 'Kurzes Rohr, gewaltige Druckwelle. Reißt Teile ab und wirft Geschosse zurück', dmg: 49, rad: 0, v: 0, g: 0, lade: 1.25, stoss: 9, wucht: 0, dreh: 1.6, streu: 0, weit: 13, reich: 'kurz' },
+  blitz: { name: 'Feuerleit\u00adwerfer', text: 'Haftender Peilsender, eine Sekunde später schlägt Artillerie ein', dmg: 60, rad: 6, v: 82, g: 9, lade: 2.5, stoss: 4, wucht: .6, dreh: 1.4, streu: .024, weit: 50, reich: 'weit' },
+  kugel: { name: 'Thermit\u00adwerfer', text: 'Langsamer Brandsatz, der alles in der Nähe versengt und am Ende platzt', dmg: 20, platz: 41, rad: 5, v: 30, g: 0, lade: 2.3, stoss: 4, wucht: .8, dreh: 1.5, streu: .012, weit: 24, dps: 23, reich: 'mittel' },
+  pak: { name: 'Langrohr', text: 'Wuchtgeschoss, fast ohne Flugzeit. Ein Schuss muss sitzen', dmg: 59, rad: 0, v: 185, g: 3, lade: 3.1, stoss: 15, wucht: 5, dreh: 1.02, streu: .05, weit: 64, reich: 'sehr weit' },
   rak: { name: 'Raketen\u00adwerfer', text: 'Vier Raketen in schneller Folge, streuen breit', dmg: 22, rad: 4, v: 58, g: 7, lade: 4, salve: 4, takt: .17, stoss: 2.2, wucht: 1.1, dreh: 1.25, streu: .05, weit: 40, reich: 'mittel' },
+  zwil: { name: 'Zwillings\u00adflak', text: 'Zwei Rohre im Wechsel. Zünder explodiert kurz vor dem Ziel', dmg: 11.5, rad: 3.4, v: 95, g: 4, lade: .36, stoss: 1, wucht: .3, dreh: 1.7, streu: .012, weit: 38, reich: 'mittel', hitze: .085 },
+  rail: { name: 'Schienen\u00adgeschütz', text: 'Feuer halten zum Aufladen, dann durchschlägt es alles in einer Linie', dmg: 56, rad: 0, v: 0, g: 0, lade: 2.5, auf: .7, stoss: 9, wucht: 3, dreh: 1.1, streu: 0, weit: 60, reich: 'sehr weit' },
+  mine: { name: 'Minen\u00adwerfer', text: 'Wirft Minen, die liegen bleiben und bei Gegnern hochgehen. Höchstens fünf', dmg: 60, rad: 5, v: 34, g: 15, lade: 1.9, stoss: 3, wucht: 1, dreh: 1.6, streu: .02, weit: 22, reich: 'mittel' },
+  flamm: { name: 'Flammen\u00adwerfer', text: 'Kurzer Feuerstrahl. Was er trifft, brennt weiter', dmg: 5.5, rad: 0, v: 0, g: 0, lade: .1, stoss: 0, wucht: 0, dreh: 2, streu: 0, weit: 11, reich: 'kurz', hitze: .024 },
 };
 // Anbauteile. w: Gewicht, hp: hält aus, sch: Anteil vom Treffer, den das Teil schluckt, einmal: frisst einen Treffer, r: Reichweite, max: so viele wirken
 export const TRAG = { r: 10, t: 6 }, STUECK = 12;
@@ -31,7 +38,7 @@ export const TEIL = {
   ersatz: { name: 'Ersatz\u00adkette', text: 'Gerissene Kette ist 30 % schneller geflickt', art: 'kraft', w: 1, hp: 20, sch: .3, r: .5, max: 2 },
   flick: { name: 'Reparatur\u00adkiste', text: 'Repariert langsam, wenn dich fünf Sekunden keiner trifft', art: 'kraft', w: 2, hp: 14, r: .4, max: 2 },
   mg: { name: 'Dach-MG', text: 'Feuert von allein auf Gegner bis 34 Meter', art: 'kraft', w: 3, hp: 18, r: .4, max: 2 },
-  optik: { name: 'Zieloptik', text: 'Schüsse streuen 18 % weniger', art: 'kraft', w: 1, hp: 10, r: .35, max: 2 },
+  optik: { name: 'Zieloptik', text: 'Geschosse fliegen 7 % schneller und weiter', art: 'kraft', w: 1, hp: 10, r: .35, max: 2 },
   lader: { name: 'Lade\u00adautomat', text: 'Lädt 4 % schneller nach', art: 'kraft', w: 3, hp: 16, r: .45, max: 2 },
   stachel: { name: 'Rammdorn', text: 'Rammen richtet 35 % mehr Schaden an', art: 'kraft', w: 2, hp: 30, r: .4, max: 3 },
   duese: { name: 'Turbolader', text: '3,5 % mehr Tempo, Flammen aus dem Auspuff', art: 'kraft', w: 3, hp: 14, r: .4, max: 2 },
@@ -40,7 +47,7 @@ export const TEIL = {
 };
 for (const k in TEIL) { const t = TEIL[k]; t.art ||= 'spass'; t.w ||= 0; t.hp ||= 9; t.r ||= .35; t.text ||= 'Reine Ausrüstung, kein Vorteil im Kampf.'; }
 // Der Brutrax ist nicht aufzählbar, damit er nie in Menüs, Kisten oder bei Bots auftaucht
-for (const [o, k, v] of [[TEIL, 'kgesch', { name: 'Geschützturm', text: '', art: 'koloss', w: 0, hp: 225, sch: 1, r: .5 }], [TEIL, 'kplatte', { name: 'Bordwand', text: '', art: 'koloss', w: 0, hp: 190, sch: .9, r: .62 }], [TEIL, 'kschlot', { name: 'Schornstein', text: '', art: 'koloss', w: 0, hp: 110, sch: .6, r: .5 }]]) Object.defineProperty(o, k, { value: v });
+for (const [o, k, v] of [[TEIL, 'kgesch', { name: 'Geschützturm', text: '', art: 'koloss', w: 0, hp: 300, sch: 1, r: .5 }], [TEIL, 'kplatte', { name: 'Bordwand', text: '', art: 'koloss', w: 0, hp: 190, sch: .9, r: .62 }], [TEIL, 'kschlot', { name: 'Schornstein', text: '', art: 'koloss', w: 0, hp: 110, sch: .6, r: .5 }]]) Object.defineProperty(o, k, { value: v });
 // se: Seltenheit 0 bis 3, mu: Muster im Lack (0 glatt, 1 Streifen, 2 Flecken, 3 Hagelkörner, 4 Blitzadern, 5 Polarlicht, 6 Glut, 7 Eis, 8 Gold)
 export const LACK = [
   ['Feldoliv', 0x565c3a, 0x2c3022], ['Mennige', 0x7a3322, 0x2a2624], ['Küstengrau', 0x56656c, 0x2d3639], ['Waldgrün', 0x3c4f33, 0x1f2a1e], ['Winterweiß', 0xb9bdb8, 0x5d6464], ['Ziegelstaub', 0x6a4436, 0x33241f], ['Rost', 0x6e4128, 0x38332f], ['Nachtschwarz', 0x24272a, 0x4a4f52],
@@ -57,9 +64,9 @@ export const SCHWER = [
 ];
 export const NAMEN = ['Rabe', 'Granit', 'Eisen 3', 'Wolf 2', 'Natter', 'Sichel', 'Bär 7', 'Habicht', 'Kobalt', 'Stahl 6', 'Nordwand', 'Schatten', 'Donner 2', 'Klinge', 'Sturm 9', 'Graf'];
 // Innenleben: hp hält aus, t Sekunden kaputt
-export const MODUL = { motor: { hp: 36, t: 6, aus: 'Motor brennt', tipp: 'Im Wasser geht das Feuer aus' }, turm: { hp: 58, t: 4, aus: 'Turm klemmt', tipp: 'Mit dem ganzen Panzer zielen' }, lade: { hp: 38, t: 6, aus: 'Ladewerk beschädigt', tipp: 'Nachladen dauert doppelt so lang' } };
+export const MODUL = { motor: { hp: 36, t: 6, aus: 'Motor brennt', tipp: 'Im Wasser geht das Feuer aus' }, turm: { hp: 58, t: 4, aus: 'Geschütz beschädigt', tipp: 'Vier Sekunden ein Drittel weniger Schaden' }, lade: { hp: 38, t: 6, aus: 'Ladewerk beschädigt', tipp: 'Nachladen dauert doppelt so lang' } };
 export const PANZERUNG = { bug: .9, seite: 1.1, heck: 1.4, dach: 1.15 };
-export const KOLOSS = { F: { name: 'Der Brutrax', hp: 1350, g: 4, m: 60, tempo: 6, acc: 4, wend: .4, cd: 99, kraft: '', text: '' }, W: { name: 'Hauptgeschütz', dmg: 26, lade: 99, rad: 5, v: 60, g: 0, stoss: 0, dreh: .7, streu: 0, weit: 60 } };
+export const KOLOSS = { F: { name: 'Der Brutrax', hp: 2000, g: 4, m: 60, tempo: 6, acc: 4, wend: .4, cd: 99, kraft: '', text: '' }, W: { name: 'Hauptgeschütz', dmg: 26, lade: 99, rad: 5, v: 60, g: 0, stoss: 0, dreh: .7, streu: 0, weit: 60 } };
 export const TOD = {
   koloss: ['{b} stand im Sperrfeuer des Brutrax', 'Der Brutrax hat {b} vernichtet'],
   stampf: ['{b} wurde vom Brutrax überrollt', 'Der Brutrax hat {b} zermalmt'],
@@ -67,6 +74,11 @@ export const TOD = {
   donner: ['{a} hat {b} zerstört', '{b} von {a} getroffen und vernichtet'],
   hagel: ['{a} hat {b} zersiebt', '{b} wurde von {a} durchlöchert'],
   mg: ['{a} hat {b} mit dem MG erledigt'],
+  zwil: ['{a} hat {b} zerlegt', '{b} flog in die Flak von {a}'],
+  rail: ['{a} hat {b} durchlöchert', '{b} stand in der Schusslinie von {a}'],
+  mine: ['{b} fuhr auf eine Mine von {a}'],
+  flamm: ['{a} hat {b} ausgebrannt', '{b} ist verglüht ({a})'],
+  glut: ['{b} blieb im Feuer von {a} stehen'],
   pak: ['{a} hat {b} durchschlagen', 'Volltreffer: {a} gegen {b}'],
   rak: ['{a} hat {b} mit Raketen eingedeckt', '{b} lag in der Salve von {a}'],
   haken: ['{a} hat {b} aufgespießt', '{b} hing am Seil von {a}'],
@@ -85,24 +97,44 @@ export const TOD = {
   wasser: ['{b} ist abgesoffen', '{b} ist gesunken'],
   umfall: ['{b} wurde erschlagen', '{b} liegt unter den Trümmern'],
 };
+// Der Feldwebel. Jede Zeile gibt es auch gesprochen, siehe stimme.js. Nach Änderungen hier die Stimme neu rechnen
 export const FUNK = {
-  start: ['An alle: Feind in Sicht. Feuer frei.', 'Hier Kommando. Die Stellung wird gehalten.', 'Funkstille aufgehoben. Motoren an.'],
-  tornado: ['Achtung, Tornado im Kampfgebiet. Abstand halten.'],
-  gewitter: ['Gewitterfront direkt über uns. Runter von den Höhen.'],
-  flut: ['Sturmflut. Wer im Tal steht, säuft ab.'],
-  eis: ['Blitzeis. Die Ketten greifen nicht mehr.'],
-  lawine: ['Lawine löst sich. Sofort auf die Höhen.'],
-  imauge: ['Vierzehn Panzer, keiner hilft dir. Bleib in der Linie.'],
-  ari: ['Feindliche Artillerie. In Bewegung bleiben.', 'Sperrfeuer kommt rein. Nicht stehen bleiben.'],
-  jabo: ['Jagdbomber im Anflug. Runter von der Straße.', 'Luftangriff. Deckung suchen.'],
-  finale: ['Letzte Minute. Alles, was noch schießt, schießt.'],
-  auge: ['Die Feuerleitstelle ist besetzbar. Wer sie holt, lenkt die Artillerie.'],
-  serie: ['{a} räumt auf. Haltet ihn auf.', '{a} ist nicht zu stoppen.'],
-  koloss: ['Großes Ziel aus Richtung Rand. Das ist der Brutrax.', 'Kontakt. Das ist kein Panzer, das ist eine Festung.'],
-  wut: ['Alle Geschütze ausgeschaltet. Der Ofen liegt offen. Feuer.'],
-  jagdaus: ['Keine Reserve mehr. Die Stellung ist gefallen.', 'Der Brutrax rollt weiter.'],
-  jagdsieg: ['Der Brutrax brennt. Gute Arbeit.', 'Ziel vernichtet. Sammeln und nachladen.'],
-  sieg: ['Stellung gehalten. Gut gekämpft.', 'Das Feld gehört uns.'],
-  pleite: ['Rückzug. Wir kommen wieder.', 'Die Stellung ist verloren.'],
-};
+  start: ['Motoren an! Vorwärts, und keiner bleibt stehen!', 'Alles hört auf mein Kommando! Feuer frei!', 'Aufgesessen! Da draußen wartet der Feind!', 'Bewegung, Bewegung! Das hier ist keine Übung!'],
+  los: ['Angriff!', 'Vorwärts, marsch!', 'Feuer frei!'],
+  tornado: ['Achtung, Tornado! Abstand halten!'],
+  gewitter: ['Gewitter direkt über uns! Runter von den Höhen!'],
+  flut: ['Sturmflut! Rauf da, oder ihr sauft ab!'],
+  eis: ['Blitzeis! Runter vom Gas, sofort!'],
+  lawine: ['Lawine! Auf die Höhen, los, los, los!'],
+  imauge: ['Hier hilft dir keiner! Bleib im Kessel und kämpf!'],
+  ari: ['Artillerie! Nicht stehen bleiben!', 'Sperrfeuer! Bewegt euch, sofort!'],
+  jabo: ['Jagdbomber! Weg von der Straße!', 'Luftangriff! In Deckung!'],
+  finale: ['Letzte Minute! Alles raus, was feuern kann!'],
+  auge: ['Die Feuerleitstelle ist frei! Holt sie euch!'],
+  serie: ['Haltet den auf, verdammt noch mal!', 'Der räumt uns ab! Alle Rohre auf ihn!'],
+  koloss: ['Großes Ziel voraus! Das ist der Brutrax!', 'Das ist kein Panzer! Das ist eine Festung!'],
+  geschuetz: ['Geschütz ausgeschaltet! Weiter so!', 'Geschütz weg! Nächstes Ziel!'],
+  wut: ['Der Ofen liegt offen! Alles da rein!'],
+  jagdaus: ['Die Stellung ist gefallen! Rückzug!'],
+  jagdsieg: ['Der Brutrax brennt! Gute Arbeit, Männer und Frauen!'],
+  sieg: ['Stellung gehalten! Das war Soldatenarbeit!', 'Sieg! Und morgen das Ganze noch mal!'],
+  pleite: ['Das war gar nichts! Antreten, noch mal von vorn!', 'Rückzug! Darüber reden wir noch!'],
+  treffer: ['Treffer! Der brennt!', 'Ziel vernichtet! Weiter!', 'Sauberer Schuss! Nächster!', 'Der steht nicht mehr auf!', 'So will ich das sehen!'],
+  doppel: ['Zwei auf einen Streich! Nicht nachlassen!', 'Noch einer! Weiter, weiter!'],
+  mehrfach: ['Dreh jetzt nicht durch! Weiterfeuern!', 'Du räumst hier auf! Mach sie fertig!'],
+  kette: ['Kette ab! Stehen bleiben, flicken!', 'Kette gerissen! Repariert das, sofort!'],
+  motor: ['Motor brennt! Raus aus dem Feuer!'],
+  turm: ['Geschütz beschädigt! Haltet durch!'],
+  lade: ['Ladewerk klemmt! Ladet von Hand!'],
+  knapp: ['Panzerung fast durch! Zurück, zurück!', 'Noch ein Treffer und wir sind Schrott! In Deckung!'],
+  tot: ['Panzer verloren! Nächster Wagen, aufsitzen!', 'Wer hat dir das Fahren beigebracht? Neuer Panzer, los!', 'Aufstehen! Der Krieg ist nicht vorbei!'],
+  ersatz: ['Das ist dein letzter Panzer! Pass auf ihn auf!'],
+  bonusa: ['Artillerie steht bereit! Gib mir ein Ziel!'],
+  bonusj: ['Luftangriff steht bereit! Gib mir ein Ziel!'],
+  ruf: ['Koordinaten bestätigt! Kopf runter!'],
+  zone: ['Der Kessel zieht sich zu! Aufrücken!'],
+  steh: ['Warum stehen wir? Fahr, Soldat!', 'Ein Panzer, der steht, ist ein totes Ziel!'],
+  knappz: ['Zurück in den Kessel! Sofort!'],
+  brutrax: ['Brutrax!'],
+}
 export const KISTE = { flick: 'Reparatur', wumms: 'Wuchtmunition', turbo: 'Notleistung', platte: 'Zusatzpanzerung', stufe: 'Bessere Munition', auge: 'Feuerleitstelle' };
